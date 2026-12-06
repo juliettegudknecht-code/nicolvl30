@@ -1,0 +1,90 @@
+'use strict';
+if (['#party','#quests','#dates','#card'].includes(location.hash)) location.replace('../'+location.hash);
+const stops = [
+  {place:'Aquarium Pier',name:'Tidefin',type:'Tide',x:67,y:33,color:'#419fa7',clue:'Cosmo spotted a little fin beside the dock where you took that aquarium selfie.',rows:['       aa    ','   bb aaaa   ','  bbbbaaa  bb',' baacbaaaa bb',' baaabaaaaabb','  baaaaaaabb ','   bbbbab  bb','       aa    ']},
+  {place:'Hibachi Corner',name:'Emberkit',type:'Ember',x:39,y:54,color:'#dc8151',clue:'Two pointed ears just popped up by the grill. Someone smells dinner.',rows:['  b   b      ','  babab    a ',' baaaaab  aa ',' bacacabb aba','  baaabaaaab ','   baaaaaab  ','   babbab    ','   bb  bb    ']},
+  {place:'Palm Lookout',name:'Palmling',type:'Grove',x:20,y:78,color:'#78ac60',clue:'Follow Cosmo into the palms. That last little sprout has feet.',rows:['   aa   aa   ','    aa aa    ','     bbb     ','    aaaaab   ','   aacacabb  ','  baaaaaaab  ','   baaaaab   ','    bb bb    ']}
+];
+const get=id=>document.getElementById(id);
+let caught=[];
+try {
+  const saved=JSON.parse(localStorage.getItem('nico-bay-guide') || '[]');
+  if(Array.isArray(saved)) caught=stops.filter(s=>saved.includes(s.name)).map(s=>s.name);
+} catch {}
+let active=Math.max(0,stops.findIndex(s=>!caught.includes(s.name)));
+let clock=0, started=0, finished=false, attempts=0;
+function drawCreature(canvas,stop){
+  const c=canvas.getContext('2d');c.clearRect(0,0,canvas.width,canvas.height);
+  const colors={a:stop.color,b:'#314d49',c:'#fff6ce'};
+  stop.rows.forEach((row,y)=>Array.from(row).forEach((pixel,x)=>{
+    if(colors[pixel]){c.fillStyle=colors[pixel];c.fillRect(x+4,y+5,1,1)}
+  }));
+}
+function select(i){
+  active=i;const s=stops[i],found=caught.includes(s.name);
+  get('pins').querySelectorAll('button').forEach((b,n)=>{
+    b.setAttribute('aria-pressed',String(i===n));b.firstChild.textContent=caught.includes(stops[n].name)?'✓':String(n+1).padStart(2,'0');
+  });
+  document.querySelectorAll('#routeList button').forEach((b,n)=>{
+    b.querySelector('small').textContent=caught.includes(stops[n].name)?'FOUND':'SEARCH';
+    b.setAttribute('aria-pressed',String(i===n));
+  });
+  get('buddy').style.left=(s.x-14)+'%';get('buddy').style.top=(s.y+1)+'%';
+  get('station').textContent='TRAIL STOP 0'+(i+1)+' / 03';get('place').textContent=s.place;
+  get('hint').textContent=found?s.name+' is in your field guide. You can visit again.':s.clue;
+  get('visit').textContent=found?'Visit '+s.name:'Look for a creature →';
+  get('xp').textContent=caught.length*100+' XP';get('total').textContent=caught.length+'/3';
+}
+stops.forEach((s,i)=>{
+  const b=document.createElement('button');b.className='pin';b.style.left=s.x+'%';b.style.top=s.y+'%';b.setAttribute('aria-label',s.place);
+  b.append(document.createTextNode(''),document.createElement('span'));b.lastChild.textContent=s.place;
+  b.onclick=()=>select(i);get('pins').append(b);
+});
+function phase(now){return (1+Math.cos((now-started)*Math.PI/1100))/2}
+function animate(now){
+  get('ring').style.setProperty('--scale',(.54+.46*phase(now)).toFixed(3));
+  clock=requestAnimationFrame(animate);
+}
+get('visit').onclick=()=>{
+  const s=stops[active];finished=false;attempts=0;
+  drawCreature(get('critter'),s);get('speciesType').textContent=s.type.toUpperCase()+' · WILD ENCOUNTER';get('species').textContent=s.name;
+  get('result').textContent='Toss a treat when the white ring is small.';get('throw').textContent='Toss a treat';
+  get('enc').showModal();started=performance.now();animate(started);
+};
+get('throw').onclick=()=>{
+  if(finished){get('enc').close();select((active+1)%stops.length);return}
+  const s=stops[active];attempts++;
+  if(phase(performance.now())>.42 && attempts<3){
+    get('result').textContent=attempts===2?'Cosmo has its attention! Toss one more treat.':'So close! Wait for the ring to shrink, then toss again.';return;
+  }
+  finished=true;cancelAnimationFrame(clock);
+  const first=!caught.includes(s.name);
+  if(first){caught.push(s.name);try{localStorage.setItem('nico-bay-guide',JSON.stringify(caught))}catch{}}
+  get('result').textContent=first?(caught.length===3?'Trail complete! All three birthday creatures are in your field guide.':s.name+' joined your field guide!')+' +100 XP':s.name+' remembered you and came right over.';
+  get('throw').textContent=caught.length===3?'Return to the bay':'Next trail stop →';select(active);
+};
+get('enc').addEventListener('close',()=>cancelAnimationFrame(clock));
+get('openLog').onclick=()=>{
+  get('entries').replaceChildren();
+  stops.forEach((s,i)=>{
+    const known=caught.includes(s.name),row=document.createElement('div'),canvas=document.createElement('canvas'),details=document.createElement('div');
+    row.className='entry';canvas.width=22;canvas.height=18;canvas.className='specimen'+(known?'':' unknown');drawCreature(canvas,s);
+    const title=document.createElement('strong'),where=document.createElement('span');
+    title.textContent=known?s.name:'Unknown creature';where.textContent='0'+(i+1)+' · '+s.place;
+    details.append(title,where);row.append(canvas,details);get('entries').append(row);
+  });get('log').showModal();
+};
+document.querySelectorAll('.close').forEach(b=>b.onclick=()=>b.closest('dialog').close());
+stops.forEach((s,i)=>{
+  const b=document.createElement('button'),num=document.createElement('b'),label=document.createElement('span'),state=document.createElement('small');
+  num.textContent='0'+(i+1);label.textContent=s.place;b.append(num,label,state);b.onclick=()=>select(i);get('routeList').append(b);
+});
+let installPrompt;
+window.addEventListener('beforeinstallprompt',event=>{event.preventDefault();installPrompt=event});
+get('installGame').onclick=async()=>{
+  if(installPrompt){await installPrompt.prompt();installPrompt=null;return}
+  get('howInstall').textContent=/iPhone|iPad/.test(navigator.userAgent)?'In Safari, open Share, choose Add to Home Screen, then tap Add.':'In Chrome or Edge, open the browser menu and choose the install option. In Safari on Mac, choose File → Add to Dock.';
+  get('installInfo').showModal();
+};
+select(active);
+if('serviceWorker' in navigator && location.protocol==='https:')navigator.serviceWorker.register('./sw.js').catch(()=>{});

@@ -1,0 +1,16 @@
+{
+  "id": "./",
+  "name": "Nico Lv. 30 · Birthday Quest",
+  "short_name": "Nico Lv. 30",
+  "description": "Nico, Juliette and Cosmo’s birthday adventure.",
+  "lang": "en",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#e9ede2",
+  "theme_color": "#113e39",
+  "icons": [
+    {"src":"../cosmo-192.png","sizes":"192x192","type":"image/png","purpose":"any maskable"},
+    {"src":"../cosmo-512.png","sizes":"512x512","type":"image/png","purpose":"any maskable"}
+  ]
+}
