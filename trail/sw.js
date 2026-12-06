@@ -1,8 +1,8 @@
-const cacheName = 'nico-bay-trail-v1';
+const cacheName = 'nico-bay-trail-v2';
 const home = new URL('./', self.registration.scope).href;
 self.addEventListener('install', event => {
   event.waitUntil(caches.open(cacheName).then(cache => cache.addAll([
-    home, './map.js', './trail.js', './trail.css', './app.webmanifest',
+    home, './map.js', './trail.js', './trail.css', './app.webmanifest', './fonts/trail-bold.woff2',
     '../cosmo-180.png', '../cosmo-192.png', '../cosmo-512.png'
   ])).then(() => self.skipWaiting()));
 });

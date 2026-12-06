@@ -6,8 +6,8 @@ A Christmas Eve birthday game for Nico, made by Juliette with a little help from
 
 ## Playing the trail
 
-1. Pick a numbered stop on the map. On desktop, you can also choose a stop from **Your route**.
-2. Select **Look for a creature**. Toss a treat when the white ring shrinks. Cosmo helps if your first two throws miss.
+1. Pick a numbered stop on the map. On desktop, you can also choose a stop from **Nearby stops**.
+2. Select **Start encounter**. Toss a treat when the white ring shrinks. Cosmo helps if your first two throws miss.
 3. Earn 100 XP for each new creature. Open the **Field guide** to see who you’ve found. All three encounters add up to 300 XP.
 
 You can explore the stops in any order from the couch. The map uses illustrated locations and requires no GPS permission. Your field guide saves in the current browser on the current device.

@@ -1,9 +1,9 @@
 'use strict';
 if (['#party','#quests','#dates','#card'].includes(location.hash)) location.replace('../'+location.hash);
 const stops = [
-  {place:'Aquarium Pier',name:'Tidefin',type:'Tide',x:67,y:33,color:'#419fa7',clue:'Cosmo spotted a little fin beside the dock where you took that aquarium selfie.',rows:['       aa    ','   bb aaaa   ','  bbbbaaa  bb',' baacbaaaa bb',' baaabaaaaabb','  baaaaaaabb ','   bbbbab  bb','       aa    ']},
-  {place:'Hibachi Corner',name:'Emberkit',type:'Ember',x:39,y:54,color:'#dc8151',clue:'Two pointed ears just popped up by the grill. Someone smells dinner.',rows:['  b   b      ','  babab    a ',' baaaaab  aa ',' bacacabb aba','  baaabaaaab ','   baaaaaab  ','   babbab    ','   bb  bb    ']},
-  {place:'Palm Lookout',name:'Palmling',type:'Grove',x:20,y:78,color:'#78ac60',clue:'Follow Cosmo into the palms. That last little sprout has feet.',rows:['   aa   aa   ','    aa aa    ','     bbb     ','    aaaaab   ','   aacacabb  ','  baaaaaaab  ','   baaaaab   ','    bb bb    ']}
+  {place:'Aquarium Pier',name:'Tidefin',type:'Tide',x:67,y:33,color:'#419fa7',clue:'A fin just surfaced by your aquarium selfie spot.',rows:['       aa    ','   bb aaaa   ','  bbbbaaa  bb',' baacbaaaa bb',' baaabaaaaabb','  baaaaaaabb ','   bbbbab  bb','       aa    ']},
+  {place:'Hibachi Corner',name:'Emberkit',type:'Ember',x:39,y:54,color:'#dc8151',clue:'Cosmo caught a smoky scent by the hibachi grill.',rows:['  b   b      ','  babab    a ',' baaaaab  aa ',' bacacabb aba','  baaabaaaab ','   baaaaaab  ','   babbab    ','   bb  bb    ']},
+  {place:'Palm Lookout',name:'Palmling',type:'Grove',x:20,y:78,color:'#78ac60',clue:'That sprout by the palms just took a step.',rows:['   aa   aa   ','    aa aa    ','     bbb     ','    aaaaab   ','   aacacabb  ','  baaaaaaab  ','   baaaaab   ','    bb bb    ']}
 ];
 const get=id=>document.getElementById(id);
 let caught=[];
@@ -30,9 +30,9 @@ function select(i){
     b.setAttribute('aria-pressed',String(i===n));
   });
   get('buddy').style.left=(s.x-14)+'%';get('buddy').style.top=(s.y+1)+'%';
-  get('station').textContent='TRAIL STOP 0'+(i+1)+' / 03';get('place').textContent=s.place;
+  get('station').textContent='STOP 0'+(i+1)+' OF 03';get('place').textContent=s.place;
   get('hint').textContent=found?s.name+' is in your field guide. You can visit again.':s.clue;
-  get('visit').textContent=found?'Visit '+s.name:'Look for a creature →';
+  document.querySelector('.mission').dataset.element=s.type.toLowerCase();get('visit').textContent=found?'Visit '+s.name:'Start encounter';
   get('xp').textContent=caught.length*100+' XP';get('total').textContent=caught.length+'/3';
 }
 stops.forEach((s,i)=>{
@@ -47,15 +47,15 @@ function animate(now){
 }
 get('visit').onclick=()=>{
   const s=stops[active];finished=false;attempts=0;
-  drawCreature(get('critter'),s);get('speciesType').textContent=s.type.toUpperCase()+' · WILD ENCOUNTER';get('species').textContent=s.name;
-  get('result').textContent='Toss a treat when the white ring is small.';get('throw').textContent='Toss a treat';
+  get('enc').dataset.element=s.type.toLowerCase();drawCreature(get('critter'),s);get('speciesType').textContent=s.type.toUpperCase()+' · WILD ENCOUNTER';get('species').textContent=s.name;
+  get('result').textContent='Aim for the smallest ring.';get('throw').textContent='Toss a treat';
   get('enc').showModal();started=performance.now();animate(started);
 };
 get('throw').onclick=()=>{
   if(finished){get('enc').close();select((active+1)%stops.length);return}
   const s=stops[active];attempts++;
   if(phase(performance.now())>.42 && attempts<3){
-    get('result').textContent=attempts===2?'Cosmo has its attention! Toss one more treat.':'So close! Wait for the ring to shrink, then toss again.';return;
+    get('result').textContent=attempts===2?'Cosmo has its attention! Toss one more treat.':'Missed! Toss when the ring shrinks.';return;
   }
   finished=true;cancelAnimationFrame(clock);
   const first=!caught.includes(s.name);
