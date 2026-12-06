@@ -1,9 +1,9 @@
 const prefix = 'nicolvl30-birthday-';
-const cacheName = prefix + 'v2';
+const cacheName = prefix + 'v3';
 const home = new URL('./', self.registration.scope).href;
 self.addEventListener('install', event => {
   event.waitUntil(caches.open(cacheName).then(cache =>
-    cache.addAll([home, './app.webmanifest', './cosmo-192.png', './cosmo-512.png', './cosmo-180.png', './cosmo.webp'])
+    cache.addAll([home, './app.webmanifest', './cosmo-192.png', './cosmo-512.png', './cosmo-180.png', './cosmo.webp', './game-world.webp'])
   ).then(() => self.skipWaiting()));
 });
 self.addEventListener('activate', event => {
