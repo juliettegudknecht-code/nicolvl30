@@ -180,7 +180,40 @@ const birthdayMidnight=Date.parse('2026-12-24T00:00:00-05:00');
 let openedEarly=false;
 try{openedEarly=localStorage.getItem('nico-birthday-early')==='yes'}catch{}
 // The binder is permanent. Level progression belongs to this adventure.
-function atGiftLevel(){return sessionStorage.getItem('nico-cosmo-caught')==='yes'}
+const levelPieces=[
+  {key:'Squirtle',name:'Squirtle'},
+  {key:'Naruto',name:'Ramen charm',icon:'🍜'},
+  {key:'Charmander',name:'Charmander'},
+  {key:'Frieren',name:'Staff charm',icon:'🪄'},
+  {key:'Rayquaza',name:'Rayquaza'},
+  {key:'letter',name:'Juliette’s letter',icon:'✉'},
+  {key:'cosmo',name:'Cosmo’s pack',icon:'🎁'}
+];
+function hasPiece(piece){
+  if(piece.key==='letter')return sessionStorage.getItem('nico-read-letter')==='yes';
+  if(piece.key==='cosmo')return sessionStorage.getItem('nico-cosmo-caught')==='yes';
+  return caught.includes(piece.key) || charms.has(piece.key);
+}
+function atGiftLevel(){return levelPieces.every(hasPiece)}
+function paintPieces(row){
+  if(!row.children.length){
+    for(const piece of levelPieces){
+      const slot=document.createElement('li');
+      if(piece.icon)slot.textContent=piece.icon;
+      else{
+        const canvas=document.createElement('canvas');slot.append(canvas);
+        drawCreature(canvas,stops.find(stop=>stop.name===piece.key));
+      }
+      row.append(slot);
+    }
+  }
+  Array.from(row.children).forEach((slot,i)=>{
+    const piece=levelPieces[i],earned=hasPiece(piece);
+    slot.classList.toggle('earned',earned);
+    slot.title=piece.name+(earned?' · collected':' · missing');
+    slot.setAttribute('aria-label',slot.title);
+  });
+}
 function birthdayTimeOpen(){return openedEarly || Date.now()>=birthdayMidnight}
 function birthdayOpen(){return atGiftLevel() && birthdayTimeOpen()}
 function birthdayPicks(){
@@ -253,18 +286,14 @@ get('followClue').onclick=followNote;
 function surpriseProgress(){
   const note=currentNote(),count=notes.indexOf(note);
   get('trainerLevel').textContent=atGiftLevel()?'Lv. 30':'Lv. 29';
-  updateDexCount();get('questCount').textContent=count+' / 9';get('questBar').value=count;
+  const pieces=levelPieces.filter(hasPiece).length;
+  updateDexCount();get('questCount').textContent=pieces+' / '+levelPieces.length;get('questBar').value=pieces;
   get('biscuits').hidden=note.key==='done';
   get('ticketEarned').hidden=note.key!=='done';
-  if(!get('ticketPunches').children.length){
-    for(let i=0;i<9;i++)get('ticketPunches').append(document.createElement('i'));
-  }
-  Array.from(get('ticketPunches').children).forEach((punch,i)=>{
-    if(i<count && !punch.classList.contains('earned') && !matchMedia('(prefers-reduced-motion: reduce)').matches){
-      punch.animate([{transform:'scale(.85)'},{transform:'scale(1.24) rotate(-8deg)'},{transform:'none'}],{duration:360});
-    }
-    punch.classList.toggle('earned',i<count);
-  });
+  paintPieces(get('ticketPunches'));
+  if(atGiftLevel())paintPieces(get('milestonePieces'));
+  const nextPiece=levelPieces.find(piece=>!hasPiece(piece));
+  get('pieceHint').textContent=nextPiece?'Next piece: '+nextPiece.name:'All seven pieces collected!';
   const noteLabel=note.key==='done'?'P.S.':'Note '+(count+1)+' of 9';
   get('noteTag').textContent='Juliette’s trainer tip';
   get('nextClue').setAttribute('aria-label','Read Juliette’s trainer tip. '+noteLabel+'. '+note.from);

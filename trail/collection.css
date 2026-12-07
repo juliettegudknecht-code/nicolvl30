@@ -779,3 +779,26 @@ main > footer #installGame { color: #492b36 }
  #trainerMilestone .milestoneArt {height:100%;border-radius:10px 0 0 10px}
  #trainerMilestone .milestoneMessage {border:3px solid #ffd381;border-left:0;border-radius:0 10px 10px 0}
 }
+
+.pieceRow, .objective #ticketPunches {
+  display:grid; grid-template-columns:repeat(7,minmax(0,1fr)); gap:3px;
+  list-style:none; margin:0; padding:3px; background:#513a49; border:1px solid #715347;
+}
+.pieceRow li {
+  display:grid; place-items:center; min-width:0; height:26px; line-height:1;
+  background:#eee4ce; color:#554143; font-size:18px; filter:grayscale(1); opacity:.72;
+}
+.pieceRow canvas {max-width:90%; width:auto; height:22px; object-fit:contain; image-rendering:pixelated}
+.pieceRow li.earned {background:#ffcd72;filter:none;opacity:1;box-shadow:inset 0 -2px #aa6c31}
+#pieceHint {display:block;color:#502e3a;font:600 15px GameLabel,sans-serif}
+#milestonePieces {margin:10px auto;max-width:330px}
+@media(prefers-reduced-motion:no-preference){
+  #trainerMilestone:not([hidden]) #milestonePieces li {animation:pieceArrival .4s backwards}
+  #milestonePieces li:nth-child(2){animation-delay:.08s!important}
+  #milestonePieces li:nth-child(3){animation-delay:.16s!important}
+  #milestonePieces li:nth-child(4){animation-delay:.24s!important}
+  #milestonePieces li:nth-child(5){animation-delay:.32s!important}
+  #milestonePieces li:nth-child(6){animation-delay:.40s!important}
+  #milestonePieces li:nth-child(7){animation-delay:.48s!important}
+  @keyframes pieceArrival{from{opacity:.25;transform:translateY(8px) scale(.8)}to{opacity:1;transform:none}}
+}

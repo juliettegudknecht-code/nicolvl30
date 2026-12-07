@@ -37,7 +37,7 @@ function giveTreat(){
   refreshBirthday();
   chaseText.textContent='Look at that little face, Nico. Cosmo makes me so happy. And yes, he absolutely got the treat lol. ♡';
   biscuit.textContent='See Cosmo’s card';
-  if(levelUp)rewardPanel('trainerMilestone');
+  if(levelUp && atGiftLevel())rewardPanel('trainerMilestone');
 }
 biscuit.onclick=()=>{if(hasPack)openPugCard(false);else giveTreat()};
 let treatPress=null;
@@ -97,7 +97,7 @@ function tickGiftClock(){
   clearTimeout(giftClockTimer);
   if(!reward.open || reward.dataset.panel!=='birthdaySeal')return;
   if(birthdayOpen()){openDates();return}
-  get('giftLevelHint').textContent=atGiftLevel()?'Lv. 30 reached!':'Lv. 30 required. Follow Juliette’s clues and catch Cosmo to level up!';
+  get('giftLevelHint').textContent=atGiftLevel()?'Lv. 30 reached!':'Collect all seven pieces to reach Lv. 30. Cosmo has the last one!';
   get('earlyEntry').hidden=birthdayTimeOpen();
   get('giftCountdown').hidden=birthdayTimeOpen();
   get('giftClockLabel').textContent=birthdayTimeOpen()?'Birthday seal open · Reach Lv. 30 to claim':'Opens at midnight, Florida time';
