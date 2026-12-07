@@ -176,7 +176,10 @@ const notes=[
 let charms=new Set();
 try{charms=new Set(JSON.parse(sessionStorage.getItem('nico-charms')||'[]'))}catch{}
 // Midnight on Nico’s birthday in Bradenton (Eastern Standard Time).
-function birthdayOpen(){return Date.now()>=Date.parse('2026-12-24T00:00:00-05:00')}
+const birthdayMidnight=Date.parse('2026-12-24T00:00:00-05:00');
+let openedEarly=false;
+try{openedEarly=localStorage.getItem('nico-birthday-early')==='yes'}catch{}
+function birthdayOpen(){return openedEarly || Date.now()>=birthdayMidnight}
 function birthdayPicks(){
   try{return JSON.parse(localStorage.getItem('birthday-bay-plans')||'{}')||{}}catch{return {}}
 }

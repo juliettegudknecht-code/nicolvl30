@@ -62,13 +62,38 @@ get('coupleFeature').onclick=()=>{
 };
 get('dexPlans').onclick=()=>{get('log').close();openDates()};
 function openDates(){
-  if(!birthdayOpen()){rewardPanel('birthdaySeal');return}
+  if(!birthdayOpen()){rewardPanel('birthdaySeal');tickGiftClock();return}
   const picks=birthdayPicks();
   if(picks.date)displayDate(picks.date.kind,picks.date.place,'Our next date is picked!!');
   renderTrip(picks.trip);
   rewardPanel('dateScene');
   syncLastNote();
 }
+let giftClockTimer;
+function tickGiftClock(){
+  clearTimeout(giftClockTimer);
+  if(!reward.open || reward.dataset.panel!=='birthdaySeal')return;
+  if(birthdayOpen()){refreshBirthday();return}
+  const seconds=Math.ceil((birthdayMidnight-Date.now())/1000);
+  const days=Math.floor(seconds/86400),hours=Math.floor(seconds/3600)%24;
+  const minutes=Math.floor(seconds/60)%60;
+  const pad=value=>String(value).padStart(2,'0');
+  get('giftCountdown').textContent=days+'d  '+pad(hours)+'h  '+pad(minutes)+'m  '+pad(seconds%60)+'s';
+  giftClockTimer=setTimeout(tickGiftClock,Math.max(30,(birthdayMidnight-Date.now())%1000+5));
+}
+reward.addEventListener('close',()=>clearTimeout(giftClockTimer));
+get('earlyForm').onsubmit=event=>{
+  event.preventDefault();
+  const input=get('earlyCode');
+  if(input.value.trim().toLowerCase()!=='early'){
+    get('earlyError').textContent='That password didn’t open the chest. Try again?';
+    input.select();return;
+  }
+  openedEarly=true;
+  try{localStorage.setItem('nico-birthday-early','yes')}catch{}
+  input.value='';get('earlyError').textContent='';
+  clearTimeout(giftClockTimer);refreshBirthday();surpriseProgress();
+};
 function refreshBirthday(){
   get('dexPlans').textContent=birthdayOpen()?'Open your date & trip picks 🌴':'Birthday gifts · Opens Dec 24 🌴';
   if(birthdayOpen() && reward.open && reward.dataset.panel==='birthdaySeal')openDates();

@@ -511,3 +511,119 @@ body:has(#enc[open]:not(.caught)) { overflow: hidden; overscroll-behavior: none 
 
 /* Recede the painted bay behind the full-color map markers. */
 .terrain #map { filter: brightness(.81) saturate(.80) sepia(.11) }
+
+/* Handheld field controls and a battle dialogue window. */
+main .atlas .maphead h1 {
+  color: #fff3d0; background: #29384a; border: 2px solid #f6bb75;
+  border-left: 7px solid #ff9853; border-radius: 2px;
+  box-shadow: 2px 3px #382c40;
+}
+main header #openLog, main header #trainerSound,
+main .mapfoot button, main .mapGames button {
+  border-radius: 4px; border: 2px solid #322b43;
+  box-shadow: inset 0 2px #ffffff3b, 0 3px #322b43;
+}
+main header #openLog { background: #a23843; color: #fff5dc }
+main .mapfoot button { background: #39465f; color: #fff4df }
+main .mapGames button { background: #ffb477; color: #382638 }
+#questHelp, #questHelp #findNext { border-radius: 6px }
+#questHelp #findNext { border: 2px solid #352739; box-shadow: inset 0 2px #a87793,0 3px #352739 }
+
+#enc:not(.caught) .habitat {
+  background: #526b72 var(--battle-art) center 56% / cover no-repeat;
+  image-rendering: pixelated;
+}
+#enc:not(.caught)[data-element=tide] { --battle-art: url(habitat-pier.webp) }
+#enc:not(.caught)[data-element=ember] { --battle-art: url(habitat-grill.webp) }
+#enc:not(.caught)[data-element=sky] { --battle-art: url(habitat-beach.webp) }
+#enc:not(.caught) .habitat::before, #enc:not(.caught) .habitat::after { display: none }
+#enc:not(.caught) #ring::after {
+  content: ""; position: absolute; pointer-events: none; z-index: -1;
+  left: 10%; right: 10%; bottom: -4%; height: 10%; border-radius: 50%; background: #24213b62;
+}
+#enc:not(.caught) .wildInfo {
+  border: 3px solid #343349; border-left: 7px solid #d77a44; border-radius: 3px;
+  background: #fff2d2; box-shadow: inset 0 0 0 2px #e8cda5, 2px 3px #24263980;
+}
+#enc:not(.caught) .wildInfo #species { color: #292a40; font: 700 clamp(24px,5vw,32px)/1.12 GameLabel,sans-serif }
+#enc:not(.caught) .wildInfo #speciesType { color: #653a36; letter-spacing: .07em }
+#enc:not(.caught) .wildInfo #result { color: #3c4050 }
+#enc:not(.caught) #throwHint {
+  border: 2px solid #332b41; border-radius: 3px; background: #fff3d4; color: #323248;
+  box-shadow: inset 0 0 0 2px #e3bf98, 2px 3px #2f263b80;
+}
+#enc:not(.caught) #throwHint strong { color: #4a2844 }
+#enc:not(.caught) #throwHint strong::before { content: "▴ "; color: #804028 }
+@media (max-width:760px) and (orientation:portrait) {
+  #enc:not(.caught) .habitat { background-position: center 54% }
+  #enc:not(.caught) .wildInfo {
+    top: max(5dvh,calc(env(safe-area-inset-top) + 10px)); left: 4vw;
+    transform: none; text-align: left; max-width: calc(92% - 52px); padding: 7px 14px;
+  }
+  #enc:not(.caught) .wildInfo #result { margin: 3px 0 0 }
+  #enc:not(.caught) #ring { background: #2131421a }
+}
+@media (min-width:761px) and (min-height:521px) {
+  #enc[open]:not(.caught) { width: min(520px,92vw); border: 4px solid #3e3047; border-radius: 6px }
+  #enc:not(.caught) .habitat { height: clamp(200px,43dvh,380px); background-position: center 57% }
+  #enc:not(.caught) #ring { width: min(24dvh,180px); height: min(24dvh,180px) }
+  #enc:not(.caught) .wildInfo { position: absolute; top: 10px; left: 10px; padding: 6px 13px; max-width: 68% }
+  #enc:not(.caught) .encActions { flex-direction: row; justify-content: center; background: #f1a15f; }
+  #enc:not(.caught) .encActions #throw {
+    width: 60px; height: 60px; flex: none; border-radius: 50%; font-size: 0;
+    border: 3px solid #313041; box-shadow: 1px 3px #81533e;
+    background: radial-gradient(circle,#fff7dc 0 14%,#302e41 15% 22%,transparent 23%),
+                linear-gradient(#dc5040 0 44%,#302e41 45% 55%,#ffefdc 56%);
+  }
+}
+
+#birthdaySeal {
+  padding: 0; overflow: hidden; border: 3px solid #815332; border-radius: 5px;
+  background: #ffba72; color: #372738;
+}
+#birthdaySeal section { margin: 0; padding: 0; background: #ffba72 }
+#birthdaySeal .birthdayBeach {
+  position: relative; height: clamp(102px,21dvh,170px); overflow: hidden;
+  background: #40385f url(habitat-beach.webp) center 42% / cover;
+  image-rendering: pixelated; border-bottom: 4px solid #ffd37f;
+}
+.birthdayBeach img { position: absolute; bottom: 8%; object-fit: contain; height: 50%; width: 20%; filter: drop-shadow(1px 3px #241a3185) }
+.birthdayBeach .guardCosmo { right: 53% }
+.birthdayBeach .guardPika { left: 54%; width: 16% }
+.birthdayBeach .guardChest { width: 12%; height: 31%; left: 44%; bottom: 5%; z-index: 1 }
+#birthdaySeal .birthdayMessage { padding: 14px clamp(14px,4vw,24px) 18px }
+#birthdaySeal .birthdayMessage small { color: #60371d }
+#birthdaySeal .birthdayMessage h2 { margin: 4px 0 7px; color: #3c2539; font: 700 clamp(25px,6vw,33px)/1.08 CardTitle,Georgia,serif }
+#birthdaySeal .birthdayMessage p { margin: 5px 0 12px; color: #422c34; font: 400 21px/1.18 NicoHand,sans-serif }
+.giftTickets {
+  display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 8px;
+  margin: 0 0 14px; padding: 0; list-style: none;
+}
+.giftTickets li {
+  display: flex; align-items: center; gap: 7px; min-height: 46px; padding: 6px 8px;
+  border: 2px solid #815339; border-radius: 3px; box-shadow: 0 2px #aa6c43;
+  background: #fff2d1; color: #442637; font: 600 17px/1.05 GameLabel,sans-serif;
+}
+.giftTickets li + li { background: #f2e3fa; border-color: #755474 }
+.giftTickets li span { color: #773a51; border-right: 1px dashed #96735c; padding-right: 6px }
+#birthdaySeal .giftUnlock { display: inline-block; padding: 5px 9px; border-radius: 3px; background: #51304f; color: #fff3cf; font: 600 15px/1.2 GameLabel,sans-serif }
+#birthdaySeal .close { z-index: 2; background: #322536; color: white; border: 2px solid #e8c58e; min-width: 44px; min-height: 44px }
+
+#birthdaySeal .giftClock { padding: 8px 12px; border: 2px solid #38283e; background: #493149; color: #fff6da }
+#birthdaySeal .giftClock strong { display: block; color: #ffe4ad; font: 600 15px/1.25 GameLabel,sans-serif }
+#giftCountdown { display: block; margin-top: 4px; font: 700 19px/1.2 monospace; font-variant-numeric: tabular-nums }
+#earlyEntry { margin-top: 6px; color: #412637 }
+#earlyEntry summary { cursor: pointer; padding: 12px 0; font: 600 16px/1.25 GameLabel,sans-serif }
+#earlyForm label { display: block; margin-bottom: 4px; font: 600 15px GameLabel,sans-serif }
+#earlyForm > div { display: flex; gap: 6px }
+#earlyForm input { flex: 1; width: 0; min-width: 0; padding: 6px; background: #fff9e8; color: #352637; font-size: 16px; border: 2px solid #734c46 }
+#earlyForm button { min-height: 44px; padding: 5px 10px; background: #51304f; color: #fff5da; border: 2px solid #342038; border-radius: 4px; font: 600 17px GameLabel,sans-serif }
+#birthdaySeal #earlyError { margin: 4px 0 0; color: #4f1827; font: 600 15px/1.3 GameLabel,sans-serif }
+
+body > main > footer, .installed body > main > footer {
+  display: flex; align-items: center; justify-content: center; justify-self: stretch;
+  gap: 12px; margin: 0; padding: 2px 4px;
+}
+.gameCredit { color: #492b36; font: 600 14px/1.25 GameLabel,sans-serif }
+main > footer #installGame { color: #492b36 }
+.installed main > footer #installGame { display: none }
