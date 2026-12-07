@@ -41,6 +41,11 @@
   // A fresh tap or key can release the autoplay restriction without leaving the game.
   function firstGesture(event){
     if(!event.isTrusted||started||event.target.closest?.('#trainerSound'))return;
+    if(event.target.closest?.('#buddy,#trailPika')){
+      const cry=document.getElementById('pikaCry');
+      if(cry)cry.addEventListener('ended',()=>start(),{once:true});
+      return;
+    }
     if(!loading)load();
     start(true);
   }

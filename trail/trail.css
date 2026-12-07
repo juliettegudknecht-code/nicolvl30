@@ -215,3 +215,14 @@ main>footer{grid-column:1/-1;padding:0}
 }
 
 .themeAudio{grid-column:1/-1;min-width:0}.themeAudio iframe{display:block;width:100%;height:80px;border:0;border-radius:6px}.themeAudio:has(>div:empty){display:none}
+
+#enc.caught{border:4px solid var(--type-edge);outline:1px solid #e7ce9c;outline-offset:-2px}
+#enc.caught .habitat{margin:5px 5px 0;border:1px solid #9aada75e;border-radius:3px 3px 0 0}
+#enc.caught section{border-top:1px solid var(--type-edge)}
+#cardFacts:not([hidden]){display:flex;align-items:flex-start;flex-wrap:wrap;gap:6px 17px;margin:9px 0 7px;padding:8px 0;border-block:1px solid #71858e65}
+#cardFacts div{display:flex;gap:5px;align-items:baseline}
+#cardFacts dt{font:700 13px/1.25 BayRoboto,Arial,sans-serif;color:var(--type-ink)}
+#cardFacts dd{margin:0;font:700 14px/1.25 BayExo,Arial,sans-serif;color:#fff3dc}
+#entries button.entry{width:100%;text-align:left;border:0;border-bottom:1px solid #516775;background:transparent;color:inherit}
+#entries button.entry:after{content:'▸';margin-left:auto;color:#e5c884}
+@media(max-height:500px) and (min-width:600px){#enc.caught .habitat{margin:4px;height:calc(100% - 8px)}}

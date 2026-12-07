@@ -10,11 +10,11 @@ fetch(cryUrl).then(response=>{
   return response.blob();
 }).then(blob=>{
   localCry=URL.createObjectURL(blob);
-  if(pikaCry.paused)pikaCry.src=localCry;
+  if(pikaCry.paused){pikaCry.src=localCry;pikaCry.load()}
 }).catch(()=>{});
 function pikaCall(output){
   output.textContent='Piiiiikaaaa!';
   if(localCry && pikaCry.src!==localCry)pikaCry.src=localCry;
-  pikaCry.currentTime=0;
+  if(pikaCry.currentTime>0)pikaCry.currentTime=0;
   pikaCry.play().catch(()=>{output.textContent='Tap Pikachu again for sound.'});
 }

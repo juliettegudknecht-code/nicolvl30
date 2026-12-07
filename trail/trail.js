@@ -90,7 +90,7 @@ try {
   if(Array.isArray(saved)) caught=stops.filter(s=>(saved.includes(s.name)||saved.includes(s.legacy))).map(s=>s.name);
 } catch {}
 let active=Math.max(0,stops.findIndex(s=>!caught.includes(s.name)));
-let clock=0, started=0, finished=false, attempts=0;
+let clock=0, started=0, finished=false, attempts=0, reviewingCard=false, fromDex=false;
 function drawCreature(canvas,stop){
   const c=canvas.getContext('2d');c.clearRect(0,0,canvas.width,canvas.height);
   const colors={k:'#332f43',y:'#f7c83f',b:'#a86a37',r:'#e6644a',o:'#ed9254',c:'#7bbcca',l:'#ffdfa1',w:'#fffaf0',g:'#145447',G:'#37ac70',Y:'#ffd75f',e:'#ffee8d',R:'#ee6859'};
@@ -147,6 +147,7 @@ function followNote(){
   else if(note.key==='cosmo')openCosmo();
   else if(note.key==='card')openBirthdayCard();
   else if(note.key==='date')openDates();
+  else if(note.key==='done' && get('rewardScene').open)get('rewardScene').close();
 }
 get('nextClue').onclick=showNote;
 get('followClue').onclick=followNote;
@@ -224,21 +225,36 @@ function animate(now){
   get('ring').style.setProperty('--scale',(.54+.46*phase(now)).toFixed(3));
   clock=requestAnimationFrame(animate);
 }
-function startEncounter(index){
+function showCaptureCard(stop,first){
+  const index=stops.indexOf(stop);
+  finished=true;cancelAnimationFrame(clock);
+  get('enc').classList.add('caught');
+  get('speciesType').textContent='Birthday Bay · '+String(index+1).padStart(2,'0')+' / 03';
+  get('species').textContent=first?stop.name+' caught!':stop.name;
+  get('encXP').hidden=!first;
+  get('capturePlace').textContent=stop.place;
+  get('captureType').textContent=stop.type;
+  get('cardFacts').hidden=false;
+  get('result').textContent='Keepsake · '+stop.keepsake;
+  get('throw').textContent=first?'Unfold my clue':fromDex?'Back to Dex':'Back to map';
+}
+function startEncounter(index,dex=false){
   if(document.querySelector('dialog[open]'))return;
   if(!caught.includes(stops[index].name) && currentNote().key!==stops[index].name){showQuestHelp();return}
   select(index);
-  const s=stops[active];finished=false;attempts=0;
+  const s=stops[active];finished=false;attempts=0;fromDex=dex;reviewingCard=caught.includes(s.name);
   get('enc').dataset.element=({Water:'tide',Fire:'ember','Dragon / Flying':'sky'})[s.type];drawCreature(get('critter'),s);get('speciesType').textContent='WILD '+s.type.toUpperCase()+' TYPE';get('species').textContent=s.name;
-  get('enc').classList.remove('caught');get('encXP').hidden=true;get('result').textContent='Flick up or toss when the ring shrinks.';get('throw').textContent='Toss a treat';
-  get('enc').showModal();started=performance.now();animate(started);
+  get('enc').classList.remove('caught');get('encXP').hidden=true;get('cardFacts').hidden=true;get('result').textContent='Flick up or toss when the ring shrinks.';get('throw').textContent='Toss a treat';
+  get('enc').showModal();
+  if(reviewingCard){showCaptureCard(s,false);return}
+  started=performance.now();animate(started);
 }
 function visitStop(index){
   if(!caught.includes(stops[index].name) && currentNote().key!==stops[index].name){showQuestHelp();return}
   document.querySelector('.terrain').dispatchEvent(new CustomEvent('walk-to-encounter',{detail:index}));
 }
 get('throw').onclick=()=>{
-  if(finished){get('enc').close();showNote();return}
+  if(finished){get('enc').close();if(!reviewingCard)showNote();else if(fromDex)get('openLog').click();return}
   const s=stops[active];attempts++;
   const treat=document.createElement('i');treat.className='flyingTreat';document.querySelector('.habitat').append(treat);treat.animate([{bottom:'4%',transform:'rotate(-30deg) scale(1.6)'},{bottom:'65%',transform:'rotate(100deg) scale(.95)',offset:.7},{bottom:'49%',transform:'rotate(150deg) scale(.55)'}],{duration:430,easing:'ease-out'}).finished.then(()=>treat.remove());
   const sky=s.name==='Rayquaza';
@@ -250,12 +266,7 @@ get('throw').onclick=()=>{
   finished=true;cancelAnimationFrame(clock);
   const first=!caught.includes(s.name);
   if(first){caught.push(s.name);try{sessionStorage.setItem('nico-bay-guide',JSON.stringify(caught))}catch{}}
-  get('enc').classList.add('caught');
-  get('speciesType').textContent=s.place+' · '+s.type;
-  get('species').textContent=first?s.name+' caught!':s.name;
-  get('encXP').hidden=!first;
-  get('result').textContent='Keepsake · '+s.keepsake;
-  get('throw').textContent='Unfold my clue';select(active);
+  showCaptureCard(s,first);select(active);
 };
 let swipeStart=null;
 const arena=document.querySelector('.habitat');
@@ -266,8 +277,13 @@ get('enc').addEventListener('close',()=>cancelAnimationFrame(clock));
 get('openLog').onclick=()=>{
   get('entries').replaceChildren();
   stops.forEach((s,i)=>{
-    const known=caught.includes(s.name),row=document.createElement('div'),canvas=document.createElement('canvas'),details=document.createElement('div');
-    row.className='entry';canvas.width=22;canvas.height=18;canvas.className='specimen'+(known?'':' unknown');drawCreature(canvas,s);
+    const known=caught.includes(s.name),row=document.createElement(known?'button':'div'),canvas=document.createElement('canvas'),details=document.createElement('div');
+    row.className='entry';
+    if(known){
+      row.type='button';row.setAttribute('aria-label','View '+s.name+' card');
+      row.onclick=()=>{get('log').close();startEncounter(i,true)};
+    }
+    canvas.width=22;canvas.height=18;canvas.className='specimen'+(known?'':' unknown');drawCreature(canvas,s);
     const title=document.createElement('strong'),where=document.createElement('span');
     title.textContent=known?s.name:'Unknown creature';where.textContent=known?s.keepsake+' — '+s.note:s.place;
     details.append(title,where);row.append(canvas,details);get('entries').append(row);
