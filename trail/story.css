@@ -338,7 +338,7 @@ main>header .brand small {color:#244669;background:#ffda68;border:1px solid #b28
  #noteSheet #noteWords{margin:4px 0 7px;font-size:20px}
 }
 @media(orientation:landscape) and (max-height:540px) and (min-width:600px){
- body>main:has(.trailDock.bagOpen){grid-template-rows:auto auto auto auto auto minmax(0,1fr) auto auto}
+ body>main:has(.trailDock.bagOpen){grid-template-rows:auto auto auto auto auto minmax(0,1fr) auto}
  main:has(.trailDock.bagOpen) .atlas{grid-row:2/7}
  main .trailDock.bagOpen{display:contents}
  main .trailDock.bagOpen>.objective,main .trailDock.bagOpen>.gift,main .trailDock.bagOpen>#envelope,main .trailDock.bagOpen>.mapGames{grid-column:2;background:#edf0e5;border-radius:4px;padding:3px 6px}
@@ -346,6 +346,8 @@ main>header .brand small {color:#244669;background:#ffda68;border:1px solid #b28
  main .trailDock.bagOpen>.gift{grid-row:3}
  main .trailDock.bagOpen>#envelope{grid-row:4}
  main .trailDock.bagOpen>.mapGames{grid-row:5}
- main .trailDock.bagOpen>.themeAudio{grid-column:1;grid-row:7}
- main:has(.bagOpen)>footer{grid-row:8}
+ main .trailDock.bagOpen>.themeAudio{grid-column:1;grid-row:2/7;align-self:end}
+ main:has(.bagOpen .themeAudio:not([hidden]) iframe) .atlas{margin-bottom:84px}
+ main .trailDock.bagOpen .objective>div:first-child,main .trailDock.bagOpen #ticketPunches{display:none}
+ main:has(.bagOpen)>footer{grid-row:7}
 }
