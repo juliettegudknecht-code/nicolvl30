@@ -38,7 +38,7 @@
    pika.style.top='calc('+y+'% + 6px)';
    let changed=false;
    for(const c of crumbs)if(!c.eaten&&Math.hypot(c.x-x,c.y-y)<1.65){c.eaten=true;collected++;changed=true}
-   if(changed){try{sessionStorage.setItem('nico-biscuits',JSON.stringify(crumbs.flatMap((c,i)=>c.eaten?[i]:[])))}catch{}count.textContent=collected+' / '+crumbs.length+' treats';paint()}
+   if(changed){try{sessionStorage.setItem('nico-biscuits',JSON.stringify(crumbs.flatMap((c,i)=>c.eaten?[i]:[])))}catch{}count.textContent=collected+(collected===1?' treat':' treats');paint()}
  }
  function depart(){
    if(route && !route.length){route=null;dir=null;return false}
@@ -122,5 +122,5 @@
  });
  terrain.addEventListener('click',e=>{if(swipedButton?.contains(e.target)){e.stopPropagation();swipedButton=null}},true);
  terrain.addEventListener('pointercancel',()=>{touch=null});
- new ResizeObserver(()=>{paint();position()}).observe(terrain);position();paint();count.textContent=collected+' / '+crumbs.length+' treats';
+ new ResizeObserver(()=>{paint();position()}).observe(terrain);position();paint();count.textContent=collected+(collected===1?' treat':' treats');
 })();

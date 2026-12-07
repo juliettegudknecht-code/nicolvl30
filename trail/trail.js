@@ -145,6 +145,8 @@ get('followClue').onclick=followNote;
 function surpriseProgress(){
   const note=currentNote(),count=notes.indexOf(note);
   get('total').textContent=(caught.length+Number(count>=7))+'/4';get('questCount').textContent=count+' / 9';get('questBar').value=count;
+  get('biscuits').hidden=note.key==='done';
+  get('ticketEarned').hidden=note.key!=='done';
   if(!get('ticketPunches').children.length){
     for(let i=0;i<9;i++)get('ticketPunches').append(document.createElement('i'));
   }
