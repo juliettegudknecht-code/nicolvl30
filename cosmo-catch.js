@@ -108,6 +108,11 @@ get('saveTicket').onclick=()=>{
     const ratio=(img.naturalWidth||img.width)/(img.naturalHeight||img.height);
     const w=Math.min(90,80*ratio);ctx.drawImage(img,247+i*105+(90-w)/2,362-w/ratio,w,w/ratio);
   });
+  ctx.save();ctx.translate(750,294);ctx.rotate(-.14);ctx.fillStyle='#765043';
+  for(const [x,y,r] of [[0,13,13],[-16,0,5],[-6,-9,6],[7,-9,6],[17,0,5]]){
+    ctx.beginPath();ctx.ellipse(x,y,r,r*.88,0,0,Math.PI*2);ctx.fill();
+  }
+  ctx.font='23px NicoHand,sans-serif';ctx.fillText('Cosmo approves',0,54);ctx.restore();
   ctx.font='600 27px GameLabel,sans-serif';ctx.fillText('Christmas Eve     /     Nico Lv. 30',450,433);
   const link=document.createElement('a');link.download='Nico-and-Juliette-date-ticket.png';link.href=canvas.toDataURL();link.click();
 };

@@ -157,7 +157,12 @@ function surpriseProgress(){
   if(!get('ticketPunches').children.length){
     for(let i=0;i<9;i++)get('ticketPunches').append(document.createElement('i'));
   }
-  Array.from(get('ticketPunches').children).forEach((punch,i)=>punch.classList.toggle('earned',i<count));
+  Array.from(get('ticketPunches').children).forEach((punch,i)=>{
+    if(i<count && !punch.classList.contains('earned') && !matchMedia('(prefers-reduced-motion: reduce)').matches){
+      punch.animate([{transform:'scale(.85)'},{transform:'scale(1.24) rotate(-8deg)'},{transform:'none'}],{duration:360});
+    }
+    punch.classList.toggle('earned',i<count);
+  });
   const noteLabel=note.key==='done'?'P.S.':'Note '+(count+1)+' of 9';
   get('noteTag').textContent='From Juliette';
   get('nextClue').setAttribute('aria-label','Open Juliette’s chest. '+noteLabel+'. '+note.from);
