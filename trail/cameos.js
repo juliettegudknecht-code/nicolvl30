@@ -1,9 +1,9 @@
 // Original tiny portraits drawn on the same pixel grid as the starter party.
 (() => {
  const casts=[
-   {name:'Naruto',x:18,y:43,charm:'Ramen charm',line:'A ramen charm for the guy with the best pajamas. Juliette picked those out for you, huh?',rows:[
+   {name:'Naruto',x:18,y:43,charm:'Ramen charm',token:['          mm','         mm m','     w  mm mm','    w  mm mm','      mm mm','   yyyyffyy','  kfyyofyffyk',' kwwwwwwwwwwwk','  kmmmssmmmmk','   kwwwwwwwk','     kmmmk','    kkkkkkk'],line:'A ramen charm for the guy with the best pajamas. Juliette picked those out for you, huh?',rows:[
     '      y  y   y','    yyyyyyyyyyy','   yyyyyyyyyyyyy','   yyyyyyyyyyyy','   kkkkkkkkkkkkk','   kkmmmmmmmkkkk','   kkmmssmmmkkkk','    fffffffffff','   ffkiffffikfff','    fffffffffff','    sfsfffsfsff','     fffssffff','      fffffff','     kkoookkkk','    ookokkoooo','    oookkkoooo','    oookkkoooo','     kkkkkkkk']},
-   {name:'Frieren',x:44,y:73,charm:'Staff charm',line:'So mine was the first story you two watched together? Here. I found this charm on the way to the shore.',rows:[
+   {name:'Frieren',x:44,y:73,charm:'Staff charm',token:['        yyyy','       yy  yy','       y rr y','       yrrrry','       yyrryy','        yyyy','       yy','      ys','     ys','    ys','   ys','  ys',' ys','ss'],line:'So mine was the first story you two watched together? Here. I found this charm on the way to the shore.',rows:[
     '    hhhhhh','   hhwwwwhhhh','  hhwwwwwwwwhhh','  hwwwwwwwwwwwh',' hwwwwwffwwwwwhh',' hwfffffffwwwwwh','pfwfgffffgfwwwwfp',' pffffffffffwwfp','  phffffffffwhp','  rhhffssffwhhr','   hhhffffwhhh','  hwhhffffhhwh',' hwwhkmmmmkhwwh',' hwwhwmmmmwhwwh','  hwkwmwwmwkwh','    wwmwwmww','   wwwmwwmwww','    mmmmmmmm']}
  ];
  const palette={y:'#ffd650',k:'#262b40',m:'#bcc5cc',s:'#825951',f:'#ffce9b',i:'#6bc2ee',o:'#f18a3d',h:'#aaaab9',w:'#f0ebe1',p:'#f5c6a8',r:'#c63a51',g:'#469981'};
@@ -16,7 +16,7 @@
  function list(){
    const box=by('charms');box.replaceChildren();
    for(const cast of casts.filter(c=>owned.has(c.name))){
-     const row=document.createElement('div');row.className='entry';const face=document.createElement('canvas');face.width=face.height=20;face.className='specimen';portrait(face,cast);
+     const row=document.createElement('div');row.className='entry';const face=document.createElement('canvas');face.width=face.height=20;face.className='specimen';row.dataset.charm=cast.name;portrait(face,{rows:cast.token});
      const name=document.createElement('strong');name.textContent=cast.charm;row.append(face,name);box.append(row);
    }
  }

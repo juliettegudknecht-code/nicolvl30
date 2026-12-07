@@ -103,7 +103,7 @@ const notes=[
   {key:'Squirtle',kind:'catch',from:'Tucked into Cosmo’s collar',riddle:'Our selfie spot has a pier, and your new coworkers come up for air. Who’s the little blue guy borrowing their dock?'},
   {key:'Naruto',kind:'charm',from:'Under Squirtle’s shell',riddle:'Your favorite show made it all the way onto the pajamas I got you lol. Who’s waiting by the grill in orange?'},
   {key:'Charmander',kind:'catch',from:'Tied to the ramen charm',riddle:'I walked out of our hibachi date without my purse. Who’s still there keeping the grill warm with his tail?'},
-  {key:'Frieren',kind:'charm',from:'Beside Charmander’s footprints',riddle:'Think of the first anime we watched together. Which silver-haired mage would take the long way down to the beach?'},
+  {key:'Frieren',kind:'charm',from:'Beside Charmander’s footprints',riddle:'Our first anime together, remember? Look for the girl with silver hair. If we let her pick the route, we might be here another thousand years lol.'},
   {key:'Rayquaza',kind:'catch',from:'Folded around Frieren’s staff charm',riddle:'Remember our date at the tiki hut on the beach? Look above the roof. That long green shadow is definitely not a seagull.'},
   {key:'letter',from:'Caught under a green scale',riddle:'All three are here. Somewhere on this map is a little envelope with your name in my handwriting. Who else would put a heart on the flap?'},
   {key:'cosmo',from:'Slipped inside your letter',riddle:'Four paws, one curly tail, absolutely no poker face. Who stole your birthday pack, and what would he do for a biscuit?'},
@@ -122,10 +122,26 @@ function currentNote(){
     try{return !sessionStorage.getItem('nico-'+flags[note.key])}catch{return true}
   });
 }
+function stampNote(note){
+  const previous=notes[notes.indexOf(note)-1];
+  const stamp=get('noteStamp');stamp.replaceChildren();
+  let drawing;
+  if(previous?.kind==='catch'){
+    drawing=get('pins').children[stops.findIndex(stop=>stop.name===previous.key)].querySelector('canvas');
+  }else if(previous?.kind==='charm'){
+    drawing=get('charms').querySelector('[data-charm="'+previous.key+'"] canvas');
+  }
+  if(drawing){
+    const copy=document.createElement('canvas');copy.width=drawing.width;copy.height=drawing.height;
+    copy.getContext('2d').drawImage(drawing,0,0);stamp.append(copy);
+  }else if(!previous || previous.key==='cosmo'){
+    const pug=document.createElement('img');pug.src='../cosmo.webp';pug.alt='';stamp.append(pug);
+  }
+}
 function showNote(){
   const note=currentNote();
   get('noteNumber').textContent=note.key==='done'?'P.S.':('Note '+(notes.indexOf(note)+1)+' of 9');
-  get('noteOrigin').textContent=note.from;
+  stampNote(note);get('noteOrigin').textContent=note.from;
   get('noteWords').textContent=note.riddle;
   get('followClue').textContent=note.key==='done'?'Back to the bay':'Follow this clue ▸';
   if(get('rewardScene').open){
