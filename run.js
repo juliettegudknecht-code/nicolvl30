@@ -5,6 +5,11 @@
  const internal=ref?.origin===root.origin && ref.pathname.startsWith(root.pathname);
  const nav=performance.getEntriesByType('navigation')[0]?.type;
  try{
+   // Preserve cards from older runs before a fresh browser visit resets trail progress.
+   if(sessionStorage.getItem('nico-card-open')==='yes' ||
+      JSON.parse(localStorage.getItem('birthday-bay-app-save')||'{}')?.['nico-card-open']==='yes'){
+     localStorage.setItem('birthday-bay-couple-card','yes');
+   }
    const installed=matchMedia('(display-mode: standalone)').matches || navigator.standalone===true;
    if(installed){
      const key='birthday-bay-app-save';

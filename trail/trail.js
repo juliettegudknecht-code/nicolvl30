@@ -155,16 +155,27 @@ const notes=[
   {key:'letter',from:'Caught under a green scale',riddle:'All three are here. Somewhere on this map is a little envelope with your name in my handwriting. Who else would put a heart on the flap?'},
   {key:'cosmo',from:'Slipped inside your letter',riddle:'Nico, check Cosmo’s mouth lol. Is that a bit of gold wrapper? Bet he’d trade it for a treat.'},
   {key:'card',from:'Caught in the gold wrapper',riddle:'Cosmo gave it up! Gold on the outside, your face on the inside. What did I make for your thirtieth?'},
-  {key:'date',from:'Tucked behind your card',riddle:'Last level, birthday boy. Same sizzling grill where I left my purse, or somewhere only you have in mind? You get to pick our next date. <3'},
-  {key:'done',from:'One last scrap of paper',riddle:'You found everything, Nico. Now come tell me which date you picked and collect the first of those 30 kisses. ♡ Juliette'}
+  {key:'date',from:'Tucked behind your card',riddle:'I tucked two birthday gifts behind our card!! On December 24 you get to pick our next date AND where we take a trip together. Key West maybe?? 🌴'},
+  {key:'done',from:'One last scrap of paper',riddle:'You found everything, Nico. Now come tell me about our date and our trip and collect the first of those 30 kisses. ♡ Juliette'}
 ];
 let charms=new Set();
 try{charms=new Set(JSON.parse(sessionStorage.getItem('nico-charms')||'[]'))}catch{}
+// Midnight on Nico’s birthday in Bradenton (Eastern Standard Time).
+function birthdayOpen(){return Date.now()>=Date.parse('2026-12-24T00:00:00-05:00')}
+function birthdayPicks(){
+  try{return JSON.parse(localStorage.getItem('birthday-bay-plans')||'{}')||{}}catch{return {}}
+}
+function saveBirthdayPick(key,value){
+  if(!birthdayOpen())return false;
+  localStorage.setItem('birthday-bay-plans',JSON.stringify({...birthdayPicks(),[key]:value}));
+  return true;
+}
 function currentNote(){
   const flags={letter:'read-letter',cosmo:'cosmo-caught',card:'card-open',date:'date'};
   return notes.find(note=>{
     if(note.kind==='catch')return !caught.includes(note.key);
     if(note.kind==='charm')return !charms.has(note.key);
+    if(note.key==='date')return !birthdayOpen() || !birthdayPicks().date || !birthdayPicks().trip;
     if(note.key==='done')return true;
     try{return !sessionStorage.getItem('nico-'+flags[note.key])}catch{return true}
   });
@@ -236,7 +247,7 @@ function surpriseProgress(){
   get('noteTag').textContent='From Juliette';
   get('nextClue').setAttribute('aria-label','Open Juliette’s chest. '+noteLabel+'. '+note.from);
   get('foldedTitle').textContent=note.from;
-  if(note.key==='done')get('dateNav').textContent='Our date ♡';
+  get('dateNav').textContent=note.key==='done'?'Our plans ♡':'Birthday gifts';
 
   const phases=[['Trail',5],['Letter',6],['Cosmo',7],['Card',8],['Date',9]];
   get('questSteps').replaceChildren(...phases.map(([name,goal])=>{
@@ -388,6 +399,7 @@ get('restartGame').onclick=()=>{
 };
 get('openLog').onclick=()=>{
   get('restartGame').closest('details').open=false;
+  get('coupleFeature').hidden=localStorage.getItem('birthday-bay-couple-card')!=='yes' && sessionStorage.getItem('nico-card-open')!=='yes';
   renderBinder();
   get('entries').replaceChildren();
   stops.forEach((s,i)=>{

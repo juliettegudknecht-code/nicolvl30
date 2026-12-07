@@ -118,3 +118,21 @@
 .terrain .shinyPin:before{color:#e1b9ff;text-shadow:1px 1px #3c2649,-1px -1px #563768}
 .shinyEdition .foilFace:has(.foilPrint:not([hidden])):before{filter:drop-shadow(8px 9px 0 #d3acffb8)}
 @media(prefers-reduced-motion:no-preference){.welcomePhotos:before{animation:foilTwinkle 3.2s .5s ease-in-out infinite alternate}}
+#coupleFeature{display:flex;align-items:center;gap:15px;width:100%;margin:8px 0;padding:12px;text-align:left;border:3px double #f6dca1;border-radius:10px;color:#fff2c7;background:linear-gradient(130deg,#42304f,#472f42 60%,#69482d)}
+#coupleFeature[hidden],#tripGift [hidden]{display:none}
+#coupleFeature img{width:clamp(70px,20%,104px);height:auto;border-radius:4px;box-shadow:0 2px 8px #211326}
+#coupleFeature span{display:grid;gap:5px}#coupleFeature small,#birthdaySeal small{color:#fed997;font:600 15px GameLabel,sans-serif}#coupleFeature strong{font:italic 700 clamp(22px,6vw,30px) CardTitle,sans-serif}#coupleFeature b{font:600 17px GameLabel,sans-serif;color:#f8d8ff}
+.dexCoupleArt{display:block;width:min(76vw,345px,48dvh);height:auto;margin:auto}.dexCoupleSave,#dexPlans,#tripGift button{display:block;min-height:44px;padding:10px;border:1px solid #a56e44;border-radius:7px;color:#422c36;background:#ffce93;font:600 17px GameLabel,sans-serif;text-align:center}
+.dexCoupleSave{margin:8px auto 0}#dexPlans{width:100%}#birthdaySeal{padding:28px 20px;background:#26394d;color:#fff4df}#birthdaySeal h2{margin:10px 0}#birthdaySeal p,#tripGift p{font:22px/1.25 NicoHand,cursive}#birthdaySeal strong{color:#ffdda0}
+#tripGift{margin:15px 0;padding:14px;border-radius:9px;border:2px dashed #dba86f;background:#f4ebd5;color:#263b38}#tripGift small,#tripGift h3,#tripGift p{color:#334839}#tripGift h3{margin:4px 0;font:600 22px GameLabel,sans-serif}#tripGift p{margin:6px 0 10px}#tripOptions{display:flex;gap:6px;flex-wrap:wrap}#tripGift input{width:100%;font-size:16px;padding:8px}#tripChoice:not(:empty){display:block;padding:8px 0;font:600 20px GameLabel,sans-serif;overflow-wrap:anywhere}#rewardScene[data-panel=dateScene],#rewardScene[data-panel=birthdaySeal]{overflow-y:auto;max-height:90dvh}
+#appDock [aria-current="page"]{background:#4f365f;box-shadow:inset 0 -3px #ffaf60}
+#trainerSound,#nextClue,#openLog,#tripGift #otherTrip,#tripGift #editTrip,#dateScene #customDate,#dateScene #editDate,.foilTools .flip,.dexCoupleSave{background:#553568;color:#fff4fd;border:1px solid #ba96cb;border-bottom:3px solid #d5a5ee}
+#nextClue strong,#nextClue #foldedTitle,#nextClue #noteTag{color:#fff1e3}
+#dexPlans,#dateScene #hibachi,#tripGift #keyWest,#tripGift form button,#dateIdea button,.foilTools .savePrint,#dateScene #saveTicket{background:#ffba73;color:#412719;border:1px solid #96592c;border-bottom:3px solid #a9602d}
+#dateScene #editDate{border-radius:6px;padding:5px 12px}
+html{background:#f29852}
+body{background:#f29852 linear-gradient(145deg,#ffd3a0 0%,#ffac69 45%,#ec8a49 100%) fixed;color:#3d2638}
+main>header .brand{color:#412539}
+#bayWelcome{background:linear-gradient(145deg,#ffa359e8,#ffbd82df 53%,#ed945edb),url(birthday-bay.webp) center/cover}
+main .trailDock{background:#fff0db;border-color:#a76a43;border-top-color:#ce6b2f;box-shadow:0 3px #ad7149}
+.mapfoot{background:#ffdfba;border-color:#bc8254}

@@ -48,21 +48,64 @@ reward.addEventListener('close',()=>cancelAnimationFrame(chaseFrame));
 function openBirthdayCard(){
   if(!['card','date','done'].includes(currentNote().key)){showQuestHelp();return}
   const card=get('card');card.querySelector('img').src='../Nico-Lv-30.png';
+  localStorage.setItem('birthday-bay-couple-card','yes');
   sessionStorage.setItem('nico-card-open','yes');surpriseProgress();rewardPanel('card');
 }
 get('cardNote').onclick=()=>{showNote()};
 get('card').querySelector('.closeCard').onclick=()=>reward.close();
+get('coupleFeature').onclick=()=>{
+  const image=new Image();image.src='../Nico-Lv-30.png';image.alt='Nico and Juliette’s gold birthday card';image.className='dexCoupleArt';
+  const save=document.createElement('a');save.href=image.src;save.download='Nico-Lv-30.png';save.textContent='Save our card ↓';save.className='dexCoupleSave';
+  get('binderSlot').replaceChildren(image,save);get('binderView').showModal();
+};
+get('dexPlans').onclick=()=>{get('log').close();openDates()};
 function openDates(){
-  if(!['date','done'].includes(currentNote().key)){showQuestHelp();return}
+  if(!birthdayOpen()){rewardPanel('birthdaySeal');return}
+  const picks=birthdayPicks();
+  if(picks.date)displayDate(picks.date.kind,picks.date.place,'Our next date is picked!!');
+  renderTrip(picks.trip);
   rewardPanel('dateScene');
+  syncLastNote();
 }
+function refreshBirthday(){
+  get('dexPlans').textContent=birthdayOpen()?'Open your date & trip picks 🌴':'Birthday gifts · Opens Dec 24 🌴';
+  if(birthdayOpen() && reward.open && reward.dataset.panel==='birthdaySeal')openDates();
+}
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)refreshBirthday()});
+function watchBirthday(){
+  refreshBirthday();
+  if(!birthdayOpen())setTimeout(watchBirthday,Math.min(2147483647,Math.max(1,Date.parse('2026-12-24T00:00:00-05:00')-Date.now())));
+}
+watchBirthday();
+function syncLastNote(){get('dateNote').hidden=currentNote().key!=='done'}
+function renderTrip(place){
+  get('tripOptions').hidden=!!place;get('tripForm').hidden=true;get('editTrip').hidden=!place;
+  get('tripChoice').textContent=place?'✈  Nico & Juliette → '+place:'';
+}
+function chooseTrip(place){
+  if(!place || !saveBirthdayPick('trip',place))return;
+  renderTrip(place);surpriseProgress();syncLastNote();
+}
+get('keyWest').onclick=()=>chooseTrip('Key West');
+get('otherTrip').onclick=()=>{get('tripForm').hidden=false;get('tripPlace').focus()};
+get('tripForm').onsubmit=event=>{
+  event.preventDefault();const input=get('tripPlace');
+  if(!input.value.trim()){input.value='';input.reportValidity();return}
+  chooseTrip(input.value.trim());
+};
+get('editTrip').onclick=()=>{renderTrip('');get('keyWest').focus()};
 function chooseDate(choice,message){
+  const place=choice==='hibachi'?'Hibachi for two':get('datePlace').value.trim()||'Nico’s surprise date';
+  if(!saveBirthdayPick('date',{kind:choice,place}))return;
   sessionStorage.setItem('nico-date',choice);
+  displayDate(choice,place,message);surpriseProgress();syncLastNote();
+}
+function displayDate(choice,place,message){
   get('dateIdea').hidden=true;
   get('hibachi').setAttribute('aria-pressed',String(choice==='hibachi'));
   get('customDate').setAttribute('aria-pressed',String(choice==='custom'));
   get('dateTitle').textContent='It’s a date ♡';
-  get('ticketPlace').textContent=choice==='hibachi'?'Hibachi for two':get('datePlace').value.trim() || 'Nico’s surprise date';
+  get('ticketPlace').textContent=place;
   get('dateTicket').hidden=false;get('editDate').hidden=false;
   get('dateScene').classList.add('hasTicket');
   const party=get('dateTicket').querySelector('.ticketParty');
@@ -71,7 +114,7 @@ function chooseDate(choice,message){
     const sprite=document.createElement('canvas');drawCreature(sprite,stop);party.append(sprite);
   }
   const pug=new Image();pug.src='../cosmo.webp';pug.alt='';party.append(pug);
-  get('dateMsg').textContent=message;get('dateNote').hidden=false;surpriseProgress();
+  get('dateMsg').textContent=message;
 }
 get('hibachi').onclick=()=>chooseDate('hibachi','Hibachi it is!! Save me the seat next to you. And remind me to grab my purse before we leave this time lol. <3');
 get('customDate').onclick=()=>{
