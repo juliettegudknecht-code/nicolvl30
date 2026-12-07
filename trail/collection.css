@@ -136,3 +136,33 @@ main>header .brand{color:#412539}
 #bayWelcome{background:linear-gradient(145deg,#ffa359e8,#ffbd82df 53%,#ed945edb),url(birthday-bay.webp) center/cover}
 main .trailDock{background:#fff0db;border-color:#a76a43;border-top-color:#ce6b2f;box-shadow:0 3px #ad7149}
 .mapfoot{background:#ffdfba;border-color:#bc8254}
+
+/* Keep the desktop map and its controls inside a single game window. */
+@media(min-width:850px) and (min-height:541px), (min-width:850px) and (pointer:fine){
+ body>main{width:min(100%,1120px,calc(118dvh + 295px));height:min(100dvh,900px);min-height:0;grid-template-columns:minmax(0,1fr) clamp(250px,26vw,315px);grid-template-rows:auto minmax(0,1fr) auto;align-content:stretch;gap:8px 12px}
+ .installed body>main{height:min(calc(100dvh - 58px - env(safe-area-inset-bottom)),900px)}
+ main>.atlas{grid-area:2/1;align-self:stretch;display:grid;grid-template-rows:minmax(0,1fr) auto auto;min-height:0;min-width:0}
+ main .atlas .terrain{height:100%;max-height:none;min-height:0;width:100%;aspect-ratio:auto}
+ main>.trailDock{grid-area:2/2;align-self:start;display:grid;grid-template-columns:minmax(0,1fr);max-height:100%;min-height:0;min-width:0;overflow:auto;overscroll-behavior:contain}
+ main>.trailDock>:is(.objective,.mission,.gift,#envelope,.mapGames,.themeAudio){grid-column:1;min-width:0}
+ main>.trailDock .mapGames{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+ main>.trailDock .mapGames button{min-width:0;white-space:normal;overflow-wrap:anywhere;line-height:1.1}
+ main>.trailDock:not(.bagOpen)>.mission{display:block}
+ main>.trailDock:not(.bagOpen)>:is(.gift,#envelope){display:flex}
+ main>.trailDock:not(.bagOpen)>.themeAudio:not([hidden]):has(iframe){display:block}
+ main>header{grid-area:1/1/2/-1}main>footer{grid-area:3/1/4/-1}#bagToggle{display:none}
+ body>dialog:not(#packScene){max-width:calc(100vw - 24px);max-height:calc(100dvh - 24px);overflow-y:auto;overscroll-behavior:contain}
+}
+@media(min-width:850px) and (pointer:fine){main>.trailDock:not(.bagOpen)>.mapGames{display:grid}}
+#duoGame{width:min(92vw,420px);padding:0;overflow:auto;max-height:90dvh;border:3px solid #a885ac;border-radius:12px;background:#fff2db;color:#402944}
+#duoGame section{padding:20px}#duoGame small{display:block;margin-right:38px;color:#6b426b;font:600 14px GameLabel,sans-serif}
+#duoTitle{margin:6px 24px 8px 0;color:#422b49;font:italic 700 30px CardTitle,sans-serif}#duoGame #duoStatus{color:#473445;font:21px/1.2 NicoHand,cursive}
+#duoBoard{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+#duoGame [hidden]{display:none}
+.duoTile{position:relative;aspect-ratio:4/5;max-height:21dvh;border:3px double #ffc67e;border-radius:7px;background:repeating-linear-gradient(130deg,#513661 0 8px,#634271 8px 16px);color:#ffdb95;font:28px Georgia}
+.duoTile img{display:none;width:100%;height:100%;position:absolute;inset:0;object-fit:contain}.duoTile.faceUp{background:#f5dcbc}.duoTile.faceUp img{display:block}.duoTile.faceUp span{display:none}.duoTile:disabled{opacity:1;border-color:#99724b}
+.duoLaunch,#duoFromReward{display:block;min-height:44px;width:100%;padding:8px;margin:8px 0;border:1px solid #b38ac8;border-radius:6px;background:#553665;color:#ffedfc;font:600 18px GameLabel,sans-serif}
+#duoPrize img{display:block;max-width:100%;width:auto;max-height:54dvh;margin:auto;border-radius:6px}
+.duoTile:not(.faceUp)::before,#duoPrize:not([hidden])::before{content:"";position:absolute;inset:0;pointer-events:none;border-radius:inherit;background-image:radial-gradient(circle at 17% 19%,#fff2b6 0 1.2px,transparent 1.8px),radial-gradient(circle at 83% 29%,#fbd080 0 1px,transparent 1.6px),radial-gradient(circle at 24% 78%,#eabb6e 0 .9px,transparent 1.5px),radial-gradient(circle at 71% 89%,#ffdc92 0 1.3px,transparent 1.9px);background-size:83px 97px}
+#duoPrize{position:relative;isolation:isolate}#duoPrize:not([hidden])::before{inset:0 0 54px;z-index:-1;background-size:61px 73px}
+@media(prefers-reduced-motion:no-preference){#duoPrize:not([hidden])::before{animation:prizeGlow 2.8s ease-in-out infinite alternate}@keyframes prizeGlow{from{opacity:.45}to{opacity:1}}}

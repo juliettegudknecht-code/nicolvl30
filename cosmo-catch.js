@@ -47,7 +47,8 @@ chaseDialog.querySelector('.cosmoTarget').onclick=()=>{if(!hasPack)biscuit.click
 reward.addEventListener('close',()=>cancelAnimationFrame(chaseFrame));
 function openBirthdayCard(){
   if(!['card','date','done'].includes(currentNote().key)){showQuestHelp();return}
-  const card=get('card');card.querySelector('img').src='../Nico-Lv-30.png';
+  get('card').querySelector('img').src='../Nico-Lv-30.png';
+  updateDuoLabels();
   localStorage.setItem('birthday-bay-couple-card','yes');
   sessionStorage.setItem('nico-card-open','yes');surpriseProgress();rewardPanel('card');
 }
@@ -56,7 +57,8 @@ get('card').querySelector('.closeCard').onclick=()=>reward.close();
 get('coupleFeature').onclick=()=>{
   const image=new Image();image.src='../Nico-Lv-30.png';image.alt='Nico and Juliette’s gold birthday card';image.className='dexCoupleArt';
   const save=document.createElement('a');save.href=image.src;save.download='Nico-Lv-30.png';save.textContent='Save our card ↓';save.className='dexCoupleSave';
-  get('binderSlot').replaceChildren(image,save);get('binderView').showModal();
+  const hunt=document.createElement('button');hunt.type='button';hunt.className='duoLaunch';hunt.textContent=duoLabel();hunt.onclick=openDuoGame;
+  get('binderSlot').replaceChildren(image,hunt,save);get('binderView').showModal();
 };
 get('dexPlans').onclick=()=>{get('log').close();openDates()};
 function openDates(){
