@@ -4,3 +4,29 @@
 .gameAudio{max-width:420px;margin:0 auto 12px}.gameAudio iframe{display:block;width:100%;height:200px;border:0;border-radius:5px}.gameAudio:empty{display:none}
 .gameAudio{display:flex;align-items:center;justify-content:space-between;gap:8px;background:#19283b;padding:8px;border:1px solid #485b72;border-radius:5px}.radioKeys{display:grid;gap:7px}.radioKeys button{padding:8px;color:#f7efd8;background:#2b4058;border:1px solid #74899b;border-radius:4px}.gameAudio iframe{width:min(65%,320px);min-width:200px;height:200px}
 .soundStrip[hidden]{display:none}.soundStrip{width:min(100%,400px);margin:8px auto}.soundStrip iframe{width:100%;border:0;display:block}.soundStrip button{display:block;margin:0 0 4px auto}
+
+#cosmoEncounter.caught .catchHabitat{background:radial-gradient(ellipse at 50% 90%,#45644b,#243a48 62%,#142339);overflow:hidden}
+.caught .catchAura{display:none}.caught .catchHabitat img:not(.pikaPal){transform:translateX(-12%)}
+.cosmoLoot{position:absolute;z-index:3;bottom:13%;left:58%;width:48px;height:64px;display:grid;place-content:center;text-align:center;padding:4px;background:linear-gradient(130deg,#865a25,#ffdf80 44%,#bd8b42 58%,#fce39d);border:3px double #ffec9e;color:#382c2d;font:700 11px/1.2 BayExo,Arial,sans-serif;box-shadow:2px 3px 0 #172e39;transform:rotate(9deg);animation:lootDrop .42s ease-out}.cosmoLoot[hidden]{display:none}
+@keyframes lootDrop{from{opacity:0;transform:translate(-18px,-18px) rotate(-12deg)}}
+div#card{box-sizing:border-box;width:min(97%,620px);max-width:620px;max-height:94dvh;padding:clamp(10px,2vw,20px);background:#142234;color:#fff2c7;border:2px solid #c6a464;border-radius:8px;text-align:center;overflow:auto}#card #rewardTitle{margin:0 0 8px;font:700 clamp(20px,4vw,32px)/1.15 BayExo,Arial,sans-serif}
+.cardShowcase{display:grid;place-items:center;padding:10px;border-block:1px solid #887544;background:radial-gradient(ellipse at center,#60513c,#213049 62%,#101c2e)}
+#card .cardShowcase img{display:block;height:auto;width:auto;max-width:100%;max-height:min(55dvh,500px);filter:drop-shadow(0 4px 5px #070a0e);border-radius:8px}
+#card .rewardNote{margin:4px 0 8px;color:#f1d9a3;font:600 24px/1.15 NicoHand,cursive}
+#card .card-actions{position:static;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px;margin:0;padding:0;background:transparent}
+#card #saveHint:empty{display:none}
+@media(max-height:520px) and (orientation:landscape){#card:not([hidden]){width:min(95%,660px);display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:6px}#card .cardShowcase{grid-column:1;grid-row:1/5}#card .cardShowcase img{max-height:72dvh}#card .card-actions{display:grid}}
+@media(prefers-reduced-motion:reduce){.cosmoLoot{animation:none}}
+#card .card-actions button,#card .card-actions a,.dateChoices button{display:inline-grid;align-items:center;min-height:42px;padding:7px 12px;border:1px solid #75888f;border-radius:4px;background:#273b4e;color:#f9f3dd;text-decoration:none;font:700 15px/1.2 BayExo,Arial,sans-serif}
+#card .card-actions .primary{background:#f6dfaa;color:#403644;border-color:#c1a169}
+#dateScene{width:min(390px,93vw);color:#fff4da;background:#1c3041;border:2px solid #778b8a;border-radius:8px}
+#dateScene section{padding:22px 18px 18px}#dateScene small{color:#c7d8cb;font:700 11px BayRoboto,Arial,sans-serif;letter-spacing:.08em}#dateScene h2{margin:8px 0 15px;font:700 26px/1.15 BayExo,Arial,sans-serif}#dateScene p{color:#f5e4c8;font:600 22px/1.2 NicoHand,cursive}
+.dateChoices{display:flex;flex-wrap:wrap;gap:8px}.dateChoices button[aria-pressed=true]{background:#f1d89d;color:#302d37}
+#dateIdea:not([hidden]){display:grid;gap:7px;margin:14px 0}#dateIdea label{font:600 18px NicoHand,cursive}#dateIdea input,#dateIdea button{min-height:42px;padding:6px 10px;border:1px solid #bbaa8b;border-radius:4px;font:16px BayRoboto,Arial,sans-serif}#dateIdea input{color:#392e39;background:#fff3df}#dateIdea button{background:#e6cc97;color:#3c3035}
+#rewardScene{box-sizing:border-box;width:min(450px,94vw);max-height:91dvh;overflow:auto;padding:0;background:#182a3a;color:#fff4d6;border:2px solid #ad9265;border-radius:9px;box-shadow:0 15px 45px #050a1399}
+#rewardScene>[hidden]{display:none!important}
+#rewardScene>#cosmoEncounter,#rewardScene>#card,#rewardScene>#dateScene{margin:0;width:100%;max-width:none;max-height:none;border:0;box-shadow:none;border-radius:0}
+#rewardNote{position:relative;background:#fbefd9;color:#45384a}
+#rewardScene #rewardNote .close{top:6px;right:6px}
+#rewardScene:has(#card:not([hidden])){border-color:#dec17b}
+#rewardScene h2:focus{outline:none}

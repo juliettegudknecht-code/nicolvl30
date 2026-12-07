@@ -14,7 +14,8 @@
  let collected=0,at=8,to=null,t=0,dir=null,queued=null,prev=0,anim=0,x=nodes[at][0],y=nodes[at][1];
  const buddy=document.getElementById('buddy'),count=document.getElementById('biscuits'),pika=document.getElementById('trailPika');
  let heading='right';
- let route=null;
+ let route=null,requestedStop=null;
+ const stopNodes=[13,7,3];
  try{
    const saved=JSON.parse(sessionStorage.getItem('nico-biscuits')||'[]');
    if(Array.isArray(saved))for(const index of new Set(saved)){if(crumbs[index]){crumbs[index].eaten=true;collected++}}
@@ -54,12 +55,19 @@
    buddy.classList.add('walking');
    const [ax,ay]=nodes[at],[bx,by]=nodes[to];t=Math.min(1,t+delta*20/Math.hypot(bx-ax,by-ay));
    x=ax+(bx-ax)*t;y=ay+(by-ay)*t;position();
-   if(t===1){at=to;to=null;const stop={0:2,7:1,13:0}[at];if(stop!==undefined)select(stop)}
+   if(t===1){
+     at=to;to=null;
+     const stop=stopNodes.indexOf(at);
+     if(stop>=0 && (requestedStop===stop || (requestedStop===null && currentNote().key===stops[stop].name))){
+       route=null;dir=null;queued=null;requestedStop=null;prev=0;buddy.classList.remove('walking');
+       startEncounter(stop);return;
+     }
+   }
    anim=requestAnimationFrame(frame);
  }
  function walk(input){
    if(!directions.includes(input)||document.querySelector('dialog[open]'))return;
-   route=null;
+   route=null;requestedStop=null;
    if(!anim)prev=0;
    if(to!==null&&dir===reverse[input]){[at,to]=[to,at];t=1-t;dir=input;heading=input;buddy.classList.toggle('west',heading==='left');queued=null}
    else queued=input;
@@ -72,6 +80,16 @@
    const rect=terrain.getBoundingClientRect();
    const distance=([nx,ny])=>Math.hypot(rect.left+nx*rect.width/100-clientX,rect.top+ny*rect.height/100-clientY);
    const destination=nodes.reduce((best,node,i)=>distance(node)<distance(nodes[best])?i:best,0);
+   requestedStop=null;routeTo(destination);
+ }
+ terrain.addEventListener('walk-to-encounter',event=>{
+   requestedStop=event.detail;
+   if(to===null && at===stopNodes[requestedStop]){
+     const stop=requestedStop;requestedStop=null;startEncounter(stop);return;
+   }
+   routeTo(stopNodes[requestedStop]);
+ });
+ function routeTo(destination){
    const start=to===null?at:to;
    const paths=new Map([[start,[]]]),frontier=[start];
    for(const node of frontier){

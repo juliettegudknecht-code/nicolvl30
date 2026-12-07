@@ -5,9 +5,16 @@
 <meta name="theme-color" content="#0b1823"><title>Nico Lv. 30 · Birthday Bay</title>
 <link rel="manifest" href="./app.webmanifest">
 <script>
-const packRequested=new URLSearchParams(location.search).get('pack')==='1' ||
-  ['#party','#quests','#dates','#card'].includes(location.hash);
-if(!packRequested)location.replace('./trail/?launch=map-v23');
+const params=new URLSearchParams(location.search);
+const packRequested=window!==window.parent && params.get('inmap')==='1' && params.get('pack')==='1';
+if(!packRequested){
+  const map=new URL('./trail/',location.href);
+  map.searchParams.set('launch','map-v25');
+  const scene=location.hash.slice(1);
+  if(['party','quests','dates','card'].includes(scene))map.hash=scene;
+  else if(params.get('pack')==='1')map.hash='card';
+  location.replace(map.href);
+}
 </script>
 <style>html{background:#0b1823;color:#edf7f1;font:18px system-ui}a{color:#92ead1}</style>
 </head>
@@ -16,8 +23,8 @@ if(!packRequested)location.replace('./trail/?launch=map-v23');
 if(packRequested){
   const loading=document.createElement('p');loading.id='loading';loading.textContent='Opening Nico’s birthday pack…';
   document.body.append(loading);
-  const run=document.createElement('script');run.src='./run.js?v=23';
-  run.onload=()=>{const pack=document.createElement('script');pack.src='./birthday-loader.js?v=23';document.body.append(pack)};
+  const run=document.createElement('script');run.src='./run.js?v=25';
+  run.onload=()=>{const pack=document.createElement('script');pack.src='./birthday-loader.js?v=25';document.body.append(pack)};
   document.body.append(run);
 }
 </script></body></html>

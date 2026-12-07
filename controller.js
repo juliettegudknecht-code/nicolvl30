@@ -13,7 +13,7 @@
    options[(i+direction+options.length)%options.length].focus();browsing=true;
  }
  function runButton(index,dlg){
-   if(index===1){if(dlg)dlg.close();else if(!onMap){if(parent!==window)parent.postMessage('nico-return-map',location.origin);else location.assign('./trail/')}browsing=false;return}
+   if(index===1){if(dlg&&!onMap&&['card','cosmoEncounter'].includes(dlg.id))parent.postMessage('nico-return-map',location.origin);else if(dlg)dlg.close();else if(!onMap){if(parent!==window)parent.postMessage('nico-return-map',location.origin);else location.assign('./trail/')}browsing=false;return}
    if(index===4||index===5){focusStep(dlg||document,index===5?1:-1);return}
    if(onMap&&!dlg){
      if(index===2){by('openLog').click();browsing=false;return}
@@ -22,15 +22,9 @@
    }
    if(index!==0)return;
    if(browsing&&document.activeElement?.matches('button,a,input[type="radio"]')){document.activeElement.click();browsing=false;return}
-   if(dlg){(dlg.querySelector('.primary,.tossBiscuit')||dlg.querySelector('#close,.close')||dlg.querySelector('button'))?.click();return}
-   if(onMap){by('visit').click();return}
-   if(!by('lock')?.hidden){
-     const chosen=document.querySelector('input[name=starter]:checked')||document.querySelector('input[name=starter]');
-     if(chosen)chosen.checked=true;
-     if(!by('word').value)by('word').value='Nico';by('gate').requestSubmit();return;
-   }
-   if(!by('levelScene')?.hidden){by('levelUp').click();return}
-   by('booster')?.click();
+   if(dlg){const options=controls(dlg);(options.find(b=>b.matches('.primary,.tossBiscuit'))||options[0])?.click();return}
+   if(onMap){by('nextClue').click();return}
+   controls(document)[0]?.click();
  }
  function poll(){
    frameId=requestAnimationFrame(poll);

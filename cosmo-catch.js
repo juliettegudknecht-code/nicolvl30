@@ -1,88 +1,70 @@
-(() => {
- const byId=id=>document.getElementById(id);
- byId('lock').inert=false;
- let collection=[];try{const saved=JSON.parse(sessionStorage.getItem('nico-bay-guide')||'[]');if(Array.isArray(saved))collection=saved}catch{}
- const required=['Squirtle','Charmander','Rayquaza'];
- const missing=required.filter(name=>!collection.includes(name));
- const complete=missing.length===0;
- const lockedText=(3-missing.length)+' of 3 Pokémon caught. Find '+missing.join(', ')+' before opening your letter and chasing Cosmo.';
- function showLock(){
-   const block=byId('birthdayLetter');block.hidden=false;block.scrollIntoView({block:'center'});
- }
- if(!complete){
-   const block=byId('birthdayLetter');block.replaceChildren();
-   const title=document.createElement('h2'),note=document.createElement('p'),link=document.createElement('a');
-   title.textContent='Nico’s surprise';note.textContent=lockedText;link.href='./trail/';link.textContent='Return to the trail ▸';
-   block.append(title,note,link);
-   byId('readLetter').onclick=()=>{byId('gift').hidden=true;byId('levelScene').hidden=false;showLock()};
- }
- const storageKey='nico-cosmo-caught';
- let caught=false;
- try{caught=sessionStorage.getItem(storageKey)==='yes'}catch{}
- const dialog=document.createElement('dialog');
- dialog.id='cosmoEncounter';
- dialog.setAttribute('aria-labelledby','catchTitle');
- dialog.innerHTML='<button type="button" class="leaveCatch" aria-label="Leave encounter">×</button><div class="catchHabitat"><div class="catchAura"></div><img class="pikaPal leftPal" src="./pika.png" alt="Pikachu"><img class="pikaPal rightPal" src="./pika.png" alt="Pikachu"><img src="./cosmo.webp" alt="Cosmo in his green vest"></div><section><small>BIRTHDAY ENCOUNTER</small><h2 id="catchTitle">Cosmo has your card!</h2><p role="status">Toss a biscuit when the ring turns gold.</p><button type="button" class="tossBiscuit">Toss a biscuit</button></section>';
- document.body.append(dialog);
- const style=document.createElement('link');style.rel='stylesheet';style.href='./cosmo-catch.css?v=23';document.head.append(style);
- const paper=document.createElement('link');paper.rel='stylesheet';paper.href='./letter.css';document.head.append(paper);
- const sign=document.querySelector('#birthdayLetter .signature');if(sign)sign.textContent='Juliette';
- const toggle=document.createElement('button');toggle.id='trainerSound';toggle.className='subtle';toggle.textContent='♫ Sound';document.querySelector('header').append(toggle);
- const dateNotes={hibachi:'Hibachi again? Remind me to grab my purse before we leave this time lol. Save me the seat next to you. <3',aquarium:'Another Mote selfie, same pose? This time you can introduce me to your manatee coworkers. <3'};
- for(const choice of Object.keys(dateNotes)){
-   byId(choice).addEventListener('click',()=>{byId('dateMsg').textContent=dateNotes[choice]});
-   if(byId(choice).getAttribute('aria-pressed')==='true')byId('dateMsg').textContent=dateNotes[choice];
- }
- const back=document.createElement('a');back.href='./trail/';back.textContent='‹ Trail map';back.className='trailReturn';document.querySelector('header').prepend(back);
- const toss=dialog.querySelector('.tossBiscuit'),feedback=dialog.querySelector('[role=status]'),aura=dialog.querySelector('.catchAura');
- let frame=0,start=0,tries=0;
- const progress=now=>(1+Math.cos((now-start)*Math.PI/1150))/2;
- const target=()=>Math.min(.86,.40+tries*.12);
- function tick(now){
-   const value=progress(now);aura.style.transform='translate(-50%,-50%) scale('+(.58+.42*value)+')';
-   aura.classList.toggle('gold',value<=target());frame=requestAnimationFrame(tick);
- }
- const openCard=byId('view').onclick;
- const reveal=()=>{openCard();try{sessionStorage.setItem('nico-card-open','yes')}catch{}};
- byId('view').onclick=()=>{
-   if(!complete){byId('readLetter').click();return}
-   if(caught){reveal();return}
-   tries=0;start=performance.now();feedback.textContent='Toss a biscuit when the ring turns gold.';
-   dialog.showModal();tick(start);toss.focus();
- };
- if(!complete){byId('view').textContent='See surprise progress';document.querySelector('.tear').textContent='Catch all three Pokémon first ▸'}
- else if(!caught){byId('view').textContent='Find Cosmo to open your card';document.querySelector('.tear').textContent='Cosmo has the pack. Catch him! ▸'}
- toss.onclick=()=>{
-   if(caught){dialog.close();reveal();return}
-   if(progress(performance.now())>target() && tries<5){
-     tries++;feedback.textContent=tries===1?'He dodged it! Wait for the gold ring.':'Cosmo is getting closer. Try another biscuit.';return;
-   }
-   caught=true;if(window.pikaCall)window.pikaCall();try{sessionStorage.setItem(storageKey,'yes')}catch{}
-   cancelAnimationFrame(frame);aura.classList.add('gold');dialog.classList.add('caught');
-   byId('catchTitle').textContent='Caught Cosmo!';feedback.textContent='Piiiiikaaaa! The pug dropped something shiny. What’s hiding in the foil?';
-   toss.textContent='Open my birthday card';byId('view').textContent='Reveal your Pokémon card';document.querySelector('.tear').textContent='Open your birthday card ▸';
- };
- dialog.querySelector('.leaveCatch').onclick=()=>dialog.close();
- dialog.addEventListener('close',()=>cancelAnimationFrame(frame));
-
- if(new URLSearchParams(location.search).get('chase')==='1'){
-   const gift=byId('gift');
-   const observer=new MutationObserver(()=>{
-     if(gift.hidden)return;
-     observer.disconnect();
-     byId('view').click();
-   });
-   observer.observe(gift,{attributes:true,attributeFilter:['hidden']});
- }
- if(window.parent!==window && new URLSearchParams(location.search).has('inmap')){
-   document.addEventListener('click',event=>{
-     const link=event.target.closest('a');if(!link||link.origin!==location.origin||!link.pathname.endsWith('/trail/'))return;
-     event.preventDefault();parent.postMessage('nico-return-map',location.origin);
-   });
-   if(sessionStorage.getItem('nico-level')==='30'){
-     const starter=sessionStorage.getItem('nico-starter');
-     const choice=[...document.querySelectorAll('input[name=starter]')].find(input=>input.value===starter);
-     if(choice){choice.checked=true;byId('word').value='Nico';byId('gate').requestSubmit()}
-   }
- }
-})();
+// Rewards live on the trail. Closing any of these dialogs leaves Cosmo where he was.
+const chaseDialog=get('cosmoEncounter'),biscuit=chaseDialog.querySelector('.tossBiscuit');
+const aura=chaseDialog.querySelector('.catchAura'),chaseText=chaseDialog.querySelector('[role=status]');
+let chaseFrame=0,chaseStart=0,tries=0,hasPack=false;
+const reward=get('rewardScene');
+function rewardPanel(id){
+  for(const panel of reward.children)panel.hidden=panel.id!==id;
+  reward.dataset.panel=id;
+  if(!reward.open)reward.showModal();
+  reward.scrollTop=0;
+  const heading=get(id).querySelector('h2');
+  if(heading){heading.tabIndex=-1;heading.focus({preventScroll:true})}
+}
+function ringSize(now){return (1+Math.cos((now-chaseStart)*Math.PI/1150))/2}
+function inRange(now){return ringSize(now)<=Math.min(.86,.4+tries*.12)}
+function drawChase(now){
+  aura.style.transform='translate(-50%,-50%) scale('+(.58+.42*ringSize(now))+')';
+  aura.classList.toggle('gold',inRange(now));
+  chaseFrame=requestAnimationFrame(drawChase);
+}
+function openCosmo(){
+  if(currentNote().key!=='cosmo'){showQuestHelp();return}
+  hasPack=false;tries=0;chaseStart=performance.now();
+  chaseDialog.classList.remove('caught');chaseDialog.querySelector('.cosmoLoot').hidden=true;
+  get('catchTitle').textContent='Cosmo has your card!';
+  chaseText.textContent='Toss a biscuit when the ring turns gold.';biscuit.textContent='Toss a biscuit';
+  rewardPanel('cosmoEncounter');drawChase(chaseStart);biscuit.focus({preventScroll:true});
+}
+biscuit.onclick=()=>{
+  if(hasPack){showNote();return}
+  if(!inRange(performance.now()) && tries<5){
+    tries++;chaseText.textContent=tries===1?'He dodged it! Wait for the gold ring.':'That got his attention. Try another biscuit.';return;
+  }
+  hasPack=true;sessionStorage.setItem('nico-cosmo-caught','yes');surpriseProgress();
+  cancelAnimationFrame(chaseFrame);chaseDialog.classList.add('caught');chaseDialog.querySelector('.cosmoLoot').hidden=false;
+  get('catchTitle').textContent='Cosmo dropped the pack!';
+  chaseText.textContent='One biscuit and he gives up my whole surprise lol.';
+  biscuit.textContent='Unfold the note on my pack ♡';
+};
+reward.addEventListener('close',()=>cancelAnimationFrame(chaseFrame));
+function openBirthdayCard(){
+  if(!['card','date','done'].includes(currentNote().key)){showQuestHelp();return}
+  const card=get('card');card.querySelector('img').src='../Nico-Lv-30.png';
+  sessionStorage.setItem('nico-card-open','yes');surpriseProgress();rewardPanel('card');
+}
+get('cardNote').onclick=()=>{showNote()};
+get('card').querySelector('.closeCard').onclick=()=>reward.close();
+function openDates(){
+  if(!['date','done'].includes(currentNote().key)){showQuestHelp();return}
+  rewardPanel('dateScene');
+}
+function chooseDate(choice,message){
+  sessionStorage.setItem('nico-date',choice);
+  get('dateIdea').hidden=true;
+  get('hibachi').setAttribute('aria-pressed',String(choice==='hibachi'));
+  get('customDate').setAttribute('aria-pressed',String(choice==='custom'));
+  get('dateTitle').textContent='It’s a date ♡';
+  get('dateMsg').textContent=message;get('dateNote').hidden=false;surpriseProgress();
+}
+get('hibachi').onclick=()=>chooseDate('hibachi','Hibachi it is!! Save me the seat next to you. And remind me to grab my purse before we leave this time lol. <3');
+get('customDate').onclick=()=>{
+  get('dateIdea').hidden=false;get('dateNote').hidden=true;get('dateMsg').textContent='';
+  get('datePlace').focus();
+};
+get('dateIdea').onsubmit=event=>{
+  event.preventDefault();
+  const place=get('datePlace').value.trim();
+  chooseDate('custom',place?'“'+place+'” it is. You plan this one, I’ll be ready. <3':'A surprise date?? Okay, keeping my calendar open for you. <3');
+};
+get('dateNote').onclick=()=>{showNote()};

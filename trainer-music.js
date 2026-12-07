@@ -13,18 +13,17 @@
    frame.remove();frame.removeAttribute('src');dock.hidden=true;playing='';
    button.setAttribute('aria-expanded','false');home.append(dock);
  }
- function play(kind){
+ function playTheme(){
    const scene=document.querySelector('#cosmoEncounter[open]');
    (scene||home).append(dock);dock.hidden=false;dock.replaceChildren(close);
    if(!navigator.onLine){dock.append('Audio needs an internet connection.');return}
-   playing=kind;frame.title=kind==='theme'?'Pokémon Theme · audio track':'Pikachu’s recorded call';
-   frame.src=kind==='theme'?'https://open.spotify.com/embed/track/3mNH9BXFcNElEFbgKqmq1J':'https://www.youtube-nocookie.com/embed/gF1FJRM8Wck?autoplay=1&playsinline=1&rel=0';
-   frame.height=kind==='theme'?'80':'200';dock.append(frame);
+   playing='theme';frame.title='Pokémon Theme · audio track';
+   frame.src='https://open.spotify.com/embed/track/3mNH9BXFcNElEFbgKqmq1J';
+   frame.height='80';dock.append(frame);
    button.setAttribute('aria-expanded','true');
  }
  close.onclick=stop;button.textContent='♫ Theme';button.setAttribute('aria-label','Pokémon theme audio');button.setAttribute('aria-expanded','false');
- button.onclick=()=>{if(playing==='theme'&&!dock.hidden)stop();else{play('theme');dock.scrollIntoView({block:'nearest'})}};
- window.playPikachuRecording=()=>play('pika');
+ button.onclick=()=>{if(playing==='theme'&&!dock.hidden)stop();else{playTheme();dock.scrollIntoView({block:'nearest'})}};
  document.getElementById('cosmoEncounter')?.addEventListener('close',stop);
  window.addEventListener('pagehide',stop);
 })();
