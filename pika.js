@@ -17,4 +17,4 @@ function characterVoice(file,volume){
   };
 }
 const playPika=characterVoice('pika-cry.mp3',.8);
-const playWoof=characterVoice('cosmo-woof.mp3',.72);
+const playWoof=characterVoice('cosmo-woof.mp3?v=57',.62);

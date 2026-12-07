@@ -46,11 +46,12 @@ const spriteBounds={Squirtle:[29,29,38,39],Charmander:[30,29,38,42],Rayquaza:[4,
 const sprites=new Map();
 function drawCreature(canvas,stop){
   const [x,y,w,h]=spriteBounds[stop.name];
-  let sprite=sprites.get(stop.name);
-  if(!sprite){sprite=new Image();sprite.src='./'+stop.name.toLowerCase()+'.png';sprites.set(stop.name,sprite)}
-  canvas.dataset.species=stop.name;canvas.width=w;canvas.height=h;
+  const file=stop.name.toLowerCase()+(shinyCards.has(stop.name)?'-shiny':'');
+  let sprite=sprites.get(file);
+  if(!sprite){sprite=new Image();sprite.src='./'+file+'.png';sprites.set(file,sprite)}
+  canvas.dataset.sprite=file;canvas.width=w;canvas.height=h;
   function draw(){
-    if(canvas.dataset.species===stop.name && sprite.naturalWidth)canvas.getContext('2d').drawImage(sprite,x,y,w,h,0,0,w,h);
+    if(canvas.dataset.sprite===file && sprite.naturalWidth)canvas.getContext('2d').drawImage(sprite,x,y,w,h,0,0,w,h);
   }
   if(sprite.complete)draw();else sprite.addEventListener('load',draw,{once:true});
 }
@@ -108,7 +109,7 @@ function renderFieldCard(slot,stop,number){
     if(++hits<3){nextSpark();return}
     spark.hidden=true;flip.disabled=false;edition.disabled=false;shinyCards.add(stop.name);
     try{localStorage.setItem(shinyKey,JSON.stringify([...shinyCards]))}catch{}
-    showEdition(true);renderBinder();edition.focus({preventScroll:true});
+    refreshMapEditions();showEdition(true);renderBinder();edition.focus({preventScroll:true});
   };
   if(navigator.canShare)save.onclick=async event=>{
     event.preventDefault();
@@ -298,6 +299,21 @@ stops.forEach((s,i)=>{
   const sprite=document.createElement('canvas');sprite.width=22;sprite.height=18;drawCreature(sprite,s);b.append(sprite,document.createElement('span'));b.lastChild.textContent=s.place;
   b.onclick=()=>{select(i);visitStop(i)};get('pins').append(b);
 });
+function refreshMapEditions(){
+  stops.forEach((stop,index)=>{
+    const pin=get('pins').children[index],shiny=shinyCards.has(stop.name);
+    pin.classList.toggle('shinyPin',shiny);
+    pin.setAttribute('aria-label',shiny?stop.place+' · Shiny '+stop.name:stop.place);
+    const canvas=pin.querySelector('canvas');
+    const file=stop.name.toLowerCase()+(shiny?'-shiny':'');
+    if(canvas.dataset.sprite!==file)drawCreature(canvas,stop);
+  });
+  const shinyPug=shinyCards.has('Cosmo'),buddy=get('buddy');
+  buddy.classList.toggle('shinyPin',shinyPug);
+  buddy.setAttribute('aria-label',shinyPug?'Hear shiny Cosmo woof':'Hear Cosmo woof');
+  buddy.querySelector('img').src=shinyPug?'cosmo-shiny.webp':'../cosmo.webp';
+}
+refreshMapEditions();
 function phase(now){return (1+Math.cos((now-started)*Math.PI/1100))/2}
 function animate(now){
   get('ring').style.setProperty('--scale',(.54+.46*phase(now)).toFixed(3));
