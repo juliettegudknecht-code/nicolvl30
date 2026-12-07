@@ -403,7 +403,15 @@ function showBuddyHint(){
   pikaHint.hidden=false;
   setTimeout(()=>pikaHint.hidden=true,8500);
 }
-get('buddy').onclick=()=>{pikaHint.hidden=true;pikaCall(get('pikaLine'));clearTimeout(callTimer);callTimer=setTimeout(()=>get('pikaLine').textContent='',2200)};
+function speakOnMap(voice,words){
+  pikaHint.hidden=true;
+  const bubble=get('pikaLine');
+  bubble.textContent=words;
+  voice().catch(()=>{}); // The speech bubble also works with device audio muted.
+  clearTimeout(callTimer);
+  callTimer=setTimeout(()=>bubble.textContent='',1800);
+}
+get('buddy').onclick=()=>speakOnMap(playWoof,'Cosmo: Woof woof!');
 let installPrompt;
 window.addEventListener('beforeinstallprompt',event=>{event.preventDefault();installPrompt=event});
 get('installGame').onclick=async()=>{
@@ -418,7 +426,7 @@ if('serviceWorker' in navigator && location.protocol==='https:'){
   navigator.serviceWorker.register('./sw.js',{scope:'./'}).catch(()=>{});
 }
 
-get('trailPika').onclick=()=>get('buddy').click();
+get('trailPika').onclick=()=>speakOnMap(playPika,'Pikachu: Pika!');
 get('talk').onclick=showNote;
 async function loadKeepsakes(){
   try{
@@ -514,14 +522,13 @@ document.addEventListener('DOMContentLoaded',async ()=>{
       get('welcomeLetter').textContent='Cosmo and I saved your spot! Come find us on the map. I still owe you those birthday kisses hehe';
     }
     const delay=ms=>new Promise(resolve=>setTimeout(resolve,ms));
-    const readingTime=delay(5200);
     const map=get('map');
     const decoded=map.decode ? map.decode().catch(()=>{}) : Promise.resolve();
     await Promise.race([decoded,delay(4000)]);
     const tapped=new Promise(resolve=>enter.addEventListener('click',resolve,{once:true}));
     enter.textContent=returning?'Continue adventure':'Start adventure';
     enter.disabled=false;
-    await Promise.race([readingTime,tapped]);
+    await tapped;
     welcome.remove();
     document.querySelector("main").inert=false;
   }
