@@ -75,7 +75,7 @@ function renderFieldCard(slot,stop,number){
     const memory=document.createElement('div');
     memory.className='motePortrait';
     memory.setAttribute('role','img');
-    memory.setAttribute('aria-label','Juliette and Nico together at Mote, from the birthday card illustration');
+    memory.setAttribute('aria-label','Nico and Juliette’s aquarium selfie');
     card.querySelector('.fieldMemory').append(memory);
   }
   slot.replaceChildren(card);

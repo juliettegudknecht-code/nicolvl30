@@ -209,19 +209,19 @@
 @media(prefers-reduced-motion:reduce){#enc.ballHit .wildBall,#enc.ballMiss .wildBall,#enc.ballHit #ring #critter{animation:none}#enc.ballHit #ring #critter{opacity:0}}
 
 /* Pokédex red, cartridge blue and the yellow edge of Nico’s card. */
-body {background:#e7f1f5;color:#213b55}
-main>header .brand {color:#183c63;text-shadow:none}
+body {background:linear-gradient(155deg,#425a70,#293d54 66%,#233447) fixed;color:#eff4ef}
+main>header .brand {color:#fff5d6;text-shadow:none}
 main>header .brand small {color:#244669;background:#ffda68;border:1px solid #b28d3b;border-radius:3px;padding:3px 5px}
 #trainerSound,.trailDock .mapGames button {background:#325b96;color:#fffdf1;border-color:#234775;box-shadow:inset 0 1px #779bcb,0 2px #193452}
 #openLog {background:#b93442;color:#fff8df;border-color:#812834;box-shadow:inset 0 1px #e98785,0 2px #762735}
 #openLog #total {color:#fff3ae}
 .atlas {border-color:#34577b;background:#315f85}
-.terrain #map {filter:brightness(.94) saturate(.98);opacity:1}
+.terrain #map {filter:brightness(.87) saturate(.94);opacity:1}
 .terrain:after {background:linear-gradient(165deg,#152a4433,transparent 28%)}
 .mapfoot {background:#e1eef1;color:#294668;border-color:#829eb1}
 .mapfoot #biscuits,.mapfoot #xp,.mapfoot .signal,.mapfoot .walkTip {color:#294668}
 .mapfoot #ticketEarned {color:#704514;font:600 16px GameLabel,sans-serif}
-.trailDock {background:#fff9e7;border:2px solid #839ab0;border-top:4px solid #bb3948;box-shadow:0 3px #a4bac8}
+.trailDock {background:#edf0e5;border:2px solid #839ab0;border-top:4px solid #bb3948;box-shadow:0 3px #a4bac8}
 .trailDock .objective {color:#244669;border-color:#c2bd9f}
 .trailDock .objective #questCount {color:#334f70}
 .trailDock .objective li {color:#536479}.trailDock .objective li.done {color:#21604a}
@@ -232,14 +232,19 @@ main>header .brand small {color:#244669;background:#ffda68;border:1px solid #b28
 #enc .wildInfo,#enc .encActions,#cosmoFieldCard .encActions {background:#f8f2dc;color:#273e54}
 #enc .wildInfo h2,#enc .wildInfo p,#enc .wildInfo small {color:#273e54}
 #encXP {background:#ffe09a;color:#573c21}
-#installGame {color:#294d72}
+#installGame {color:#dfebee}
 
 #enc #species,#enc #result{color:#253e53}
 #enc #speciesType{color:#28566b}
 #enc[data-element=ember] #speciesType{color:#863e2a}
 #enc[data-element=sky] #speciesType{color:#285b42}
 .moteMemory{width:min(180px,75%);padding:6px 6px 2px;margin:8px auto 16px;background:#fff9e9;border:1px solid #c4ab85;box-shadow:1px 2px #d6bd9d;transform:rotate(-2deg)}
-.moteMemory div,.motePortrait{background:#3786a0 url('../Nico-Lv-30.png') 50% 26% / 115% auto no-repeat;aspect-ratio:1.42}
+.moteMemory div,.motePortrait{background:#3786a0 url('mote-selfie.jpg') 50% 37% / cover no-repeat;aspect-ratio:1.42}
 .moteMemory figcaption{text-align:center;color:#60453f;font:20px/1.3 NicoHand,sans-serif}
 .fieldCard[data-species=squirtle] .fieldMemory{position:relative;min-height:60px;padding-right:70px}
 .motePortrait{position:absolute;width:60px;right:2px;top:8px;border:2px solid #fff7e2;box-shadow:0 1px 2px #675c50;transform:rotate(3deg)}
+
+.datePhotos{width:100%;margin:4px 0;color:#5a4034}
+.datePhotos summary{padding:10px 4px;cursor:pointer;font:600 17px GameLabel,sans-serif}
+.datePhotos div{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:4px}
+.datePhotos img{display:block;width:100%;height:auto;border:3px solid #fff9e7;box-shadow:0 1px 3px #775d47}
