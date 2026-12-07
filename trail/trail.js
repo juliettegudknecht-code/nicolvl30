@@ -71,6 +71,13 @@ function renderFieldCard(slot,stop,number){
     const canvas=document.createElement('canvas');canvas.setAttribute('aria-label',stop.name);
     drawCreature(canvas,stop);art.append(canvas);
   }
+  if(stop.name==='Squirtle'){
+    const memory=document.createElement('div');
+    memory.className='motePortrait';
+    memory.setAttribute('role','img');
+    memory.setAttribute('aria-label','Juliette and Nico together at Mote, from the birthday card illustration');
+    card.querySelector('.fieldMemory').append(memory);
+  }
   slot.replaceChildren(card);
 }
 // The first unfinished note is the only stop that can advance the birthday trail.

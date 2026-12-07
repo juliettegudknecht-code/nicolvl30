@@ -233,3 +233,13 @@ main>header .brand small {color:#244669;background:#ffda68;border:1px solid #b28
 #enc .wildInfo h2,#enc .wildInfo p,#enc .wildInfo small {color:#273e54}
 #encXP {background:#ffe09a;color:#573c21}
 #installGame {color:#294d72}
+
+#enc #species,#enc #result{color:#253e53}
+#enc #speciesType{color:#28566b}
+#enc[data-element=ember] #speciesType{color:#863e2a}
+#enc[data-element=sky] #speciesType{color:#285b42}
+.moteMemory{width:min(180px,75%);padding:6px 6px 2px;margin:8px auto 16px;background:#fff9e9;border:1px solid #c4ab85;box-shadow:1px 2px #d6bd9d;transform:rotate(-2deg)}
+.moteMemory div,.motePortrait{background:#3786a0 url('../Nico-Lv-30.png') 50% 26% / 115% auto no-repeat;aspect-ratio:1.42}
+.moteMemory figcaption{text-align:center;color:#60453f;font:20px/1.3 NicoHand,sans-serif}
+.fieldCard[data-species=squirtle] .fieldMemory{position:relative;min-height:60px;padding-right:70px}
+.motePortrait{position:absolute;width:60px;right:2px;top:8px;border:2px solid #fff7e2;box-shadow:0 1px 2px #675c50;transform:rotate(3deg)}
