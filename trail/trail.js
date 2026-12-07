@@ -331,7 +331,15 @@ arena.addEventListener('pointerup',event=>{const r=get('ring').getBoundingClient
   if(swipeStart?.id===event.pointerId && (aimed || swipeStart.y-event.clientY>26) && !finished)get('throw').click();swipeStart=null});
 arena.addEventListener('pointercancel',()=>{swipeStart=null});
 get('enc').addEventListener('close',()=>{cancelAnimationFrame(clock);resetThrow();swipeStart=null});
+get('restartGame').onclick=()=>{
+  for(const key of Object.keys(sessionStorage)){
+    if(key.startsWith('nico-'))sessionStorage.removeItem(key);
+  }
+  localStorage.removeItem('birthday-bay-app-save');
+  location.replace(new URL('./?launch=map-v25',location.href));
+};
 get('openLog').onclick=()=>{
+  get('restartGame').closest('details').open=false;
   renderBinder();
   get('entries').replaceChildren();
   stops.forEach((s,i)=>{
@@ -463,7 +471,17 @@ function openIntro(){
   scene.showModal();
 }
 
-document.addEventListener('DOMContentLoaded',()=>{
+document.addEventListener('DOMContentLoaded',async ()=>{
+  const welcome=get('bayWelcome');
+  if(welcome){
+    // Show the greeting while the local map decodes. Streaming audio is independent.
+    const delay=ms=>new Promise(resolve=>setTimeout(resolve,ms));
+    const map=get('map');
+    const decoded=map.decode ? map.decode().catch(()=>{}) : Promise.resolve();
+    await Promise.all([delay(950),Promise.race([decoded,delay(4000)])]);
+    welcome.remove();
+    document.querySelector("main").inert=false;
+  }
   const linkedScene=location.hash.slice(1);
   if(['card','quests','party','dates'].includes(linkedScene)){
     history.replaceState(null,'',location.pathname+location.search);

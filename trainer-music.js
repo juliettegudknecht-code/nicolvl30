@@ -10,17 +10,26 @@
   document.querySelector('.trailDock').append(dock);
 
   let controller, ready = false, loading = false;
-  let wanted = true, active = false, started = false, introAttempted = false;
+  let wanted = true, active = false, started = false;
   let resumeOnReturn = false, loopArmed = false, previousPosition = 0;
 
+  try { wanted = localStorage.getItem('birthday-bay-music') !== 'off' } catch {}
+  function remember(value) {
+    wanted = value;
+    try { localStorage.setItem('birthday-bay-music', value ? 'on' : 'off') } catch {}
+  }
+
   function label() {
-    button.textContent = !navigator.onLine ? '♫ Offline' : active ? '♫ Pause' : '♫ Theme';
+    button.textContent = !navigator.onLine ? '♫ Offline' : active ? '♫ Pause' : '♫ Play theme';
     button.setAttribute('aria-label', active ? 'Pause Pokémon Theme' : 'Play Pokémon Theme');
     button.setAttribute('aria-pressed', String(active));
   }
 
   function resume() {
-    if (ready && wanted && !active && !document.hidden && navigator.onLine) controller.resume();
+    if (ready && wanted && !active && !document.hidden && navigator.onLine) {
+      if (started) controller.resume();
+      else controller.play();
+    }
   }
 
   function onPlayback({data}) {
@@ -39,9 +48,9 @@
       return;
     }
     if (!isPaused && position > 0 && position < duration - 1200) loopArmed = true;
-    if (active && isPaused && !document.hidden && document.activeElement?.closest('.themeAudio')) wanted = false;
+    if (active && isPaused && !document.hidden && document.activeElement?.closest('.themeAudio')) remember(false);
     // A direct play from the embedded player also sets the preference.
-    if (!isPaused && document.activeElement?.closest('.themeAudio')) wanted = true;
+    if (!isPaused && document.activeElement?.closest('.themeAudio') && !wanted) remember(true);
     active = wanted && !document.hidden && !isPaused;
     if (active) started = true;
     label();
@@ -76,24 +85,22 @@
     document.head.append(script);
   }
 
-  // The opening buttons provide a real gesture on browsers that block autoplay.
-  // Once the scene ends, a catch, a throw or a clue can never send a play command.
-  const opening = document.getElementById('opening');
-  opening?.addEventListener('click', event => {
-    if (!event.isTrusted || !event.target.closest('button') || introAttempted || started || !wanted) return;
+  // A returning trainer may skip the opening scene entirely.
+  document.addEventListener('click', event => {
+    if (!event.isTrusted || started || !wanted || event.target.closest('#trainerSound,.themeAudio')) return;
     if (!loading) load();
-    if (ready) { introAttempted = true; resume() }
-  });
+    resume();
+  }, true);
   button.onclick = () => {
     if (active) {
-      wanted = false;
+      remember(false);
       active = false;
       resumeOnReturn = false;
       loopArmed = false;
       controller.pause();
       label();
     } else {
-      wanted = true;
+      remember(true);
       if (!loading) load();
       resume();
       label();
@@ -103,12 +110,12 @@
     if (document.hidden) {
       resumeOnReturn = wanted && active;
       if (resumeOnReturn) { active = false; controller.pause(); label() }
-    } else if (resumeOnReturn) {
+    } else if (resumeOnReturn || !started) {
       resumeOnReturn = false;
       resume();
     }
   });
-  window.addEventListener('online', () => { load(); label() });
+  window.addEventListener('online', () => { if (ready) resume(); else load(); label() });
   window.addEventListener('offline', label);
   dock.hidden = !navigator.onLine;
   label();

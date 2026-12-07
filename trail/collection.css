@@ -31,3 +31,16 @@
 .binderShelf{border-top:2px solid #e69b59}
 @media(max-height:520px){.clueLandscape{height:32px}}
 @media(prefers-reduced-motion:reduce){.foilFace:after{display:none}}
+
+/* Nico's orange follows the route from the welcome screen to the next clue. */
+#bayWelcome .welcomeInner img{background:#ffb665;border:4px solid #ffab58;outline:1px solid #f8d6a0;outline-offset:4px;box-shadow:0 5px 18px #0d203d80}
+#bayWelcome .welcomeInner h2{color:#ffd9ab}
+#trainerSound{border-color:#c37a37;border-bottom:3px solid #e99346}
+#trainerSound[aria-pressed="true"]{background:#64381d;color:#fff1d9;border-color:#ffb062}
+#nextClue #noteTag{color:#ffc181}
+.openingActions #advanceOpening{background:#ffc080;color:#422817;border-color:#9d5b31;box-shadow:inset 0 1px #ffe4b1,0 2px #8a4b2b}
+.objective #ticketPunches{background:#ffe4c2;border-color:#c97d39}
+#ticketPunches i.earned{background:#ffa74e;color:#58321c}
+.restartGame{margin-top:16px;border-top:1px solid #b69a78;color:#423323}
+.restartGame summary{padding:14px 0;cursor:pointer;font:600 16px GameLabel,sans-serif}
+.restartGame p{margin:0 0 12px}.restartGame button{min-height:44px;border:1px solid #95532b;border-radius:6px;padding:6px 14px;background:#ffbc79;color:#382719;font:600 16px GameLabel,sans-serif}
