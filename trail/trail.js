@@ -56,18 +56,30 @@ function drawCreature(canvas,stop){
   if(sprite.complete)draw();else sprite.addEventListener('load',draw,{once:true});
 }
 const cosmoCard={name:'Cosmo',type:'Normal',place:'Birthday Bay',keepsake:'Nico’s birthday pack'};
+const fieldDexCards=[...stops,cosmoCard];
 const binderKey='birthday-bay-foil-binder';
 const collected=new Set(caught);
 try {
   const saved=JSON.parse(localStorage.getItem(binderKey)||'[]');
   if(Array.isArray(saved)) saved.forEach(name=>collected.add(name));
+  if(sessionStorage.getItem('nico-cosmo-caught')==='yes')collected.add('Cosmo');
 }catch{}
 const shinyKey='birthday-bay-shiny-binder';
 let shinyCards=new Set();
 try{const names=JSON.parse(localStorage.getItem(shinyKey)||'[]');if(Array.isArray(names))shinyCards=new Set(names)}catch{}
+function updateDexCount(){
+  const count=fieldDexCards.filter(stop=>collected.has(stop.name)).length;
+  get('total').textContent=count+'/4';
+  get('binderCount').textContent=count+' / 4';
+}
+function openDexCard(stop,number){
+  renderFieldCard(get('binderSlot'),stop,number);
+  get('binderView').showModal();
+}
 function cardFile(stop,shiny=false){return 'cards/'+stop.name.toLowerCase()+(shiny?'-shiny':'')+'.jpg?v=53'}
 function renderFieldCard(slot,stop,number){
   collected.add(stop.name);
+  updateDexCount();
   try{localStorage.setItem(binderKey,JSON.stringify([...collected]))}catch{}
   const card=get('fieldCardTemplate').content.firstElementChild.cloneNode(true);
   const art=card.querySelector('.foilPrint'),back=card.querySelector('.foilBack');
@@ -131,16 +143,16 @@ function renderFieldCard(slot,stop,number){
   slot.replaceChildren(card);
 }
 function renderBinder(){
-  const cards=[...stops,cosmoCard],grid=get('binderGrid');
-  grid.replaceChildren();get('binderCount').textContent=cards.filter(s=>collected.has(s.name)).length+' / 4';
-  cards.forEach((stop,i)=>{
+  const grid=get('binderGrid');
+  grid.replaceChildren();updateDexCount();
+  fieldDexCards.forEach((stop,i)=>{
     const known=collected.has(stop.name),tile=document.createElement(known?'button':'span');
     tile.className='binderTile';
     if(known && shinyCards.has(stop.name))tile.classList.add('shinyPocket');
     if(known){
       const img=new Image();img.src=cardFile(stop,shinyCards.has(stop.name));img.alt='';
       tile.append(img);tile.setAttribute('aria-label','Open collected '+stop.name+' card');
-      tile.onclick=()=>{renderFieldCard(get('binderSlot'),stop,i+1);get('binderView').showModal()};
+      tile.onclick=()=>openDexCard(stop,i+1);
     }else{tile.textContent='◇';tile.setAttribute('aria-label','Uncollected card '+(i+1))}
     grid.append(tile);
   });
@@ -231,7 +243,7 @@ get('nextClue').onclick=showNote;
 get('followClue').onclick=followNote;
 function surpriseProgress(){
   const note=currentNote(),count=notes.indexOf(note);
-  get('total').textContent=(caught.length+Number(count>=7))+'/4';get('questCount').textContent=count+' / 9';get('questBar').value=count;
+  updateDexCount();get('questCount').textContent=count+' / 9';get('questBar').value=count;
   get('biscuits').hidden=note.key==='done';
   get('ticketEarned').hidden=note.key!=='done';
   if(!get('ticketPunches').children.length){
@@ -309,6 +321,8 @@ function select(i){
 stops.forEach((s,i)=>{
   const b=document.createElement('button');b.className='pin';b.style.left=s.x+'%';b.style.top=s.y+'%';b.setAttribute('aria-label',s.place);
   const sprite=document.createElement('canvas');sprite.width=22;sprite.height=18;drawCreature(sprite,s);b.append(sprite,document.createElement('span'));b.lastChild.textContent=s.place;
+  const dust=document.createElement('i');
+  dust.className='shinyDust';dust.setAttribute('aria-hidden','true');b.append(dust);
   b.onclick=()=>{select(i);visitStop(i)};get('pins').append(b);
 });
 function refreshMapEditions(){
@@ -382,6 +396,10 @@ get('throw').onclick=()=>{
     resetThrow();showCaptureCard(s,first);get('throw').focus({preventScroll:true});
   },matchMedia('(prefers-reduced-motion: reduce)').matches?300:1050);
 };
+// Keep a flick that starts on the ball targeted to the native throw button.
+get('throw').addEventListener('pointerdown',event=>{
+  if(!finished && event.pointerType==='touch')event.currentTarget.setPointerCapture(event.pointerId);
+});
 let swipeStart=null;
 const arena=document.querySelector('.habitat');
 arena.addEventListener('pointerdown',event=>{if(finished)return;swipeStart={id:event.pointerId,y:event.clientY};arena.setPointerCapture(event.pointerId)});
@@ -403,22 +421,22 @@ get('openLog').onclick=()=>{
   renderBinder();
   get('entries').replaceChildren();
   stops.forEach((s,i)=>{
-    const known=caught.includes(s.name),row=document.createElement(known?'button':'div'),canvas=document.createElement('canvas'),details=document.createElement('div');
+    const known=collected.has(s.name),row=document.createElement(known?'button':'div'),canvas=document.createElement('canvas'),details=document.createElement('div');
     row.className='entry';
     if(known){
       row.type='button';row.setAttribute('aria-label','View '+s.name+' card');
-      row.onclick=()=>{get('log').close();startEncounter(i,true)};
+      row.onclick=()=>openDexCard(s,i+1);
     }
     canvas.width=22;canvas.height=18;canvas.className='specimen'+(known?'':' unknown');drawCreature(canvas,s);
     const title=document.createElement('strong'),where=document.createElement('span');
     title.textContent=known?s.name:'Unknown creature';where.textContent=known?s.keepsake+' — '+s.note:s.place;
     details.append(title,where);row.append(canvas,details);get('entries').append(row);
   });
-  const foundPug=notes.indexOf(currentNote())>=7;
+  const foundPug=collected.has('Cosmo');
   const row=document.createElement(foundPug?'button':'div');row.className='entry';
-  const art=document.createElement('img');art.src='../cosmo.webp';art.alt='';art.className='specimen'+(foundPug?'':' unknown');
+  const art=document.createElement('img');art.src=shinyCards.has('Cosmo')?'cosmo-shiny.webp':'../cosmo.webp';art.alt='';art.className='specimen'+(foundPug?'':' unknown');
   const name=document.createElement('strong');name.textContent=foundPug?'Cosmo':'One more friend…';row.append(art,name);
-  if(foundPug){row.type='button';row.setAttribute('aria-label','View Cosmo card');row.onclick=()=>{get('log').close();openPugCard(true)}}
+  if(foundPug){row.type='button';row.setAttribute('aria-label','View Cosmo card');row.onclick=()=>openDexCard(cosmoCard,4)}
   get('entries').append(row);get('log').showModal();
 };
 document.querySelectorAll('.close').forEach(b=>b.onclick=()=>b.closest('dialog').close());

@@ -236,3 +236,154 @@ main .trailDock{background:#fff0db;border-color:#a76a43;border-top-color:#ce6b2f
   .welcomeInner .giftRibbon { margin: 3px 0 6px; height: 12px }
   .welcomeInner .welcomePhotos { grid-row: 2 / 6 }
 }
+
+/* Two staggered wisps keep the gold dust close to its shiny sprite. */
+.shinyDust {
+  display: none;
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+}
+.shinyPin > .shinyDust,
+#ring:has(#critter[data-sprite$="-shiny"]) > .shinyDust,
+.shinyEdition .foilFace:has(.foilPrint:not([hidden])) > .shinyDust {
+  display: block;
+}
+.shinyDust::before,
+.shinyDust::after {
+  content: "";
+  position: absolute;
+  top: 45%;
+  left: 26%;
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: #ffe28c;
+  box-shadow: 5px -5px 0 -1px #fff6cb, -6px 4px 0 -1px #edac3a;
+  filter: drop-shadow(0 0 1px #b47326);
+  --drift: -9px;
+}
+.shinyDust::after {
+  left: 73%;
+  top: 54%;
+  --drift: 10px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .shinyDust::before, .shinyDust::after {
+    animation: shinyDustRise 2.8s ease-out infinite;
+  }
+  .shinyDust::after { animation-delay: -1.4s }
+  @keyframes shinyDustRise {
+    0% { transform: translateY(3px) scale(.6); opacity: 0 }
+    24% { opacity: 1 }
+    100% { transform: translate(var(--drift), -19px) scale(.55); opacity: 0 }
+  }
+}
+
+@media (max-width: 760px) and (orientation: portrait) {
+  #enc[open]:not(.caught) {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    max-width: none;
+    height: 100dvh;
+    max-height: none;
+    margin: 0;
+    border: 0;
+    border-radius: 0;
+    overflow: hidden;
+    display: block;
+  }
+  #enc:not(.caught) .habitat {
+    --horizon: #f8d8aa;
+    --sky: #5bafc7;
+    --bank: #467e73;
+    --ground: #245f62;
+    height: 100%;
+    background: radial-gradient(ellipse at 74% 28%, #fff5c9 0 3%, transparent 3.3%),
+      radial-gradient(ellipse 85% 17% at 4% 65%, var(--bank) 98%, transparent),
+      linear-gradient(var(--sky), var(--horizon) 57%, var(--bank) 58%, var(--ground) 83%);
+  }
+  #enc[data-element=ember] .habitat { --sky: #a578ac; --horizon: #ffc39a; --bank: #846556; --ground: #563e48 }
+  #enc[data-element=sky] .habitat { --sky: #757bb3; --horizon: #e9c6da; --bank: #716d92; --ground: #47465e }
+  #enc:not(.caught) .habitat::after {
+    display: block;
+    inset: auto 0 0;
+    height: 40%;
+    clip-path: none;
+    background: radial-gradient(ellipse at 50% 18%, #fff7cd30, transparent 48%),
+      linear-gradient(transparent, #182c4099);
+  }
+  #enc:not(.caught) #ring {
+    width: min(50vw, 27dvh);
+    height: min(50vw, 27dvh);
+    border: 2px solid #ffffffe0;
+    border-radius: 50%;
+  }
+  #enc:not(.caught) #ring::before { border: 4px solid #a8f187; z-index: 1 }
+  #enc:not(.caught) .wildInfo {
+    position: absolute;
+    top: max(11dvh, calc(env(safe-area-inset-top) + 48px));
+    left: 50%;
+    transform: translateX(-50%);
+    width: max-content;
+    max-width: 90%;
+    text-align: center;
+    border: 1px solid #ffffff70;
+    border-radius: 22px;
+    padding: 8px 20px;
+    background: #203446ef;
+    pointer-events: none;
+  }
+  #enc:not(.caught) .wildInfo #species { color: white; margin: 1px 0; font: 700 28px/1.15 GameLabel,sans-serif }
+  #enc:not(.caught) .wildInfo #speciesType { color: #ffe2a8 }
+  #enc:not(.caught) .wildInfo #result { color: white; font-size: 14px; padding: 0; max-width: 28ch; margin: 4px auto 0 }
+  #enc:not(.caught) > .close { top: max(12px, env(safe-area-inset-top)); right: max(12px, env(safe-area-inset-right)) }
+  #enc:not(.caught) .encActions {
+    position: absolute;
+    bottom: max(6dvh, calc(env(safe-area-inset-bottom) + 12px));
+    left: 50%;
+    transform: translateX(-50%);
+    padding: 0;
+    background: transparent;
+  }
+  #enc:not(.caught) .encActions #throw {
+    width: clamp(68px, 19vw, 92px);
+    aspect-ratio: 1;
+    padding: 0;
+    border: 3px solid #293747;
+    border-radius: 50%;
+    font-size: 0;
+    touch-action: none;
+    background: radial-gradient(circle at 32% 20%, #ffffffa8, transparent 18%),
+      radial-gradient(circle, #fffaf0 0 13%, #bcc1be 14% 18%, #293747 19% 23%, transparent 24%),
+      linear-gradient(#e95848 0 45%, #293747 46% 54%, #fffaf0 55%);
+    box-shadow: inset -5px -6px 7px #39303b38, 0 9px 10px #1729396b;
+  }
+  #enc:not(.caught) #throw:disabled { opacity: .25 }
+  #enc:not(.caught) #throw:focus-visible { outline: 3px solid white; outline-offset: 4px }
+  @media (prefers-reduced-motion: no-preference) {
+    #enc.ballHit .wildBall { animation-name: phoneBallCatch }
+    #enc.ballMiss .wildBall { animation-name: phoneBallMiss }
+    @keyframes phoneBallCatch {
+      0% { transform: translate(-50%, 34dvh) scale(2.2) rotate(-160deg) }
+      36%, 100% { transform: translate(-50%, -50%) }
+      64% { transform: translate(-50%, -50%) rotate(16deg) }
+    }
+    @keyframes phoneBallMiss {
+      0% { transform: translate(-50%, 34dvh) scale(2.2) rotate(-160deg) }
+      60% { transform: translate(-50%, -50%) }
+      100% { transform: translate(110%, 30%) rotate(45deg); opacity: 0 }
+    }
+  }
+}
+
+#log {
+  width: min(94vw, 510px);
+  max-height: 90dvh;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+#log .entry > div { min-width: 0; overflow-wrap: anywhere }
+#log h2 { padding-right: 40px }
