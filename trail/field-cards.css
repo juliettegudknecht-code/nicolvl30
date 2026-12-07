@@ -1,0 +1,58 @@
+@font-face{font-family:CardTitle;src:url('fonts/card-title.woff2') format('woff2');font-weight:700;font-style:italic;font-display:swap}
+@font-face{font-family:GameLabel;src:url('fonts/game-label.woff2') format('woff2');font-weight:600;font-display:swap}
+.brand,.mission h2,.trailDock .mapGames button,.trailDock .gift strong,.encActions .primary,#cameoName,#dateTitle,#rewardTitle,#catchTitle{font-family:GameLabel,BayExo,sans-serif}
+.pin span,.mapGames button,.primary{font-family:GameLabel,BayExo,sans-serif}
+#enc,.fieldCard,#cosmoFieldCard{box-sizing:border-box}
+#enc:not(.caught) #caughtCard,#enc.caught>.habitat,#enc.caught>.wildInfo{display:none}
+#enc:not(.caught) .wildInfo{padding-bottom:0}
+#enc .encActions,#cosmoFieldCard .encActions{display:flex;gap:10px;align-items:center;padding:9px 13px 13px;background:#142536}
+#enc #throw{flex:1;min-height:44px}
+#enc.caught,#rewardScene[data-panel=cosmoFieldCard]{width:min(350px,94vw);max-height:91vh;max-height:91dvh;padding:0;border:1px solid #63778a;border-radius:9px;outline:0;background:#142536}
+#enc.caught[open]{display:block}
+#caughtCard,#pugCardSlot{padding:11px 11px 4px}
+#enc.caught>.close,#cosmoFieldCard>.close{top:5px;right:5px;width:31px;height:31px;min-width:31px;padding:0;border:1px solid #a7b6b6;border-radius:50%;font:700 20px/1 Arial,sans-serif;z-index:4}
+.fieldCard{--paper:#aad5e5;--dark:#396d89;position:relative;isolation:isolate;overflow:hidden;padding:10px 12px 8px;color:#1f2833;border:6px solid #d9bc64;border-radius:12px;box-shadow:inset 0 0 0 1px #70542d,0 0 0 1px #78633c,1px 2px 4px #08111b8a;background:linear-gradient(138deg,#fff6d675,transparent 30%,#fff9ed40 61%,transparent 64%),var(--paper);text-align:left}
+.fieldCard[data-species=charmander]{--paper:#efb38a;--dark:#9b5136}
+.fieldCard[data-species=rayquaza]{--paper:#b4d2a2;--dark:#386c56}
+.fieldCard[data-species=cosmo]{--paper:#ead8b5;--dark:#786349}
+.fieldHead{display:flex;justify-content:space-between;align-items:center;padding:0 7px 6px 0;gap:8px}
+.fieldName{margin:0;font:italic 700 clamp(32px,6vw,43px)/.99 CardTitle,'Arial Narrow',sans-serif;letter-spacing:-.025em;color:#18242b}
+.energy{display:grid;place-items:center;width:25px;height:25px;border:2px solid #fff9d6;outline:1px solid var(--dark);border-radius:50%;color:white;background:var(--dark)}
+.energy:before{content:'';width:10px;height:13px;border-radius:70% 40% 65% 50%;background:#fff8dc;transform:rotate(24deg)}
+[data-species=charmander] .energy:before{border-radius:0 60% 70% 65%;transform:rotate(33deg)}
+[data-species=rayquaza] .energy:before{clip-path:polygon(70% 0,100% 25%,53% 45%,95% 50%,12% 100%,38% 55%,0 52%)}
+[data-species=cosmo] .energy:before{content:'★';width:auto;height:auto;transform:none;background:none;font:15px/1 Georgia}
+.fieldArt{position:relative;display:grid;place-items:center;overflow:hidden;height:clamp(132px,25vh,194px);height:clamp(132px,25dvh,194px);border:4px ridge #d2c5a4;box-shadow:0 1px 0 var(--dark);background:#264b57 url('../game-world.webp') right bottom/200% 200%}
+.fieldArt:before{content:'';position:absolute;inset:0;background:linear-gradient(transparent 55%,#10232c4a)}
+[data-species=charmander] .fieldArt{background-position:left top}
+[data-species=rayquaza] .fieldArt,[data-species=cosmo] .fieldArt{background-image:url('birthday-bay.webp');background-size:cover;background-position:center 24%}
+.fieldArt canvas,.fieldArt img{position:relative;display:block;max-width:90%;width:auto;height:82%;object-fit:contain;filter:drop-shadow(1px 4px 0 #15292d55)}.fieldArt canvas{image-rendering:pixelated}
+.fieldStats{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);margin:0;padding:8px 0;gap:8px;border-bottom:1px solid var(--dark)}
+.fieldStats dt,.fieldMemory small{display:block;font:600 12px/1.1 GameLabel,Arial,sans-serif;letter-spacing:.045em;text-transform:uppercase;color:#37454b}
+.fieldStats dd,.fieldMemory strong{display:block;margin:2px 0 0;font:600 19px/1.06 GameLabel,Arial,sans-serif;color:#152836}
+.fieldMemory{padding:9px 0 12px}.fieldMemory strong{font-size:20px}
+.fieldEdition{display:flex!important;align-items:center;justify-content:space-between;padding:5px 0 0;border-top:1px solid var(--dark);font:600 12px/1.1 GameLabel,sans-serif;color:#374149}
+.pugMove{position:absolute;bottom:4px;left:4px;padding:2px 5px;background:#293724;color:#ffeed2;font:600 13px GameLabel,sans-serif}
+#cosmoEncounter .catchHabitat{height:clamp(150px,31vh,260px)}
+.cosmoTarget{position:relative;height:88%;max-width:74%;aspect-ratio:720/686;--nose-x:34.5%;--nose-y:24%}
+#cosmoEncounter .cosmoTarget .catchCosmo{position:static;display:block;width:100%;height:100%;max-height:none;transform-origin:var(--nose-x) var(--nose-y);object-fit:fill}
+#cosmoEncounter .cosmoTarget .catchAura{left:var(--nose-x);top:var(--nose-y);width:43%;height:auto;aspect-ratio:1;pointer-events:none}
+.catchBall{display:none;position:absolute;z-index:3;left:var(--nose-x);top:var(--nose-y);width:25%;aspect-ratio:1;border:2px solid #1b2932;border-radius:50%;background:linear-gradient(#ea5355 0 43%,#26333b 44% 55%,#fff5df 56%);transform:translate(-50%,-50%);box-shadow:1px 3px 2px #0b192766}
+.catchBall:after{content:'';position:absolute;left:50%;top:50%;width:22%;aspect-ratio:1;border:2px solid #29333b;border-radius:50%;background:#fff9e4;transform:translate(-50%,-50%)}
+#cosmoEncounter.caught .catchBall{display:block;animation:catchThrow .85s ease-out both}
+#cosmoEncounter.caught .cosmoTarget .catchCosmo{animation:intoBall .28s .24s ease-in forwards}
+@keyframes catchThrow{0%{transform:translate(100%,110%) rotate(140deg) scale(.55)}33%{transform:translate(-50%,-50%) rotate(0)}68%{transform:translate(-50%,-50%) rotate(-18deg)}85%{transform:translate(-50%,-50%) rotate(12deg)}}
+@keyframes intoBall{to{transform:scale(0);opacity:0}}
+@media(prefers-reduced-motion:reduce){#cosmoEncounter.caught .catchBall{animation:none}#cosmoEncounter.caught .cosmoTarget .catchCosmo{opacity:0;animation:none}}
+@media(orientation:landscape) and (max-height:520px){#enc.caught,#rewardScene[data-panel=cosmoFieldCard]{width:min(550px,94vw)}.fieldCard{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);grid-template-rows:auto 1fr auto auto;column-gap:12px}.fieldHead{grid-column:1/-1}.fieldArt{grid-row:2/5;height:124px}.fieldStats,.fieldMemory,.fieldEdition{grid-column:2}.fieldStats{grid-template-columns:1fr;gap:3px;padding-top:0}.fieldStats div{display:flex;align-items:baseline;gap:4px}.fieldMemory{padding:5px 0}.fieldStats dd{font-size:16px}.fieldName{font-size:29px}}
+@supports(padding:max(0px)){main{padding-left:max(8px,env(safe-area-inset-left));padding-right:max(8px,env(safe-area-inset-right))}}
+@media(pointer:coarse){.mapGames button,#takeCharm,#followClue,#trainerSound,#openLog,#pugNext{min-height:44px}}
+
+@font-face{font-family:PKMN Western;src:url('fonts/pkmn-western.woff2') format('woff2');font-weight:400;font-display:swap}
+.brand,.maphead h1,#openLog,#log h2,#species,#enc .encActions #throw,#cosmoEncounter .tossBiscuit,.mapGames button,#pugNext{font-family:'PKMN Western',BayPixel,monospace;font-weight:400;letter-spacing:0}
+.maphead h1{font-size:clamp(18px,2.2vw,26px);line-height:1.16}
+.trailDock .mapGames button{font:400 14px/1.35 'PKMN Western',BayPixel,monospace}
+#enc .encActions #throw,#cosmoEncounter .tossBiscuit,#pugNext{font-size:17px;line-height:1.3}
+#openLog{font-size:15px}
+.cosmoTarget{display:block;padding:0;border:0;background:transparent;cursor:crosshair}
+#cosmoEncounter.caught .cosmoTarget .catchCosmo{transform:initial}

@@ -1,55 +1,70 @@
 # Nico Lv. 30
 
-A Christmas Eve birthday game for Nico, made by Juliette with a little help from Cosmo. Explore an illustrated Florida bay, catch Squirtle, Charmander, and Rayquaza, and open a birthday pack made for one trainer.
+[Play Birthday Bay on GitHub Pages](https://juliettegudknecht-code.github.io/nicolvl30/)
 
-**[Play Birthday Bay](https://juliettegudknecht-code.github.io/nicolvl30/trail/)**
+A Christmas Eve birthday game from Juliette to Nico. Cosmo has made off with a birthday pack, Pikachu is following him around, and there’s a little note tucked into his collar.
 
-## Playing the trail
+## Start on the map
 
-1. Tap a creature to send Cosmo to its stop, or steer him there yourself. The encounter opens on arrival. Use arrows, WASD, the D-pad, or swipe to send Cosmo down a lane. He keeps moving and collects biscuits. Queue a direction before the junction to turn. Pikachu follows. Tap either buddy for Pikachu’s game cry.
-2. Flick upward in the encounter or select **Toss a treat** when the ring shrinks. Cosmo helps after a few misses. Rayquaza circles above Tiki Hut Lookout and has a tighter catch window. Pikachu stays beside Cosmo on the trail.
-3. Earn 100 XP for each new creature. Each catch earns a numbered field card with its place, type and keepsake. Open the **Dex** and select a caught Pokémon to see its card again. All three encounters add up to 300 XP.
+Open the folded note under Nico’s progress bar, or tap Juliette to hear the current clue. The nine notes lead through the bay in order. Explore freely between stops. Each first catch adds a numbered trading card to the Dex. Open any collected card again from the Dex.
 
-Birthday Bay opens on the map with Cosmo and Pikachu already together. Open the folded note under the map to find the next stop. Each catch or charm earns a handwritten riddle from Juliette. Tap her portrait to reread the current note. The nine-step tracker ends with Nico’s date pick. You can wander anywhere, and the story advances in order. A refresh starts a fresh trail.
+| Action | Phone or tablet | Desktop |
+| --- | --- | --- |
+| Walk | Tap a biscuit path, swipe, or use the arrows | Click a path or use the arrow keys or WASD |
+| Approach a Pokémon | Tap its map marker or walk to its stop | Click its marker or walk to its stop |
+| Catch | Flick up or tap the throw button when the ring shrinks | Click the throw button |
+| Hear Pikachu | Tap Cosmo or Pikachu | Click either buddy |
+| Reread a clue | Tap Juliette or the folded note | Click either, or focus it and press Enter |
 
-Squirtle’s note leads to Naruto, the ninja from Nico’s favorite show and the pajamas Juliette gave him. Charmander keeps watch at the hibachi where Juliette left her purse. Frieren, from the first anime they watched together, points toward Rayquaza at their tiki hut beach date. The three catches unseal Juliette’s letter. Follow the remaining notes to catch Cosmo, unwrap the birthday card and play the final level. Nico can choose hibachi, write in his own date, or keep it a surprise. The manatees at Mote have an optional Dex sighting.
+Cosmo keeps moving until he reaches a dead end. Queue a direction before a junction to turn. Pikachu travels beside him. Party and Quests open over the same map. Closing a game returns Nico to the spot he left.
 
-## Xbox-style controller
+<details>
+<summary>The route and the four cards (birthday spoilers)</summary>
 
-Pair a Bluetooth Xbox controller with the device running the game. In a browser that exposes a standard gamepad, press a button to wake it. Move with the D-pad or left stick. A interacts or throws, B backs out, X opens the Dex, Y opens Juliette’s letter, and Menu opens the birthday pack. LB and RB cycle through available controls. A phone can mirror the game to a compatible TV.
+1. Squirtle waits at Mote Aquarium, where Juliette and Nico took their selfie and where Nico now works with the manatees.
+2. Naruto, from Nico’s favorite show and the pajamas Juliette got him, leaves a ramen charm.
+3. Charmander keeps the grill warm at Hibachi Corner. This is where Juliette left her purse.
+4. Frieren, from the first anime they watched together, leaves a staff charm.
+5. Rayquaza circles their beach-date spot at Tiki Hut Lookout.
+6. All three catches unseal Juliette’s handwritten letter.
+7. A biscuit gets Cosmo’s attention. Tap Cosmo or choose **Throw Poké Ball** when the ring around his nose turns gold to catch him and collect his own Normal-type card, **004/004**.
+8. The note on the wrapper leads to Nico’s gold birthday card, which he can save.
+9. Nico picks the next date. He can choose hibachi, write in his own idea, or keep the plan a surprise for Juliette.
 
-## The birthday pack
+The manatee and calf at Mote have an optional sighting in the Dex.
 
-The map opens Party, Quests and Dates directly. The birthday pack opens on the map too. Toss Cosmo a biscuit when the ring turns gold, then unfold the note on the wrapper. After the card reveal, Nico can save his card and choose the next date. **Back to map** returns him to the same spot.
+</details>
 
-## Desktop, mobile, and installed play
+## Play on a phone, desktop or TV
 
-| Where you play | What to expect |
-| --- | --- |
-| Desktop browser | A wide overworld with a docked action menu. Click a creature or use Tab and Enter. |
-| Phone browser | Tap the map and use the encounter controls beneath it in portrait. The map adapts when you rotate the phone. |
-| Installed web app | Open the trail and select **Install game**. On iPhone, open it in Safari and use **Share → Add to Home Screen**. The trail caches its map, creatures, and field guide for offline play after the initial online load. |
+**iPhone or iPad.** Open the game in Safari. Use Share and **Add to Home Screen** to launch it as a web app. In portrait the controls sit below the map. Wider screens put them beside the bay.
 
-The first online trail visit also prepares the birthday pack for offline play. The Pokémon Theme requests playback when the map opens and retries on the first game input if the browser blocks autoplay. **♫ Pause** stops it. The compact Spotify control stays in the trail menu and requires internet. The bundled [partner Pikachu cry](https://play.pokemonshowdown.com/audio/cries/pikachu-starter.mp3) plays directly on a tap and is cached for offline play.
+**Desktop or Android.** Use the browser link, or install it through the browser’s app menu when offered. The map, notes, four field cards, birthday card, minigames and Pikachu’s cry are available offline after the first online load finishes caching. Refreshing starts a fresh birthday run. Opening a note or switching games keeps the current run.
 
-## Run locally
+**Xbox-style controller.** Pair the controller to the device running the browser. Use the left stick or D-pad to move, A to interact, B to back out, X for the Dex and Y for the letter. The shoulder buttons cycle through controls. A compatible TV can mirror the phone or computer.
 
-From the repository root, serve the static files with Python 3.
+**Soundtrack.** The map requests the Pokémon Theme when it opens. Some browsers require a tap first. The compact Spotify player stays with the map, requests another play when the available audio ends, and accepts Pause from the header. The available track or preview depends on Spotify and needs internet. Pikachu’s short cry plays locally.
+
+## Run the game locally
+
+From the repository root, start a static server.
 
 ```sh
 python3 -m http.server 8000
 ```
 
-Open [the local trail](http://localhost:8000/trail/) or [the local birthday pack](http://localhost:8000/?pack=1). There are no dependencies to install or build steps to run. Use the published HTTPS site to test installation and offline caching.
+Open [Birthday Bay locally](http://localhost:8000/). There is no package-install or build step. GitHub Pages serves the files on `main`. Use the published HTTPS version to check Home Screen launch and offline play.
 
-## Project layout
-
-| Path | Purpose |
+| Source | What it controls |
 | --- | --- |
-| `trail/index.html`, `trail/trail.css` | Responsive map, route controls, encounters, and field guide |
-| `trail/birthday-bay.webp` | Illustrated island, buildings, roads, and waterfront |
-| `trail/trail.js` | Encounter timing, creature sprites, XP, and saved collection |
-| `trail/app.webmanifest`, `trail/sw.js` | Trail installation and offline assets |
-| `index.html` | Map launch and embedded birthday scenes |
-| `birthday-template.txt`, `birthday-loader.js`, `cosmo-catch.js` | Original birthday scenes and the Cosmo card encounter |
-| `app.webmanifest`, `sw.js` | Birthday pack installation and offline assets |
+| `trail/index.html`, `trail/trail.css`, `trail/field-cards.css` | Map layout, encounter screens and collectible cards |
+| `trail/trail.js`, `trail/maze.js` | Ordered clues, Dex, movement and catches |
+| `trail/cameos.js`, `trail/manatees.js` | Anime visitors, charms and aquarium sightings |
+| `cosmo-catch.js`, `run.js` | Cosmo’s Poké Ball encounter, birthday rewards, date choice and fresh runs |
+| `trainer-music.js`, `pika.js` | Streaming soundtrack and the local Pikachu voice clip |
+| `birthday-template.txt`, `birthday-loader.js` | Original personal keepsakes and optional birthday games |
+| `sw.js`, `trail/sw.js` | Offline assets for the birthday games and trail |
+
+## Art and sound
+
+The three Pokémon battle sprites are from the [PokéAPI sprite collection](https://github.com/PokeAPI/sprites/tree/master/sprites/pokemon/versions/generation-v/black-white). The [partner Pikachu cry](https://play.pokemonshowdown.com/audio/cries/pikachu-starter.mp3) is distributed by Pokémon Showdown. The soundtrack uses the [Pokémon Theme on Spotify](https://open.spotify.com/track/3mNH9BXFcNElEFbgKqmq1J). The map and battle commands use [PKMN Western by Nue](https://github.com/nue-of-k/pkmn). Barlow Condensed, Silkscreen, Caveat, Roboto and Exo 2 are served with the game. Their license files are in [the font directory](trail/fonts/).

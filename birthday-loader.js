@@ -3,7 +3,9 @@ function mountBirthdayGame(){
   const page=location.hash==='#party'?'party':'quests';
   showGameScreen(page);
   document.getElementById('gift').hidden=false;
-  document.getElementById('partner').textContent='Nico’s party · Cosmo & Pikachu';
+  const labels=document.createTreeWalker(document.getElementById('gift'),NodeFilter.SHOW_TEXT);
+  while(labels.nextNode())labels.currentNode.nodeValue=labels.currentNode.nodeValue.replaceAll(' · ',' / ');
+  document.getElementById('partner').textContent='Cosmo & Pikachu';
   for(const id of ['lock','levelScene','album','card']){
     document.getElementById(id)?.remove();
   }

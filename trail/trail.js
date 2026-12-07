@@ -9,23 +9,7 @@ const stops = [
     "y": 24,
     "clue": "Remember our selfie at Mote? Look who’s by the pier.",
     "note": "We came to Mote for a date, and now you work here with the manatees. I’m so proud of you, Nico. <3",
-    "keepsake": "Our Mote selfie",
-    "rows": [
-      "     kkkkk",
-      "    kccccck",
-      "   kccwkkcck",
-      "   kccckccck",
-      "    kccccck",
-      "     kccck",
-      "   kclllllbk",
-      "  kcllllllbbk",
-      "   kllbllbbbk",
-      "   kcllllbbbk  kkk",
-      "    kccclbbk  kcck",
-      "    kccccckkkccck",
-      "    kcck kccccck",
-      "    kkk   kkkk"
-    ]
+    "keepsake": "Our Mote selfie"
   },
   {
     "name": "Charmander",
@@ -36,23 +20,7 @@ const stops = [
     "y": 51,
     "clue": "Babe, you know what I forgot at hibachi?",
     "note": "I left hibachi without my purse lol. I’d still pick the seat next to you every time. <3",
-    "keepsake": "Hibachi date",
-    "rows": [
-      "     kkkkk",
-      "    koooook",
-      "   koowkoook",
-      "   koookoook",
-      "   kooooollk",
-      "    kooollk",
-      "     koook     y",
-      "    koollok   yoy",
-      "   koolllook  ryr",
-      "   koollllok  oor",
-      "    koollokk ook",
-      "    kooooookook",
-      "    kook koook",
-      "   kllk  kllk"
-    ]
+    "keepsake": "Hibachi date"
   },
   {
     "name": "Rayquaza",
@@ -63,24 +31,7 @@ const stops = [
     "y": 66,
     "clue": "Remember our date at the tiki hut on the beach? Look up, Nico.",
     "note": "Remember our beach date at the tiki hut? I want another one of those with you.",
-    "keepsake": "Our tiki hut date",
-    "rows": [
-      "        g     g    ",
-      "       gGg   gG   R",
-      "      gGGGGggGg  RR",
-      "     gGyGGGyGGGgRR ",
-      "    gGGeGGGGeGGGrr ",
-      "   gGGGGGGGGGGg    ",
-      "    ggwwwrrwgg    g",
-      "      ggGGg      gG",
-      "    ggGGYGGg    gYG",
-      "  rgGGYGGggg   gGGg",
-      " rGGGGgg     ggGGg ",
-      "  gGGGGgg  ggGYGg  ",
-      "   ggGYGGggGGGgg   ",
-      "     ggGYGGGGg     ",
-      "       ggggg       "
-    ]
+    "keepsake": "Our tiki hut date"
   }
 ];
 const get=id=>document.getElementById(id);
@@ -91,12 +42,36 @@ try {
 } catch {}
 let active=Math.max(0,stops.findIndex(s=>!caught.includes(s.name)));
 let clock=0, started=0, finished=false, attempts=0, reviewingCard=false, fromDex=false;
+const spriteBounds={Squirtle:[29,29,38,39],Charmander:[30,29,38,42],Rayquaza:[4,6,89,83]};
+const sprites=new Map();
 function drawCreature(canvas,stop){
-  const c=canvas.getContext('2d');c.clearRect(0,0,canvas.width,canvas.height);
-  const colors={k:'#332f43',y:'#f7c83f',b:'#a86a37',r:'#e6644a',o:'#ed9254',c:'#7bbcca',l:'#ffdfa1',w:'#fffaf0',g:'#145447',G:'#37ac70',Y:'#ffd75f',e:'#ffee8d',R:'#ee6859'};
-  stop.rows.forEach((row,y)=>Array.from(row).forEach((pixel,x)=>{
-    if(colors[pixel]){c.fillStyle=colors[pixel];c.fillRect(x+2,y+1,1,1)}
-  }));
+  const [x,y,w,h]=spriteBounds[stop.name];
+  let sprite=sprites.get(stop.name);
+  if(!sprite){sprite=new Image();sprite.src='./'+stop.name.toLowerCase()+'.png';sprites.set(stop.name,sprite)}
+  canvas.dataset.species=stop.name;canvas.width=w;canvas.height=h;
+  function draw(){
+    if(canvas.dataset.species===stop.name && sprite.naturalWidth)canvas.getContext('2d').drawImage(sprite,x,y,w,h,0,0,w,h);
+  }
+  if(sprite.complete)draw();else sprite.addEventListener('load',draw,{once:true});
+}
+const cosmoCard={name:'Cosmo',type:'Normal',place:'Birthday Bay',keepsake:'Nico’s birthday pack'};
+function renderFieldCard(slot,stop,number){
+  const card=get('fieldCardTemplate').content.firstElementChild.cloneNode(true);
+  card.dataset.species=stop.name.toLowerCase();
+  card.querySelector('.fieldName').textContent=stop.name;
+  card.querySelector('.fieldPlace').textContent=stop.place;
+  card.querySelector('.fieldType').textContent=stop.type;
+  card.querySelector('.fieldMemory strong').textContent=stop.keepsake;
+  card.querySelector('.fieldEdition span').textContent=String(number).padStart(3,'0')+'/004';
+  const art=card.querySelector('.fieldArt');
+  if(stop===cosmoCard){
+    const dog=new Image();dog.src='../cosmo.webp';dog.alt='Cosmo in his green vest';art.append(dog);
+    const move=document.createElement('span');move.className='pugMove';move.textContent='Treat Radar';art.append(move);
+  }else{
+    const canvas=document.createElement('canvas');canvas.setAttribute('aria-label',stop.name);
+    drawCreature(canvas,stop);art.append(canvas);
+  }
+  slot.replaceChildren(card);
 }
 // The first unfinished note is the only stop that can advance the birthday trail.
 const notes=[
@@ -169,7 +144,7 @@ get('nextClue').onclick=showNote;
 get('followClue').onclick=followNote;
 function surpriseProgress(){
   const note=currentNote(),count=notes.indexOf(note);
-  get('questCount').textContent=count+' / 9';get('questBar').value=count;
+  get('total').textContent=(caught.length+Number(count>=7))+'/4';get('questCount').textContent=count+' / 9';get('questBar').value=count;
   get('noteTag').textContent=note.key==='done'?'P.S. for Nico':'Note '+(notes.indexOf(note)+1)+' of 9';
   get('foldedTitle').textContent=note.from;
   if(note.key==='done')get('dateNav').textContent='Our date ♡';
@@ -182,7 +157,7 @@ function surpriseProgress(){
   const last=notes[count-1];
   const keepsake=last && stops.find(stop=>stop.name===last.key);
   get('place').textContent=last?(keepsake?keepsake.keepsake:last.kind==='charm'?(last.key==='Naruto'?'Ramen charm':'Staff charm'):({letter:'Juliette’s letter',cosmo:'Cosmo’s birthday pack',card:'Nico’s gold card',date:'It’s a date ♡'})[last.key]):'Cosmo & Pikachu';
-  get('hint').textContent=last?(keepsake?'Caught '+keepsake.name+' · '+keepsake.place:last.kind==='charm'?'From '+last.key:'Birthday Bay · Nico, Lv. 30'):'Tap a biscuit path to walk. Open my little note when you’re ready. ♡';
+  get('hint').textContent=last?(keepsake?'Caught '+keepsake.name+' at '+keepsake.place:last.kind==='charm'?'From '+last.key:'Nico’s birthday collection'):'Tap a biscuit path to walk. Open my little note when you’re ready. ♡';
   document.querySelector('.gift strong').textContent=count>=7?'My card':count>=6?'Find Cosmo':'Sealed pack';
   get('envelope').querySelector('strong').textContent=caught.length===3?'Read my letter ▸':'Sealed letter';
 }
@@ -229,7 +204,7 @@ function select(i){
     b.setAttribute('aria-pressed',String(i===n));b.classList.toggle('registered',caught.includes(stops[n].name));
   });
 
-  get('xp').textContent=caught.length*100+' XP';get('total').textContent=caught.length+'/3';surpriseProgress();
+  get('xp').textContent=caught.length*100+' XP';surpriseProgress();
 }
 stops.forEach((s,i)=>{
   const b=document.createElement('button');b.className='pin';b.style.left=s.x+'%';b.style.top=s.y+'%';b.setAttribute('aria-label',s.place);
@@ -245,13 +220,9 @@ function showCaptureCard(stop,first){
   const index=stops.indexOf(stop);
   finished=true;cancelAnimationFrame(clock);
   get('enc').classList.add('caught');
-  get('speciesType').textContent='Birthday Bay · '+String(index+1).padStart(2,'0')+' / 03';
-  get('species').textContent=first?stop.name+' caught!':stop.name;
+  get('enc').setAttribute('aria-label',stop.name+' field card');
   get('encXP').hidden=!first;
-  get('capturePlace').textContent=stop.place;
-  get('captureType').textContent=stop.type;
-  get('cardFacts').hidden=false;
-  get('result').textContent='Keepsake · '+stop.keepsake;
+  renderFieldCard(get('caughtCard'),stop,index+1);
   get('throw').textContent=first?'Unfold my clue':fromDex?'Back to Dex':'Back to map';
 }
 function startEncounter(index,dex=false){
@@ -260,7 +231,7 @@ function startEncounter(index,dex=false){
   select(index);
   const s=stops[active];finished=false;attempts=0;fromDex=dex;reviewingCard=caught.includes(s.name);
   get('enc').dataset.element=({Water:'tide',Fire:'ember','Dragon / Flying':'sky'})[s.type];drawCreature(get('critter'),s);get('speciesType').textContent='WILD '+s.type.toUpperCase()+' TYPE';get('species').textContent=s.name;
-  get('enc').classList.remove('caught');get('encXP').hidden=true;get('cardFacts').hidden=true;get('result').textContent='Flick up or toss when the ring shrinks.';get('throw').textContent='Toss a treat';
+  get('enc').classList.remove('caught');get('enc').setAttribute('aria-label',s.name+' encounter');get('encXP').hidden=true;get('result').textContent='Flick up or toss when the ring shrinks.';get('throw').textContent='Toss a treat';
   get('enc').showModal();
   if(reviewingCard){showCaptureCard(s,false);return}
   started=performance.now();animate(started);
@@ -303,7 +274,13 @@ get('openLog').onclick=()=>{
     const title=document.createElement('strong'),where=document.createElement('span');
     title.textContent=known?s.name:'Unknown creature';where.textContent=known?s.keepsake+' — '+s.note:s.place;
     details.append(title,where);row.append(canvas,details);get('entries').append(row);
-  });get('log').showModal();
+  });
+  const foundPug=notes.indexOf(currentNote())>=7;
+  const row=document.createElement(foundPug?'button':'div');row.className='entry';
+  const art=document.createElement('img');art.src='../cosmo.webp';art.alt='';art.className='specimen'+(foundPug?'':' unknown');
+  const name=document.createElement('strong');name.textContent=foundPug?'Cosmo':'One more friend…';row.append(art,name);
+  if(foundPug){row.type='button';row.setAttribute('aria-label','View Cosmo card');row.onclick=()=>{get('log').close();openPugCard(true)}}
+  get('entries').append(row);get('log').showModal();
 };
 document.querySelectorAll('.close').forEach(b=>b.onclick=()=>b.closest('dialog').close());
 let callTimer;

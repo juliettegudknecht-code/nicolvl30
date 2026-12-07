@@ -7,6 +7,7 @@
   const mount=document.createElement('div');dock.append(mount);
   document.querySelector('.trailDock').append(dock);
   let controller,ready=false,wanted=true,playing=false,started=false,lastAttempt=-Infinity,loading=false;
+  let lastPosition=0,lastDuration=0,loopPending=false;
   function label(){
     button.textContent=playing?'♫ Pause':'♫ Theme';
     button.setAttribute('aria-label',playing?'Pause Pokémon Theme':'Play Pokémon Theme');
@@ -15,7 +16,7 @@
   function start(force=false){
     if(!ready||!wanted||document.hidden||!navigator.onLine||playing)return;
     if(!force&&performance.now()-lastAttempt<650)return;
-    lastAttempt=performance.now();controller.play();
+    lastAttempt=performance.now();if(started)controller.resume();else controller.play();
   }
   function load(){
     if(loading||!navigator.onLine)return;
@@ -28,8 +29,15 @@
         player.addListener('playback_update',event=>{
           const data=event.data;
           if(!data)return;
+          const ended=data.duration>0 && (data.position>=data.duration || (data.isPaused && data.position===0 && lastDuration===data.duration && lastPosition>=lastDuration-1200));
+          lastPosition=data.position;lastDuration=data.duration;
+          if(data.position>0 && data.position<data.duration-1500)loopPending=false;
+          if(ended && wanted && !document.hidden && !loopPending){
+            loopPending=true;controller.restart();return;
+          }
+          if(playing && data.isPaused && document.activeElement?.closest('.themeAudio') && !ended)wanted=false;
           playing=!data.isPaused&&!data.isBuffering;
-          if(playing)started=true;
+          if(playing){started=true;wanted=true}
           label();
         });
       });
@@ -40,7 +48,7 @@
   }
   // A fresh tap or key can release the autoplay restriction without leaving the game.
   function firstGesture(event){
-    if(!event.isTrusted||started||event.target.closest?.('#trainerSound'))return;
+    if(!event.isTrusted||!wanted||playing||event.target.closest?.('#trainerSound'))return;
     if(event.target.closest?.('#buddy,#trailPika')){
       const cry=document.getElementById('pikaCry');
       if(cry)cry.addEventListener('ended',()=>start(),{once:true});

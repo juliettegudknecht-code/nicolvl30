@@ -21,22 +21,29 @@ function drawChase(now){
 function openCosmo(){
   if(currentNote().key!=='cosmo'){showQuestHelp();return}
   hasPack=false;tries=0;chaseStart=performance.now();
-  chaseDialog.classList.remove('caught');chaseDialog.querySelector('.cosmoLoot').hidden=true;
+  chaseDialog.classList.remove('caught');biscuit.disabled=false;
   get('catchTitle').textContent='Cosmo has your card!';
-  chaseText.textContent='Toss a biscuit when the ring turns gold.';biscuit.textContent='Toss a biscuit';
+  chaseText.textContent='He stopped for a biscuit! Throw when the ring around his nose turns gold.';biscuit.textContent='Throw Poké Ball';
   rewardPanel('cosmoEncounter');drawChase(chaseStart);biscuit.focus({preventScroll:true});
 }
 biscuit.onclick=()=>{
-  if(hasPack){showNote();return}
+  if(hasPack){openPugCard(false);return}
   if(!inRange(performance.now()) && tries<5){
-    tries++;chaseText.textContent=tries===1?'He dodged it! Wait for the gold ring.':'That got his attention. Try another biscuit.';return;
+    tries++;chaseText.textContent=tries===1?'He dodged it! Wait for the gold ring.':'He’s holding still now. Aim for his nose!';return;
   }
   hasPack=true;sessionStorage.setItem('nico-cosmo-caught','yes');surpriseProgress();
-  cancelAnimationFrame(chaseFrame);chaseDialog.classList.add('caught');chaseDialog.querySelector('.cosmoLoot').hidden=false;
-  get('catchTitle').textContent='Cosmo dropped the pack!';
-  chaseText.textContent='One biscuit and he gives up my whole surprise lol.';
-  biscuit.textContent='Unfold the note on my pack ♡';
+  cancelAnimationFrame(chaseFrame);chaseDialog.classList.add('caught');
+  get('catchTitle').textContent='Gotcha, Cosmo!';
+  chaseText.textContent='My little pug made it into your Dex. Of course it took a biscuit lol.';
+  biscuit.textContent='See Cosmo’s card';
 };
+function openPugCard(dex){
+  if(sessionStorage.getItem('nico-cosmo-caught')!=='yes')return;
+  renderFieldCard(get('pugCardSlot'),cosmoCard,4);rewardPanel('cosmoFieldCard');
+  const next=get('pugNext');next.textContent=dex?'Back to Dex':'Unfold my clue';
+  next.onclick=()=>{if(dex){reward.close();get('openLog').click()}else showNote()};
+}
+chaseDialog.querySelector('.cosmoTarget').onclick=()=>{if(!hasPack)biscuit.click()};
 reward.addEventListener('close',()=>cancelAnimationFrame(chaseFrame));
 function openBirthdayCard(){
   if(!['card','date','done'].includes(currentNote().key)){showQuestHelp();return}

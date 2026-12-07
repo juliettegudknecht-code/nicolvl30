@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#0b1823"><title>Nico Lv. 30 · Birthday Bay</title>
+<meta name="theme-color" content="#0b1823"><title>Nico Lv. 30 | Birthday Bay</title>
 <link rel="manifest" href="./app.webmanifest">
 <script>
 const params=new URLSearchParams(location.search);
@@ -24,7 +24,7 @@ if(packRequested){
   const loading=document.createElement('p');loading.id='loading';loading.textContent='Opening Nico’s birthday pack…';
   document.body.append(loading);
   const run=document.createElement('script');run.src='./run.js?v=25';
-  run.onload=()=>{const pack=document.createElement('script');pack.src='./birthday-loader.js?v=25';document.body.append(pack)};
+  run.onload=()=>{const pack=document.createElement('script');pack.src='./birthday-loader.js?v=29';document.body.append(pack)};
   document.body.append(run);
 }
 </script></body></html>
