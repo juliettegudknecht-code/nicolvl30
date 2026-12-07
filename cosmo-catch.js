@@ -1,6 +1,7 @@
 // Rewards live on the trail. Closing any of these dialogs leaves Cosmo where he was.
 const chaseDialog=get('cosmoEncounter'),biscuit=chaseDialog.querySelector('.tossBiscuit');
 const aura=chaseDialog.querySelector('.catchAura'),chaseText=chaseDialog.querySelector('[role=status]');
+let milestoneTimer;
 let chaseFrame=0,chaseStart=0,hasPack=false;
 const reward=get('rewardScene');
 function rewardPanel(id){
@@ -20,6 +21,7 @@ function drawChase(now){
 }
 function openCosmo(){
   if(currentNote().key!=='cosmo'){showQuestHelp();return}
+  cancelAnimationFrame(chaseFrame);
   hasPack=false;chaseStart=performance.now();
   chaseDialog.classList.remove('caught');biscuit.disabled=false;
   get('catchTitle').textContent='Cosmo';
@@ -33,33 +35,46 @@ function giveTreat(){
   const levelUp=!atGiftLevel();
   hasPack=true;playCatchVoice('Cosmo');collectCard(cosmoCard);sessionStorage.setItem('nico-cosmo-caught','yes');surpriseProgress();
   cancelAnimationFrame(chaseFrame);chaseDialog.classList.add('caught');
-  get('catchTitle').textContent=levelUp?'Level up! Nico reached Lv. 30!':'Gotcha, Cosmo!';
+  get('catchTitle').textContent='Gotcha, Cosmo!';
   refreshBirthday();
   chaseText.textContent='Look at that little face, Nico. Cosmo makes me so happy. And yes, he absolutely got the treat lol. ♡';
   biscuit.textContent='See Cosmo’s card';
-  if(levelUp && atGiftLevel())rewardPanel('trainerMilestone');
+  if(levelUp && atGiftLevel()){
+    sessionStorage.setItem('nico-milestone-pending','yes');
+    biscuit.disabled=true;
+    milestoneTimer=setTimeout(()=>{
+      if(reward.open && reward.dataset.panel==='cosmoEncounter')rewardPanel('trainerMilestone');
+    },750);
+  }
 }
 biscuit.onclick=()=>{if(hasPack)openPugCard(false);else giveTreat()};
-let treatPress=null;
+let treatPress=null, suppressPointerClick=false;
 chaseDialog.addEventListener('pointerdown',event=>{
   if(hasPack || !event.isPrimary || event.button!==0 || event.target.closest('.close'))return;
+  suppressPointerClick=false;
   treatPress={id:event.pointerId,x:event.clientX,y:event.clientY};
-});
-chaseDialog.addEventListener('pointermove',event=>{
-  if(treatPress?.id===event.pointerId && treatPress.y-event.clientY>10)
-    chaseDialog.setPointerCapture(event.pointerId);
+  const target=event.target.closest('button') || chaseDialog;
+  target.setPointerCapture(event.pointerId);
 });
 chaseDialog.addEventListener('pointerup',event=>{
   if(treatPress?.id!==event.pointerId)return;
   const up=treatPress.y-event.clientY,side=Math.abs(event.clientX-treatPress.x);
   treatPress=null;
-  if(up>=16 && up>=side*.45){
-    chaseDialog.setPointerCapture(event.pointerId);
-    giveTreat();
-  }
+  suppressPointerClick=Math.hypot(up,side)>=16;
+  if(up>=16 && up>=side*.45)giveTreat();
 });
+chaseDialog.addEventListener('click',event=>{
+  if(suppressPointerClick && event.detail>0 && !event.target.closest('.close')){
+    event.stopImmediatePropagation();
+    event.preventDefault();
+  }
+  suppressPointerClick=false;
+},true);
 chaseDialog.addEventListener('pointercancel',()=>{treatPress=null});
-get('milestoneNext').onclick=()=>openPugCard(false);
+get('milestoneNext').onclick=()=>{
+  sessionStorage.removeItem('nico-milestone-pending');
+  openPugCard(false);
+};
 function openPugCard(dex){
   if(sessionStorage.getItem('nico-cosmo-caught')!=='yes')return;
   renderFieldCard(get('pugCardSlot'),cosmoCard,4);rewardPanel('cosmoFieldCard');
@@ -67,8 +82,9 @@ function openPugCard(dex){
   next.onclick=()=>{if(dex){reward.close();get('openLog').click()}else showNote()};
 }
 chaseDialog.querySelector('.cosmoTarget').onclick=giveTreat;
-reward.addEventListener('close',()=>{cancelAnimationFrame(chaseFrame);treatPress=null});
+reward.addEventListener('close',()=>{if(reward.open)return;clearTimeout(milestoneTimer);cancelAnimationFrame(chaseFrame);treatPress=null;suppressPointerClick=false});
 function openBirthdayCard(){
+  if(atGiftLevel() && sessionStorage.getItem('nico-milestone-pending')==='yes'){rewardPanel('trainerMilestone');return}
   if(!['card','date','done'].includes(currentNote().key)){showQuestHelp();return}
   get('card').querySelector('img').src='../Nico-Lv-30.png';
   updateDuoLabels();
