@@ -152,7 +152,7 @@ function surpriseProgress(){
   const phases=[['Trail',5],['Letter',6],['Cosmo',7],['Card',8],['Date',9]];
   get('questSteps').replaceChildren(...phases.map(([name,goal])=>{
     const li=document.createElement('li'),done=count>=goal;
-    li.textContent=(done?'✓ ':'○ ')+name;li.classList.toggle('done',done);return li;
+    li.textContent=(done?'✓ ':'')+name;li.classList.toggle('done',done);return li;
   }));
   const last=notes[count-1];
   const keepsake=last && stops.find(stop=>stop.name===last.key);
