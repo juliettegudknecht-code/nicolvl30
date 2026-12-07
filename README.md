@@ -30,7 +30,7 @@ Choose a starter, enter **Nico** as the trainer name, and use the Rare Candy to 
 | Phone browser | Tap the map and use the encounter controls beneath it in portrait. The map adapts when you rotate the phone. |
 | Installed web app | Open the trail and select **Install game**. On iPhone, open it in Safari and use **Share → Add to Home Screen**. The trail caches its map, creatures, and field guide for offline play after the initial online load. |
 
-The birthday pack has its own offline cache after the first online visit. The official Indigo League opening and the recorded Pikachu call share one inline YouTube embed. Audio needs a connection. If the browser blocks autoplay, tap the game or the embedded play control. Use the music button to mute the theme. The GitHub Pages edition is the playable preview. The native iPhone and TestFlight release comes after design approval.
+The birthday pack has its own offline cache after the first online visit. The official Indigo League opening and the recorded Pikachu call share one radio embedded in the game screen. Audio needs a connection. If the browser blocks autoplay, tap the game or the embedded play control. Use the music button to mute the theme. The GitHub Pages edition is the playable preview. The native iPhone and TestFlight release comes after design approval.
 
 ## Run locally
 
