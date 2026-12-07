@@ -13,3 +13,21 @@ h1,h2{font-family:GameTitle,Arial,sans-serif;line-height:1.12;letter-spacing:-.0
 progress{accent-color:#e6bc62}dialog:not(#cosmoEncounter){background:#1b2c43;color:#f9f4df;border-color:#657693;border-radius:7px}dialog::backdrop{background:#071020c7}#saveHint,#steps{color:#d6e3de}body>footer{color:#aab8c7}#birthdayLetter{border:2px solid #bdac91;border-radius:4px}
 @media(min-width:820px){#lock:not([hidden]),#levelScene:not([hidden]):not(.leveled){display:grid;grid-template-columns:minmax(220px,.85fr) minmax(380px,1.3fr)}#lock .scene,#levelScene:not(.leveled) .scene{min-height:100%;border-bottom:0;border-right:2px solid #506178}.game-nav{border-radius:5px}.scene .cosmo-art{max-height:215px}}
 @media(max-width:520px){body>header,body>footer,body>main{padding-left:10px;padding-right:10px}body>header{gap:6px}.trailReturn{padding:5px;font-size:12px}.brand{font-size:14px}header #trainerSound{font-size:12px;padding:5px 7px}#lock .scene,#levelScene .scene{min-height:155px}.scene .cosmo-art{max-height:135px}.game-nav button{min-height:46px}.shell .inside{padding:14px}}
+
+/* The minigames run inside the map's playable viewport. */
+body:has(#gift:not([hidden])){margin:0;min-height:0}
+body:has(#gift:not([hidden]))>main{padding:4px;margin:0 auto}
+#gift:not([hidden]){display:block;min-height:0;margin:0 auto;padding:0}
+#gift [hidden]{display:none!important}
+#gift #party:not([hidden]),#gift .questDeck:not([hidden]){display:block;width:100%;margin:0}
+#gift .quest-tabs{display:flex;gap:5px;margin:0 0 4px}
+#gift .quest-tabs button{min-height:40px;padding:4px 9px}
+#gift :is(.panel,.vice){padding:9px 12px;margin:0}
+#gift .game-shot,#gift .treat-field{height:min(24dvh,155px);min-height:0;aspect-ratio:auto}
+#gift .panel p,#gift .vice p{margin:5px 0;font-size:15px;line-height:1.25}
+#gift h2{margin:3px 0;font-size:24px}
+#gift .action{margin:4px 0;min-height:40px;padding:6px 12px}
+@media(orientation:landscape) and (max-height:420px){
+ #gift .game-shot,#gift .treat-field{float:left;width:34%;height:100px;margin:3px 12px 6px 0}
+ #gift .panel,#gift .vice{display:flow-root}
+}

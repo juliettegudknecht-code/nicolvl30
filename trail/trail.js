@@ -384,12 +384,37 @@ async function loadKeepsakes(){
   }catch{}
 }
 const keepsakes=loadKeepsakes();
+let letterPage=0;
+function displayLetterPage(){
+  const body=get('letterBody');
+  const paragraphs=[...body.querySelectorAll('p:not(.signature)')];
+  if(!paragraphs.length)return;
+  const last=letterPage===paragraphs.length-1;
+  for(const child of body.children){
+    child.hidden=child.matches('h2')?letterPage!==0:
+      paragraphs.includes(child)?child!==paragraphs[letterPage]:!last;
+  }
+  document.querySelector('.moteMemory').hidden=letterPage!==1;
+  get('prevLetter').disabled=letterPage===0;
+  get('nextLetter').hidden=last;
+  get('pageLabel').textContent=(letterPage+1)+' / '+paragraphs.length;
+  get('letterChase').hidden=!last;
+}
+get('prevLetter').onclick=()=>{letterPage--;displayLetterPage()};
+get('nextLetter').onclick=()=>{letterPage++;displayLetterPage()};
+get('bagToggle').onclick=()=>{
+  const expanded=get('trailDock').classList.toggle('bagOpen');
+  get('bagToggle').setAttribute('aria-expanded',String(expanded));
+  get('bagToggle').textContent=expanded?'Close bag':'Bag';
+};
+
 get('envelope').onclick=async()=>{
   if(caught.length!==3){showQuestHelp();return}
   const letter=get('paperLetter');
   letter.showModal();letter.scrollTop=0;try{sessionStorage.setItem('nico-read-letter','yes')}catch{}surpriseProgress();
   await keepsakes;
   if(!get('letterBody').children.length){await loadKeepsakes();if(!get('letterBody').children.length)get('letterBody').textContent='Reconnect to open your letter.'}
+  letterPage=0;displayLetterPage();
 };
 
 

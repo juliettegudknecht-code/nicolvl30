@@ -39,7 +39,7 @@ The manatee and calf at Mote have an optional sighting in the Dex.
 
 ## Play on a phone, desktop or TV
 
-**iPhone or iPad.** Open the game in Safari. Use Share and **Add to Home Screen** to launch it as a web app. In portrait the controls sit below the map. Wider screens put them beside the bay.
+**iPhone or iPad.** Open the game in Safari. Use Share and **Add to Home Screen** to launch it as a web app. On compact screens, **Bag** opens the letter, pack, and minigames. The letter has tap-through pages and the date photos open in their own view. In portrait the controls sit below the map. Wider screens put them beside the bay.
 
 **Desktop or Android.** Use the browser link, or install it through the browser’s app menu when offered. The map, notes, four field cards, birthday card, minigames and Pikachu’s cry are available offline after the first online load finishes caching. Refreshing starts a fresh birthday run. Opening a note or switching games keeps the current run.
 

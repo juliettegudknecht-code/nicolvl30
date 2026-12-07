@@ -63,7 +63,8 @@ function chooseDate(choice,message){
   get('customDate').setAttribute('aria-pressed',String(choice==='custom'));
   get('dateTitle').textContent='It’s a date ♡';
   get('ticketPlace').textContent=choice==='hibachi'?'Hibachi for two':get('datePlace').value.trim() || 'Nico’s surprise date';
-  get('dateTicket').hidden=false;
+  get('dateTicket').hidden=false;get('editDate').hidden=false;
+  get('dateScene').classList.add('hasTicket');
   const party=get('dateTicket').querySelector('.ticketParty');
   party.replaceChildren();
   for(const stop of stops){
@@ -81,6 +82,12 @@ get('dateIdea').onsubmit=event=>{
   event.preventDefault();
   const place=get('datePlace').value.trim();
   chooseDate('custom',place?'“'+place+'” it is. You plan this one, I’ll be ready. <3':'A surprise date?? Okay, keeping my calendar open for you. <3');
+};
+get('editDate').onclick=()=>{
+  get('dateScene').classList.remove('hasTicket');
+  get('dateTicket').hidden=true;get('editDate').hidden=true;get('dateNote').hidden=true;
+  get('dateMsg').textContent='Where should we go?';get('dateTitle').textContent='Your pick, birthday boy.';
+  get('hibachi').focus();
 };
 get('dateNote').onclick=()=>{showNote()};
 
