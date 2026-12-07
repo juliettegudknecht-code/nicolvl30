@@ -61,7 +61,7 @@ try {
   const saved=JSON.parse(localStorage.getItem(binderKey)||'[]');
   if(Array.isArray(saved)) saved.forEach(name=>collected.add(name));
 }catch{}
-function cardFile(stop){return 'cards/'+stop.name.toLowerCase()+'.jpg'}
+function cardFile(stop){return 'cards/'+stop.name.toLowerCase()+'.jpg?v=50'}
 function renderFieldCard(slot,stop,number){
   collected.add(stop.name);
   try{localStorage.setItem(binderKey,JSON.stringify([...collected]))}catch{}
@@ -70,6 +70,13 @@ function renderFieldCard(slot,stop,number){
   art.src=cardFile(stop);
   art.alt=stop.name+' • '+stop.type+' • '+stop.place+' • gold birthday card '+number+' of 4';
   back.querySelector('p').textContent=stop.note || 'Cosmo got his own Pokémon card before either of us lol. He’ll accept payment in treats.';
+  const sleeve=card.querySelector('.foilFace');
+  if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
+    sleeve.addEventListener('pointermove',event=>{
+      const bounds=sleeve.getBoundingClientRect();
+      sleeve.style.setProperty('--glint',Math.round((event.clientX-bounds.left)/bounds.width*100)+'%');
+    });
+  }
   const flip=card.querySelector('.flip'),save=card.querySelector('.savePrint');
   save.href=art.src;save.download='Birthday-Bay-'+stop.name+'.jpg';
   if(navigator.canShare)save.onclick=async event=>{
@@ -84,6 +91,9 @@ function renderFieldCard(slot,stop,number){
   };
   flip.onclick=()=>{
     const showing=back.hidden;back.hidden=!showing;art.hidden=showing;
+    if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
+      sleeve.animate([{transform:'perspective(700px) rotateY(12deg)'},{transform:'none'}],{duration:220});
+    }
     flip.setAttribute('aria-pressed',String(showing));flip.textContent=showing?'Show card front':'Read the back ♡';
   };
   slot.replaceChildren(card);
@@ -144,7 +154,11 @@ function stampNote(note){
 }
 function showNote(){
   const note=currentNote();
-  get('noteNumber').textContent=note.key==='done'?'P.S.':('Note '+(notes.indexOf(note)+1)+' of 9');
+  const sheet=get('noteSheet'),index=notes.indexOf(note);
+  const scenes=['81% 17%','28% 54%','38% 48%','52% 34%','16% 68%','62% 30%','36% 66%','73% 32%','18% 64%','44% 55%'];
+  sheet.style.setProperty('--view',scenes[index]);
+  get('noteKind').textContent=note.kind==='charm'?'Pokémon Tool':note.kind==='catch'?'Supporter':note.key==='done'?'Special Illustration':'Item';
+  get('noteNumber').textContent=note.key==='done'?'Birthday Bay  ★  010 / 009':'Birthday Bay  •  '+String(index+1).padStart(3,'0')+' / 009';
   stampNote(note);get('noteOrigin').textContent=note.from;
   get('noteWords').textContent=note.riddle;
   get('followClue').textContent=note.key==='done'?'Back to the bay':'Follow this clue';
