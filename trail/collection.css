@@ -627,3 +627,55 @@ body > main > footer, .installed body > main > footer {
 .gameCredit { color: #492b36; font: 600 14px/1.25 GameLabel,sans-serif }
 main > footer #installGame { color: #492b36 }
 .installed main > footer #installGame { display: none }
+
+#rewardScene[data-panel=cosmoEncounter] {
+  padding: 0; width: min(94vw,520px); max-height: 95dvh; overflow: auto;
+  border: 3px solid #593949; border-radius: 6px; background: #ffb274;
+}
+#rewardScene #cosmoEncounter {
+  width: 100%; max-height: none; border: 0; border-radius: 0;
+  position: relative; touch-action: none; user-select: none;
+}
+#cosmoEncounter .catchHabitat, #cosmoEncounter.caught .catchHabitat {
+  height: clamp(180px,46dvh,390px); background: #594563 url(habitat-beach.webp) center 59% / cover;
+}
+#cosmoEncounter .pugStatus {
+  position: absolute; left: 12px; top: 12px; z-index: 2; padding: 5px 12px;
+  border: 2px solid #3e3345; border-left: 6px solid #dd824a; background: #fff1d4;
+  box-shadow: 2px 3px #29253977; text-align: left;
+}
+#cosmoEncounter .pugStatus small { color: #693f3d; font: 600 14px GameLabel,sans-serif }
+#cosmoEncounter .pugStatus h2 { color: #382b3f; font: 700 28px/1.2 GameLabel,sans-serif }
+#cosmoEncounter .cosmoTarget { height: 55%; max-width: 57%; margin-top: 5%; z-index: 1 }
+#cosmoEncounter .cosmoTarget .catchAura { box-shadow: 0 0 0 2px #263742; transform: translate(-50%,-50%) }
+#cosmoEncounter.caught .cosmoTarget .catchCosmo { opacity: 1; animation: none; transform: none }
+#cosmoEncounter .catchHabitat .pugPack {
+  position: absolute; left: 59%; bottom: 22%; width: 13%; height: auto; image-rendering: pixelated;
+}
+#cosmoEncounter .pugControls {
+  padding: 10px 16px 14px; border-top: 3px solid #a36843; background: #ffba77; text-align: center;
+}
+#cosmoEncounter #pugHint { margin: 0 auto 9px; max-width: 36ch; color: #3a283b; font: 500 19px/1.25 NicoHand,sans-serif }
+#cosmoEncounter .tossBiscuit {
+  min-height: 46px; width: auto; padding: 8px 20px; background: #573554; color: #fff5d9;
+  border: 2px solid #342538; border-radius: 5px; box-shadow: 0 3px #79503f;
+}
+#cosmoEncounter:not(.caught) .tossBiscuit::before { content: "🦴 "; }
+@media (prefers-reduced-motion:no-preference) {
+  #cosmoEncounter.caught .catchHabitat::after {
+    content: "🦴"; position: absolute; left: 44%; top: 48%; pointer-events: none;
+    font-size: 30px; animation: pugTreat .55s ease-out both;
+  }
+  @keyframes pugTreat {
+    from { transform: translate(30px,18dvh) rotate(60deg); opacity: 1 }
+    85% { opacity: 1 } to { transform: scale(.55) rotate(-22deg); opacity: 0 }
+  }
+}
+@media (max-width:760px) and (orientation:portrait) {
+  #rewardScene[data-panel=cosmoEncounter] { width:100vw; max-width:none; height:100dvh; max-height:none; margin:0; border:0 }
+  #rewardScene #cosmoEncounter { height:100%; display:flex; flex-direction:column }
+  #rewardScene #cosmoEncounter[hidden] { display:none }
+  #cosmoEncounter .catchHabitat { flex:1 }
+  #cosmoEncounter .pugControls { padding-bottom:max(18px,env(safe-area-inset-bottom)) }
+  #cosmoEncounter .pugStatus { top:max(16px,env(safe-area-inset-top)) }
+}

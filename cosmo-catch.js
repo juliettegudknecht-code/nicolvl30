@@ -1,7 +1,7 @@
 // Rewards live on the trail. Closing any of these dialogs leaves Cosmo where he was.
 const chaseDialog=get('cosmoEncounter'),biscuit=chaseDialog.querySelector('.tossBiscuit');
 const aura=chaseDialog.querySelector('.catchAura'),chaseText=chaseDialog.querySelector('[role=status]');
-let chaseFrame=0,chaseStart=0,tries=0,hasPack=false;
+let chaseFrame=0,chaseStart=0,hasPack=false;
 const reward=get('rewardScene');
 function rewardPanel(id){
   for(const panel of reward.children)panel.hidden=panel.id!==id;
@@ -12,7 +12,7 @@ function rewardPanel(id){
   if(heading){heading.tabIndex=-1;heading.focus({preventScroll:true})}
 }
 function ringSize(now){return (1+Math.cos((now-chaseStart)*Math.PI/1150))/2}
-function inRange(now){return ringSize(now)<=Math.min(.86,.4+tries*.12)}
+function inRange(now){return ringSize(now)<=.7}
 function drawChase(now){
   aura.style.transform='translate(-50%,-50%) scale('+(.58+.42*ringSize(now))+')';
   aura.classList.toggle('gold',inRange(now));
@@ -20,31 +20,50 @@ function drawChase(now){
 }
 function openCosmo(){
   if(currentNote().key!=='cosmo'){showQuestHelp();return}
-  hasPack=false;tries=0;chaseStart=performance.now();
+  hasPack=false;chaseStart=performance.now();
   chaseDialog.classList.remove('caught');biscuit.disabled=false;
-  get('catchTitle').textContent='Cosmo has your card!';
-  chaseText.textContent='He stopped for a treat! Throw when the ring around his nose turns gold.';biscuit.textContent='Throw Poké Ball';
-  rewardPanel('cosmoEncounter');drawChase(chaseStart);biscuit.focus({preventScroll:true});
+  get('catchTitle').textContent='Cosmo';
+  chaseDialog.querySelector('.catchCosmo').src=shinyCards.has('Cosmo')?'cosmo-shiny.webp':'../cosmo.webp';
+  chaseText.textContent='Cosmo has your birthday pack! Flick a treat up to him, or tap to toss.';biscuit.textContent='Toss a treat';
+  rewardPanel('cosmoEncounter');
+  if(!matchMedia('(prefers-reduced-motion: reduce)').matches)drawChase(chaseStart);biscuit.focus({preventScroll:true});
 }
-biscuit.onclick=()=>{
-  if(hasPack){openPugCard(false);return}
-  if(!inRange(performance.now()) && tries<5){
-    tries++;chaseText.textContent=tries===1?'He dodged it! Wait for the gold ring.':'He’s holding still now. Aim for his nose!';return;
-  }
+function giveTreat(){
+  if(hasPack)return;
   hasPack=true;collectCard(cosmoCard);sessionStorage.setItem('nico-cosmo-caught','yes');surpriseProgress();
   cancelAnimationFrame(chaseFrame);chaseDialog.classList.add('caught');
   get('catchTitle').textContent='Gotcha, Cosmo!';
-  chaseText.textContent='My little pug made it into your Dex. Of course it took a treat lol.';
+  chaseText.textContent='Look at that little face, Nico. Cosmo makes me so happy. And yes, he absolutely got the treat lol. ♡';
   biscuit.textContent='See Cosmo’s card';
-};
+}
+biscuit.onclick=()=>{if(hasPack)openPugCard(false);else giveTreat()};
+let treatPress=null;
+chaseDialog.addEventListener('pointerdown',event=>{
+  if(hasPack || !event.isPrimary || event.button!==0 || event.target.closest('.close'))return;
+  treatPress={id:event.pointerId,x:event.clientX,y:event.clientY};
+});
+chaseDialog.addEventListener('pointermove',event=>{
+  if(treatPress?.id===event.pointerId && treatPress.y-event.clientY>10)
+    chaseDialog.setPointerCapture(event.pointerId);
+});
+chaseDialog.addEventListener('pointerup',event=>{
+  if(treatPress?.id!==event.pointerId)return;
+  const up=treatPress.y-event.clientY,side=Math.abs(event.clientX-treatPress.x);
+  treatPress=null;
+  if(up>=16 && up>=side*.45){
+    chaseDialog.setPointerCapture(event.pointerId);
+    giveTreat();
+  }
+});
+chaseDialog.addEventListener('pointercancel',()=>{treatPress=null});
 function openPugCard(dex){
   if(sessionStorage.getItem('nico-cosmo-caught')!=='yes')return;
   renderFieldCard(get('pugCardSlot'),cosmoCard,4);rewardPanel('cosmoFieldCard');
   const next=get('pugNext');next.textContent=dex?'Back to Dex':'Unfold my clue';
   next.onclick=()=>{if(dex){reward.close();get('openLog').click()}else showNote()};
 }
-chaseDialog.querySelector('.cosmoTarget').onclick=()=>{if(!hasPack)biscuit.click()};
-reward.addEventListener('close',()=>cancelAnimationFrame(chaseFrame));
+chaseDialog.querySelector('.cosmoTarget').onclick=giveTreat;
+reward.addEventListener('close',()=>{cancelAnimationFrame(chaseFrame);treatPress=null});
 function openBirthdayCard(){
   if(!['card','date','done'].includes(currentNote().key)){showQuestHelp();return}
   get('card').querySelector('img').src='../Nico-Lv-30.png';

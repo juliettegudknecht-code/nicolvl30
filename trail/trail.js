@@ -480,7 +480,10 @@ function speakOnMap(voice,words){
   clearTimeout(callTimer);
   callTimer=setTimeout(()=>bubble.textContent='',1800);
 }
-get('buddy').onclick=()=>speakOnMap(playWoof,'Cosmo: Woof woof!');
+get('buddy').onclick=()=>{
+  speakOnMap(playWoof,'Cosmo: Woof woof!');
+  if(currentNote().key==='cosmo')openCosmo();
+};
 let installPrompt;
 window.addEventListener('beforeinstallprompt',event=>{event.preventDefault();installPrompt=event});
 get('installGame').onclick=async()=>{
