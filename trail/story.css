@@ -187,3 +187,15 @@
 @media (prefers-reduced-motion: reduce) {
   #opening *, #opening[data-beat=chase] * { animation: none; transition: none }
 }
+
+.objective #questBar{position:absolute;width:1px;height:1px;clip-path:inset(50%)}
+.objective #ticketPunches{display:flex;gap:3px;padding:5px 8px;border-block:1px dashed #ab8d63;background:#43373c}
+#ticketPunches i{display:grid;place-items:center;flex:1;height:18px;color:#f1c57e;font:600 18px/1 GameLabel,sans-serif}
+#ticketPunches i::before{content:'☆'}#ticketPunches i.earned::before{content:'★'}
+#dateTicket:not([hidden]){display:grid;text-align:center;gap:4px;justify-items:center;padding:12px;margin:8px 0 14px;border:3px double #9d7042;background:#ffe6ac;color:#523936}
+#dateScene #dateTicket small{color:#6c5144;font:600 14px GameLabel,sans-serif}
+#ticketPlace{font:italic 700 30px/1 CardTitle,sans-serif;overflow-wrap:anywhere;max-width:100%}
+#dateTicket span{font:22px NicoHand,sans-serif}
+.ticketParty{display:flex;align-items:end;justify-content:center;gap:10px;height:44px}
+.ticketParty canvas,.ticketParty img{height:36px;width:40px;object-fit:contain}.ticketParty canvas{image-rendering:pixelated}
+#saveTicket{min-height:44px;background:transparent;border:0;border-bottom:1px dashed #967352;font:600 17px GameLabel,sans-serif;color:#503c38}

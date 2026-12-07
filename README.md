@@ -31,6 +31,8 @@ Cosmo keeps moving until he reaches a dead end. Queue a direction before a junct
 8. The note on the wrapper leads to Nico’s gold birthday card, which he can save.
 9. Nico picks the next date. He can choose hibachi, write in his own idea, or keep the plan a surprise for Juliette.
 
+Each completed stop punches a star on the date ticket. After choosing a date, Nico can save a PNG ticket for two with all four catches on it.
+
 The manatee and calf at Mote have an optional sighting in the Dex.
 
 </details>

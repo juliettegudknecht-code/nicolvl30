@@ -145,6 +145,10 @@ get('followClue').onclick=followNote;
 function surpriseProgress(){
   const note=currentNote(),count=notes.indexOf(note);
   get('total').textContent=(caught.length+Number(count>=7))+'/4';get('questCount').textContent=count+' / 9';get('questBar').value=count;
+  if(!get('ticketPunches').children.length){
+    for(let i=0;i<9;i++)get('ticketPunches').append(document.createElement('i'));
+  }
+  Array.from(get('ticketPunches').children).forEach((punch,i)=>punch.classList.toggle('earned',i<count));
   const noteLabel=note.key==='done'?'P.S.':'Note '+(count+1)+' of 9';
   get('noteTag').textContent='From Juliette';
   get('nextClue').setAttribute('aria-label','Open Juliette’s chest. '+noteLabel+'. '+note.from);

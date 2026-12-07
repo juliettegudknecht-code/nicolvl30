@@ -62,6 +62,14 @@ function chooseDate(choice,message){
   get('hibachi').setAttribute('aria-pressed',String(choice==='hibachi'));
   get('customDate').setAttribute('aria-pressed',String(choice==='custom'));
   get('dateTitle').textContent='It’s a date ♡';
+  get('ticketPlace').textContent=choice==='hibachi'?'Hibachi for two':get('datePlace').value.trim() || 'Nico’s surprise date';
+  get('dateTicket').hidden=false;
+  const party=get('dateTicket').querySelector('.ticketParty');
+  party.replaceChildren();
+  for(const stop of stops){
+    const sprite=document.createElement('canvas');drawCreature(sprite,stop);party.append(sprite);
+  }
+  const pug=new Image();pug.src='../cosmo.webp';pug.alt='';party.append(pug);
   get('dateMsg').textContent=message;get('dateNote').hidden=false;surpriseProgress();
 }
 get('hibachi').onclick=()=>chooseDate('hibachi','Hibachi it is!! Save me the seat next to you. And remind me to grab my purse before we leave this time lol. <3');
@@ -75,3 +83,31 @@ get('dateIdea').onsubmit=event=>{
   chooseDate('custom',place?'“'+place+'” it is. You plan this one, I’ll be ready. <3':'A surprise date?? Okay, keeping my calendar open for you. <3');
 };
 get('dateNote').onclick=()=>{showNote()};
+
+get('saveTicket').onclick=()=>{
+  const canvas=document.createElement('canvas');canvas.width=900;canvas.height=500;
+  const ctx=canvas.getContext('2d');
+  ctx.fillStyle='#243644';ctx.fillRect(0,0,900,500);
+  ctx.fillStyle='#ffe6ac';ctx.fillRect(16,16,868,468);
+  ctx.textAlign='center';ctx.fillStyle='#543c37';
+  ctx.font='600 33px GameLabel,sans-serif';ctx.fillText('BIRTHDAY BAY   /   ADMIT TWO',450,80);
+  const title=get('ticketPlace').textContent;
+  let size=52;
+  ctx.font='italic 700 '+size+'px CardTitle,sans-serif';
+  while(ctx.measureText(title).width>790 && size>20)ctx.font='italic 700 '+(--size)+'px CardTitle,sans-serif';
+  const lines=[''];
+  for(const char of title){
+    const i=lines.length-1;
+    if(ctx.measureText(lines[i]+char).width>790)lines.push(char);else lines[i]+=char;
+  }
+  lines.forEach((line,i)=>ctx.fillText(line,450,160+i*30));
+  ctx.font='38px NicoHand,sans-serif';ctx.fillText('Nico & Juliette',450,252);
+  ctx.imageSmoothingEnabled=false;
+  Array.from(document.querySelector('.ticketParty').children).forEach((img,i)=>{
+    if(img.tagName==='IMG'&&!img.naturalWidth)return;
+    const ratio=(img.naturalWidth||img.width)/(img.naturalHeight||img.height);
+    const w=Math.min(90,80*ratio);ctx.drawImage(img,247+i*105+(90-w)/2,362-w/ratio,w,w/ratio);
+  });
+  ctx.font='600 27px GameLabel,sans-serif';ctx.fillText('Christmas Eve     /     Nico Lv. 30',450,433);
+  const link=document.createElement('a');link.download='Nico-and-Juliette-date-ticket.png';link.href=canvas.toDataURL();link.click();
+};
