@@ -8,10 +8,45 @@ const duoPairs=[
 let duoWon=false;
 try{duoWon=localStorage.getItem(duoKey)==='yes'}catch{}
 function duoLabel(){return duoWon?'✦ Open our shiny card':'✦ Unlock our shiny card'}
+// Render one keepsake at print resolution and share it between the prize and download.
+let coupleFoilReady;
+async function finishCoupleFoil(){
+  const prize=get('duoPrize'),print=prize.querySelector('img'),save=prize.querySelector('a');
+  const art=new Image();art.src=save.href;
+  await art.decode();
+  const canvas=document.createElement('canvas');
+  canvas.width=art.naturalWidth;canvas.height=art.naturalHeight;
+  const ctx=canvas.getContext('2d'),w=canvas.width,h=canvas.height;
+  ctx.drawImage(art,0,0);
+  let seed=301224;
+  const random=()=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296};
+  // Trace the gilded perimeter, leaving the portraits and inscriptions clear.
+  for(let i=0;i<380;i++){
+    const vertical=random()<.62,edge=random()<.5,depth=3+random()**2*16;
+    const x=vertical?(edge?depth:w-depth):random()*w;
+    const y=vertical?random()*h:(edge?depth:h-depth);
+    const size=.6+random()*2.5;
+    ctx.fillStyle=i%3?'#ffe19a':'#fff8da';
+    ctx.shadowColor='#ffb72f';ctx.shadowBlur=size*2.4;
+    ctx.beginPath();ctx.arc(x,y,size,0,Math.PI*2);ctx.fill();
+  }
+  for(const [x,y,r] of [[.047,.17,17],[.96,.24,12],[.075,.58,10],[.956,.66,14],[.05,.87,9],[.95,.96,12]]){
+    ctx.save();ctx.translate(x*w,y*h);ctx.fillStyle='#fff9c9';ctx.shadowBlur=12;
+    ctx.beginPath();ctx.moveTo(0,-r);ctx.lineTo(r*.17,-r*.18);ctx.lineTo(r*.76,0);
+    ctx.lineTo(r*.17,r*.18);ctx.lineTo(0,r);ctx.lineTo(-r*.17,r*.18);
+    ctx.lineTo(-r*.76,0);ctx.lineTo(-r*.17,-r*.18);ctx.closePath();ctx.fill();ctx.restore();
+  }
+  const blob=await new Promise(resolve=>canvas.toBlob(resolve,'image/png'));
+  if(!blob)return;
+  const foil=URL.createObjectURL(blob);
+  print.src=foil;save.href=foil;save.download='Nico-and-Juliette-Gold-Dust.png';
+  get('coupleFeature').querySelector('img').src=foil;
+}
 function updateDuoLabels(){
   get('duoFromReward').textContent=duoLabel();
   const launcher=get('binderSlot').querySelector('.duoLaunch');
   if(launcher)launcher.textContent=duoLabel();
+  if(duoWon && !coupleFoilReady)coupleFoilReady=finishCoupleFoil().catch(()=>{coupleFoilReady=null});
   if(duoWon)get('coupleFeature').querySelector('small').textContent='Special illustration rare · Shiny unlocked ✦';
 }
 let mismatchTimer;

@@ -18,3 +18,14 @@ function characterVoice(file,volume){
 }
 const playPika=characterVoice('pika-cry.mp3',.8);
 const playWoof=characterVoice('cosmo-woof.mp3?v=57',.62);
+
+const catchVoices={
+  Squirtle:characterVoice('squirtle-catch.mp3',.48),
+  Charmander:characterVoice('charmander-catch.mp3',.48),
+  Rayquaza:characterVoice('rayquaza-catch.mp3',.46),
+  Cosmo:playWoof
+};
+function playCatchVoice(name){
+  try{if(localStorage.getItem('birthday-bay-music')==='off')return}catch{}
+  catchVoices[name]().catch(()=>{});
+}

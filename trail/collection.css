@@ -802,3 +802,27 @@ main > footer #installGame { color: #492b36 }
   #milestonePieces li:nth-child(7){animation-delay:.48s!important}
   @keyframes pieceArrival{from{opacity:.25;transform:translateY(8px) scale(.8)}to{opacity:1;transform:none}}
 }
+
+#duoPrize .coupleFoil {
+  position:relative; isolation:isolate; width:fit-content; max-width:100%; margin:12px auto 16px;
+  border:2px solid #ffe9a6; border-radius:8px;
+  box-shadow:0 0 0 2px #956522,0 0 9px 3px #f9bd52,0 0 23px 5px #ffc75d99;
+}
+#duoPrize .coupleFoil img { max-width:100%; border-radius:5px }
+.coupleDust {
+  position:absolute; inset:0; pointer-events:none; overflow:hidden;
+  mask-image:linear-gradient(to right,black,transparent 14%,transparent 86%,black);
+}
+.coupleDust::before,.coupleDust::after {
+  content:""; position:absolute; inset:-36px 0;
+  background:radial-gradient(circle at 15% 22%,#fffcea 0 1px,transparent 2px),
+             radial-gradient(circle at 76% 65%,#ffdb81 0 1.5px,transparent 2.5px);
+  background-size:27px 37px,43px 51px;
+  filter:drop-shadow(0 0 2px #f8a424);
+}
+.coupleDust::after { background-size:39px 53px,58px 47px; opacity:.65 }
+@media(prefers-reduced-motion:no-preference){
+ #duoPrize:not([hidden]) .coupleDust::before { animation:coupleGoldRise 3.5s ease-in-out infinite }
+ #duoPrize:not([hidden]) .coupleDust::after { animation:coupleGoldRise 5s -2s ease-in-out infinite }
+ @keyframes coupleGoldRise {0%{transform:translateY(12px);opacity:0}30%,65%{opacity:1}100%{transform:translateY(-16px);opacity:0}}
+}

@@ -404,7 +404,7 @@ function resetThrow(){
 function startEncounter(index,dex=false){
   if(document.querySelector('dialog[open]'))return;
   if(!caught.includes(stops[index].name) && currentNote().key!==stops[index].name){showQuestHelp();return}
-  resetThrow();select(index);
+  cancelAnimationFrame(clock);resetThrow();select(index);
   const s=stops[active];finished=false;attempts=0;fromDex=dex;reviewingCard=caught.includes(s.name);
   get('enc').dataset.element=({Water:'tide',Fire:'ember','Dragon / Flying':'sky'})[s.type];drawCreature(get('critter'),s);get('speciesType').textContent='WILD '+s.type.toUpperCase()+' TYPE';get('species').textContent=s.name;
   get('enc').classList.remove('caught');get('enc').setAttribute('aria-label',s.name+' encounter');get('encXP').hidden=true;get('result').textContent=s.place;get('throw').textContent='Throw Poké Ball';
@@ -427,7 +427,7 @@ function throwBall(flick=false){
   }
   finished=true;cancelAnimationFrame(clock);
   const first=!caught.includes(s.name);
-  if(first){collectCard(s);caught.push(s.name);try{sessionStorage.setItem('nico-bay-guide',JSON.stringify(caught))}catch{}}
+  if(first){playCatchVoice(s.name);collectCard(s);caught.push(s.name);try{sessionStorage.setItem('nico-bay-guide',JSON.stringify(caught))}catch{}}
   get('enc').classList.add('ballHit');get('throw').disabled=true;
   get('result').textContent='Gotcha, '+s.name+'!';
   select(active);
@@ -462,7 +462,7 @@ encounter.addEventListener('pointerup',event=>{
      event.clientY>=target.top-pad && event.clientY<=target.bottom+pad)throwBall();
 });
 encounter.addEventListener('pointercancel',()=>{press=null});
-encounter.addEventListener('close',()=>{cancelAnimationFrame(clock);resetThrow();press=null;ignoreClick=false});
+encounter.addEventListener('close',()=>{if(encounter.open)return;cancelAnimationFrame(clock);resetThrow();press=null;ignoreClick=false});
 get('restartGame').onclick=()=>{
   for(const key of Object.keys(sessionStorage)){
     if(key.startsWith('nico-'))sessionStorage.removeItem(key);

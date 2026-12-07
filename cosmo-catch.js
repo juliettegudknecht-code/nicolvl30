@@ -31,7 +31,7 @@ function openCosmo(){
 function giveTreat(){
   if(hasPack)return;
   const levelUp=!atGiftLevel();
-  hasPack=true;collectCard(cosmoCard);sessionStorage.setItem('nico-cosmo-caught','yes');surpriseProgress();
+  hasPack=true;playCatchVoice('Cosmo');collectCard(cosmoCard);sessionStorage.setItem('nico-cosmo-caught','yes');surpriseProgress();
   cancelAnimationFrame(chaseFrame);chaseDialog.classList.add('caught');
   get('catchTitle').textContent=levelUp?'Level up! Nico reached Lv. 30!':'Gotcha, Cosmo!';
   refreshBirthday();
