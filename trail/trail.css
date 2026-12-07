@@ -88,3 +88,11 @@ header #openLog{background:#a6323e;border:2px solid #d16c6c;border-bottom-color:
 .gameAudio{max-width:420px;margin:0 auto 12px}.gameAudio iframe{display:block;width:100%;height:200px;border:0;border-radius:5px}.gameAudio:empty{display:none}
 main>.gameAudio{grid-column:1/-1;width:min(100%,360px)}
 #pikaHint{position:absolute;z-index:5;bottom:100%;left:45%;transform:translateX(-50%);white-space:nowrap;background:#fff4cd;color:#243144;border:2px solid #28354b;border-radius:5px;padding:5px 8px;font:700 12px/1.2 BayRoboto,Arial,sans-serif;box-shadow:1px 2px 0 #16213a80;pointer-events:none}#pikaHint:after{content:'';position:absolute;bottom:-5px;left:50%;width:6px;height:6px;background:#fff4cd;border-right:2px solid #28354b;border-bottom:2px solid #28354b;transform:rotate(45deg)}#pikaHint[hidden]{display:none}
+/* Keep interactive sprites above a quieter night map. */
+.terrain #map{filter:brightness(.73) saturate(.77)}
+.terrain:after{background:linear-gradient(165deg,#0c192b40,transparent 35%,transparent 85%,#0c192b28)}
+#pins{z-index:2;pointer-events:none}.pin{pointer-events:auto}
+.pin canvas,.cameoPin canvas,#buddy img,#manatees canvas{filter:drop-shadow(1px 0 0 #fff6cb) drop-shadow(-1px 0 0 #fff6cb) drop-shadow(0 -1px 0 #fff6cb) drop-shadow(0 3px 1px #071322)}
+.pin canvas{width:76px;height:62px}.pin:before{background:#172638dc;border-color:#a8f1df}.pin span{background:#0c192a;color:#fff8df;border-color:#99beb8;text-shadow:none}
+#manatees canvas{filter:drop-shadow(1px 0 0 #d6ffff) drop-shadow(-1px 0 0 #d6ffff) drop-shadow(0 2px 1px #10283c)}
+#talk,#buddy,.cameoPin,#manatees{z-index:3}#pad{z-index:4}#talk .portrait{border-color:#ffdf7c;box-shadow:0 2px 4px #0a152b}#pikaLine{z-index:5}
