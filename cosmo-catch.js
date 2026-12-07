@@ -1,6 +1,21 @@
 (() => {
  const byId=id=>document.getElementById(id);
  byId('lock').inert=false;
+ let collection=[];try{const saved=JSON.parse(sessionStorage.getItem('nico-bay-guide')||'[]');if(Array.isArray(saved))collection=saved}catch{}
+ const required=['Squirtle','Charmander','Rayquaza'];
+ const missing=required.filter(name=>!collection.includes(name));
+ const complete=missing.length===0;
+ const lockedText=(3-missing.length)+' of 3 Pokémon caught. Find '+missing.join(', ')+' before opening your letter and chasing Cosmo.';
+ function showLock(){
+   const block=byId('birthdayLetter');block.hidden=false;block.scrollIntoView({block:'center'});
+ }
+ if(!complete){
+   const block=byId('birthdayLetter');block.replaceChildren();
+   const title=document.createElement('h2'),note=document.createElement('p'),link=document.createElement('a');
+   title.textContent='Nico’s surprise';note.textContent=lockedText;link.href='./trail/';link.textContent='Return to the trail ▸';
+   block.append(title,note,link);
+   byId('readLetter').onclick=()=>{byId('gift').hidden=true;byId('levelScene').hidden=false;showLock()};
+ }
  const storageKey='nico-cosmo-caught';
  let caught=false;
  try{caught=sessionStorage.getItem(storageKey)==='yes'}catch{}
@@ -27,13 +42,16 @@
    const value=progress(now);aura.style.transform='translate(-50%,-50%) scale('+(.58+.42*value)+')';
    aura.classList.toggle('gold',value<=target());frame=requestAnimationFrame(tick);
  }
- const reveal=byId('view').onclick;
+ const openCard=byId('view').onclick;
+ const reveal=()=>{openCard();try{sessionStorage.setItem('nico-card-open','yes')}catch{}};
  byId('view').onclick=()=>{
+   if(!complete){byId('readLetter').click();return}
    if(caught){reveal();return}
    tries=0;start=performance.now();feedback.textContent='Toss a biscuit when the ring turns gold.';
    dialog.showModal();tick(start);toss.focus();
  };
- if(!caught){byId('view').textContent='Find Cosmo to open your card';document.querySelector('.tear').textContent='Cosmo has the pack. Catch him! ▸'}
+ if(!complete){byId('view').textContent='See surprise progress';document.querySelector('.tear').textContent='Catch all three Pokémon first ▸'}
+ else if(!caught){byId('view').textContent='Find Cosmo to open your card';document.querySelector('.tear').textContent='Cosmo has the pack. Catch him! ▸'}
  toss.onclick=()=>{
    if(caught){dialog.close();reveal();return}
    if(progress(performance.now())>target() && tries<5){
@@ -41,7 +59,7 @@
    }
    caught=true;if(window.pikaCall)window.pikaCall();try{sessionStorage.setItem(storageKey,'yes')}catch{}
    cancelAnimationFrame(frame);aura.classList.add('gold');dialog.classList.add('caught');
-   byId('catchTitle').textContent='Caught Cosmo!';feedback.textContent='Piiiiikaaaa! Cosmo dropped your birthday pack.';
+   byId('catchTitle').textContent='Caught Cosmo!';feedback.textContent='Piiiiikaaaa! The pug dropped something shiny. What’s hiding in the foil?';
    toss.textContent='Open my birthday card';byId('view').textContent='Reveal your Pokémon card';document.querySelector('.tear').textContent='Open your birthday card ▸';
  };
  dialog.querySelector('.leaveCatch').onclick=()=>dialog.close();

@@ -99,6 +99,38 @@ function drawCreature(canvas,stop){
     if(colors[pixel]){c.fillStyle=colors[pixel];c.fillRect(x+2,y+1,1,1)}
   }));
 }
+function nextRiddle(){
+  const riddles={
+    Squirtle:'Your new coworkers come up for air. Who’s hiding in a shell by their dock?',
+    Charmander:'I left without my purse. Who stayed behind to keep the grill hot?',
+    Rayquaza:'Look above the palms. What’s long, green, and flying without wings?'
+  };
+  const missing=stops.find(s=>!caught.includes(s.name));if(missing)return riddles[missing.name];
+  try{
+    if(sessionStorage.getItem('nico-card-open')==='yes')return 'Thirty candles, thirty kisses. Who owes you twenty-nine after the first one?';
+    if(sessionStorage.getItem('nico-cosmo-caught')==='yes')return 'The pug dropped something shiny. What’s hiding in the foil?';
+    if(sessionStorage.getItem('nico-read-letter')==='yes')return 'Four paws, a curly tail, and a stolen card. What would he trade for a biscuit?';
+  }catch{}
+  return 'I have your name on the outside and my handwriting on the inside. What am I?';
+}
+function surpriseProgress(){
+  let cosmo=false;try{cosmo=caught.length===3&&sessionStorage.getItem('nico-cosmo-caught')==='yes'}catch{}
+  const count=caught.length+Number(cosmo);
+  get('questCount').textContent=count+' / 4';get('questBar').value=count;get('nextClue').textContent=nextRiddle();
+  get('questSteps').replaceChildren(...[...stops.map(s=>s.name),'Cosmo'].map(name=>{
+    const li=document.createElement('li'),done=name==='Cosmo'?cosmo:caught.includes(name);
+    li.textContent=(done?'✓ ':'○ ')+name;li.classList.toggle('done',done);return li;
+  }));
+  document.querySelector('.gift strong').textContent=cosmo?'My card':caught.length===3?'Catch Cosmo':'Sealed pack';
+  get('envelope').querySelector('strong').textContent=caught.length===3?'Read my letter ▸':'Sealed letter';
+}
+function showQuestHelp(){
+  const missing=stops.filter(s=>!caught.includes(s.name));
+  get('questHelpText').textContent=caught.length+' of 3 Pokémon caught. Find '+missing.map(s=>s.name).join(', ')+' to open Juliette’s letter. Then catch Cosmo for the card.';
+  get('questHelp').showModal();
+}
+get('findNext').onclick=()=>{get('questHelp').close();select(stops.findIndex(s=>!caught.includes(s.name)));get('visit').click()};
+document.querySelector('.gift').addEventListener('click',event=>{if(caught.length!==3){event.preventDefault();showQuestHelp()}});
 function select(i){
   active=i;const s=stops[i],found=caught.includes(s.name);
   get('pins').querySelectorAll('button').forEach((b,n)=>{
@@ -108,7 +140,7 @@ function select(i){
   get('place').textContent=s.place;
   get('hint').textContent=found?'Caught '+s.name+' · '+s.keepsake:s.clue;
   document.querySelector('.mission').dataset.element=s.type.toLowerCase();get('visit').textContent=found?'Visit '+s.name:'Encounter ▸';
-  get('xp').textContent=caught.length*100+' XP';get('total').textContent=caught.length+'/3';
+  get('xp').textContent=caught.length*100+' XP';get('total').textContent=caught.length+'/3';surpriseProgress();
 }
 stops.forEach((s,i)=>{
   const b=document.createElement('button');b.className='pin';b.style.left=s.x+'%';b.style.top=s.y+'%';b.setAttribute('aria-label',s.place);
@@ -140,6 +172,7 @@ get('throw').onclick=()=>{
   const first=!caught.includes(s.name);
   if(first){caught.push(s.name);try{sessionStorage.setItem('nico-bay-guide',JSON.stringify(caught))}catch{}}
   get('result').textContent=first?'Caught '+s.name+'! +100 XP · '+s.keepsake:'Hey, '+s.name+'!';
+  if(first)get('result').textContent+=' '+nextRiddle();
   get('throw').textContent=caught.length===3?'Return to the bay':'Next trail stop →';select(active);
 };
 let swipeStart=null;
@@ -173,8 +206,12 @@ get('installGame').onclick=async()=>{
   get('installInfo').showModal();
 };
 select(active);
-if('serviceWorker' in navigator && location.protocol==='https:')navigator.serviceWorker.register('./sw.js').catch(()=>{});
+if('serviceWorker' in navigator && location.protocol==='https:'){
+  navigator.serviceWorker.register('../sw.js',{scope:'../'}).catch(()=>{});
+  navigator.serviceWorker.register('./sw.js',{scope:'./'}).catch(()=>{});
+}
 
+get('trailPika').onclick=()=>get('buddy').click();
 const lines=['Nico! Cosmo ran off with your birthday card. He’ll do anything for a biscuit.','Remember our date at hibachi when I forgot my purse? I still think about that lol.','One date at Mote, one selfie, and now you work there with the manateeeees! Look at you, babe. <3','P.S. A pug lick doesn’t count toward your 30 kisses.'];
 let line=0;
 get('talk').onclick=()=>{get('speech').textContent=lines[line];line=(line+1)%lines.length;get('conversation').showModal()};
@@ -207,10 +244,12 @@ async function loadKeepsakes(){
 }
 const keepsakes=loadKeepsakes();
 get('envelope').onclick=async()=>{
+  if(caught.length!==3){showQuestHelp();return}
   const letter=get('paperLetter');
-  letter.showModal();letter.scrollTop=0;
+  letter.showModal();letter.scrollTop=0;try{sessionStorage.setItem('nico-read-letter','yes')}catch{}surpriseProgress();
   await keepsakes;
   if(!get('letterBody').children.length){await loadKeepsakes();if(!get('letterBody').children.length)get('letterBody').textContent='Reconnect to open your letter.'}
 };
 
-try{if(sessionStorage.getItem('nico-cosmo-caught')==='yes'){document.querySelector('.gift strong').textContent='My card';document.querySelector('.objective').textContent='Caught Cosmo! Birthday card unlocked.'}}catch{}
+
+window.addEventListener('pageshow',surpriseProgress);

@@ -12,8 +12,8 @@
    for(let n=0;n<count;n++){const f=(n+.5)/count;crumbs.push({x:x+(xx-x)*f,y:y+(yy-y)*f,eaten:false})}
  }
  let collected=0,at=8,to=null,t=0,dir=null,queued=null,prev=0,anim=0,x=nodes[at][0],y=nodes[at][1];
- const buddy=document.getElementById('buddy'),count=document.getElementById('biscuits'),pika=buddy.querySelector('.mapPika');
- const history=[];
+ const buddy=document.getElementById('buddy'),count=document.getElementById('biscuits'),pika=document.getElementById('trailPika');
+ let heading='right';
  try{
    const saved=JSON.parse(sessionStorage.getItem('nico-biscuits')||'[]');
    if(Array.isArray(saved))for(const index of new Set(saved)){if(crumbs[index]){crumbs[index].eaten=true;collected++}}
@@ -30,9 +30,9 @@
  }
  function position(){
    buddy.style.left=x+'%';buddy.style.top=y+'%';
-   const earlier=history.find(point=>Math.hypot(point.x-x,point.y-y)<3.8)||{x:x-3,y:y+1};
-   pika.style.transform='translate('+((earlier.x-x)*terrain.clientWidth/100)+'px,'+((earlier.y-y)*terrain.clientHeight/100)+'px)';
-   history.push({x,y});if(history.length>35)history.shift();
+   const behind={right:[-54,0],left:[54,0],up:[0,62],down:[0,-54]}[heading];
+   pika.style.left='calc('+x+'% + '+behind[0]+'px)';
+   pika.style.top='calc('+y+'% + '+behind[1]+'px)';
    let changed=false;
    for(const c of crumbs)if(!c.eaten&&Math.hypot(c.x-x,c.y-y)<1.65){c.eaten=true;collected++;changed=true}
    if(changed){try{sessionStorage.setItem('nico-biscuits',JSON.stringify(crumbs.flatMap((c,i)=>c.eaten?[i]:[])))}catch{}count.textContent=collected+' / '+crumbs.length+' biscuits';paint()}
@@ -41,7 +41,7 @@
    const next=queued&&adj[at][queued]!==undefined?queued:dir;
    if(!next||adj[at][next]===undefined){dir=null;return false}
    dir=next;if(queued===dir)queued=null;to=adj[at][dir];t=0;
-   buddy.classList.toggle('west',dir==='left');return true;
+   heading=dir;buddy.classList.toggle('west',heading==='left');return true;
  }
  function frame(now){
    anim=0;
@@ -56,7 +56,7 @@
  function walk(input){
    if(!directions.includes(input)||document.querySelector('dialog[open]'))return;
    if(!anim)prev=0;
-   if(to!==null&&dir===reverse[input]){[at,to]=[to,at];t=1-t;dir=input;queued=null}
+   if(to!==null&&dir===reverse[input]){[at,to]=[to,at];t=1-t;dir=input;heading=input;buddy.classList.toggle('west',heading==='left');queued=null}
    else queued=input;
    buddy.classList.add('walking');if(!anim)anim=requestAnimationFrame(frame);
  }

@@ -12,7 +12,7 @@ A Christmas Eve birthday game for Nico, made by Juliette with a little help from
 
 You can explore the stops in any order from the couch. The map uses illustrated locations and requires no GPS permission. The map and pack share progress during one playthrough. A fresh visit or refresh starts a new game, including the starter, Dex, XP, kisses, and card unlock.
 
-Open **For Nico** on the map to read Juliette’s birthday letter. Tap Juliette on the map to talk. Each first catch adds a memory to the Dex, including the Mote selfie and the hibachi date with the forgotten purse. Find Naruto by the hibachi spot and Frieren near the lookout to collect their two charms. Watch for a manatee and calf at Mote and log their sighting in the Dex. Choose **Catch Cosmo** to follow him to the birthday pack.
+Catch Squirtle, Charmander, and Rayquaza to unseal **For Nico** and unlock the Cosmo chase. The surprise tracker shows three Pokémon and Cosmo as four steps. Each catch reveals another riddle, and the clue stays on the map. Tap Juliette on the map to talk. Each first catch adds a memory to the Dex, including the Mote selfie and the hibachi date with the forgotten purse. Find Naruto by the hibachi spot and Frieren near the lookout to collect their two charms. Watch for a manatee and calf at Mote and log their sighting in the Dex. Choose **Catch Cosmo** to follow him to the birthday pack.
 
 ## Xbox-style controller
 
@@ -30,7 +30,7 @@ Choose a starter, enter **Nico** as the trainer name, and use the Rare Candy to 
 | Phone browser | Tap the map and use the encounter controls beneath it in portrait. The map adapts when you rotate the phone. |
 | Installed web app | Open the trail and select **Install game**. On iPhone, open it in Safari and use **Share → Add to Home Screen**. The trail caches its map, creatures, and field guide for offline play after the initial online load. |
 
-The birthday pack has its own offline cache after the first online visit. The official Indigo League opening and the recorded Pikachu call share one radio embedded in the game screen. Audio needs a connection. If the browser blocks autoplay, tap the game or the embedded play control. Use the music button to mute the theme. The GitHub Pages edition is the playable preview. The native iPhone and TestFlight release comes after design approval.
+The first online trail visit also prepares the birthday pack for offline play. The official Indigo League opening and the recorded Pikachu call share one radio embedded in the game screen. Audio needs a connection. If the browser blocks autoplay, tap the game or the embedded play control. Use the music button to mute the theme. The GitHub Pages edition is the playable preview. The native iPhone and TestFlight release comes after design approval.
 
 ## Run locally
 
