@@ -90,6 +90,7 @@ try {
   if(Array.isArray(saved)) caught=stops.filter(s=>(saved.includes(s.name)||saved.includes(s.legacy))).map(s=>s.name);
 } catch {}
 let active=Math.max(0,stops.findIndex(s=>!caught.includes(s.name)));
+let callTimer;
 let clock=0, started=0, finished=false, attempts=0, reviewingCard=false, fromDex=false;
 function drawCreature(canvas,stop){
   const c=canvas.getContext('2d');c.clearRect(0,0,canvas.width,canvas.height);
@@ -97,6 +98,40 @@ function drawCreature(canvas,stop){
   stop.rows.forEach((row,y)=>Array.from(row).forEach((pixel,x)=>{
     if(colors[pixel]){c.fillStyle=colors[pixel];c.fillRect(x+2,y+1,1,1)}
   }));
+}
+// Confetti lives inside the open dialog so it lands on top of the scene being celebrated.
+const calmMotion=matchMedia('(prefers-reduced-motion:reduce)');
+function buzz(pattern){try{navigator.vibrate?.(pattern)}catch{}}
+function celebrate(){
+  if(calmMotion.matches)return;
+  const host=document.querySelector('dialog[open]')||document.body;
+  const canvas=document.createElement('canvas'),ratio=Math.min(devicePixelRatio||1,2),w=innerWidth,h=innerHeight;
+  canvas.className='confetti';canvas.setAttribute('aria-hidden','true');canvas.width=w*ratio;canvas.height=h*ratio;
+  host.append(canvas);
+  const c=canvas.getContext('2d');c.scale(ratio,ratio);
+  const colors=['#ffd75f','#ee6859','#7bbcca','#37ac70','#fff7db','#f29fb5'];
+  const bits=Array.from({length:90},(_,i)=>({x:w/2+(Math.random()-.5)*w*.25,y:h*.48,vx:(Math.random()-.5)*Math.min(w,700)*1.3,vy:-320-Math.random()*520,size:5+Math.random()*6,spin:Math.random()*6,turn:(Math.random()-.5)*14,color:colors[i%colors.length],heart:i%9===0}));
+  const begun=performance.now();let last=begun;
+  (function fall(now){
+    const dt=Math.min((now-last)/1000,.05),age=(now-begun)/1000;last=now;
+    c.clearRect(0,0,w,h);
+    if(age>2.4||!canvas.isConnected){canvas.remove();return}
+    c.globalAlpha=Math.min(1,(2.4-age)/.5);
+    for(const b of bits){
+      b.vy+=900*dt;b.vx*=1-dt*.9;b.x+=b.vx*dt;b.y+=b.vy*dt;b.spin+=b.turn*dt;
+      c.save();c.translate(b.x,b.y);c.fillStyle=b.color;
+      if(b.heart){c.font=(b.size*2.4)+'px serif';c.fillText('♥',0,0)}
+      else{c.rotate(b.spin);c.fillRect(-b.size/2,-b.size/4,b.size,b.size/2)}
+      c.restore();
+    }
+    requestAnimationFrame(fall);
+  })(begun);
+}
+// Cosmo’s reward for clearing every biscuit on the trail.
+function biscuitFeast(){
+  celebrate();buzz([30,40,30,40,80]);
+  get('pikaLine').textContent='Every biscuit found! Cosmo is one happy pug.';
+  clearTimeout(callTimer);callTimer=setTimeout(()=>get('pikaLine').textContent='',4500);
 }
 // The first unfinished note is the only stop that can advance the birthday trail.
 const notes=[
@@ -241,13 +276,13 @@ function animate(now){
   get('ring').style.setProperty('--scale',(.54+.46*phase(now)).toFixed(3));
   clock=requestAnimationFrame(animate);
 }
-function showCaptureCard(stop,first){
+function showCaptureCard(stop,first,grade){
   const index=stops.indexOf(stop);
   finished=true;cancelAnimationFrame(clock);
   get('enc').classList.add('caught');
   get('speciesType').textContent='Birthday Bay · '+String(index+1).padStart(2,'0')+' / 03';
   get('species').textContent=first?stop.name+' caught!':stop.name;
-  get('encXP').hidden=!first;
+  get('encXP').textContent='+100 XP'+(grade?' · '+grade:'');get('encXP').hidden=!first;
   get('capturePlace').textContent=stop.place;
   get('captureType').textContent=stop.type;
   get('cardFacts').hidden=false;
@@ -261,7 +296,7 @@ function startEncounter(index,dex=false){
   const s=stops[active];finished=false;attempts=0;fromDex=dex;reviewingCard=caught.includes(s.name);
   get('enc').dataset.element=({Water:'tide',Fire:'ember','Dragon / Flying':'sky'})[s.type];drawCreature(get('critter'),s);get('speciesType').textContent='WILD '+s.type.toUpperCase()+' TYPE';get('species').textContent=s.name;
   get('enc').classList.remove('caught');get('encXP').hidden=true;get('cardFacts').hidden=true;get('result').textContent='Flick up or toss when the ring shrinks.';get('throw').textContent='Toss a treat';
-  get('enc').showModal();
+  get('enc').showModal();get('throw').focus({preventScroll:true});
   if(reviewingCard){showCaptureCard(s,false);return}
   started=performance.now();animate(started);
 }
@@ -276,13 +311,16 @@ get('throw').onclick=()=>{
   const sky=s.name==='Rayquaza';
   const catchWindow=sky ? 0.30 : 0.42;
   const maxThrows=sky ? 4 : 3;
-  if(phase(performance.now())>catchWindow && attempts<maxThrows){
-    get('result').textContent=attempts===maxThrows-1?'Cosmo has its attention! Toss one more treat.':'Missed! Toss when the ring shrinks.';return;
+  const size=phase(performance.now());
+  if(size>catchWindow && attempts<maxThrows){
+    buzz(15);get('result').textContent=attempts===maxThrows-1?'Cosmo has its attention! Toss one more treat.':'Missed! Toss when the ring shrinks.';return;
   }
   finished=true;cancelAnimationFrame(clock);
   const first=!caught.includes(s.name);
   if(first){caught.push(s.name);try{sessionStorage.setItem('nico-bay-guide',JSON.stringify(caught))}catch{}}
-  showCaptureCard(s,first);select(active);
+  const grade=size>catchWindow?'Cosmo assist':size<.06?'Perfect throw!':attempts===1?'First try!':'Nice throw!';
+  showCaptureCard(s,first,grade);select(active);
+  if(first){celebrate();buzz([30,40,70])}
 };
 let swipeStart=null;
 const arena=document.querySelector('.habitat');
@@ -290,6 +328,9 @@ arena.addEventListener('pointerdown',event=>{if(finished)return;swipeStart={id:e
 arena.addEventListener('pointerup',event=>{if(swipeStart?.id===event.pointerId && swipeStart.y-event.clientY>26 && !finished)get('throw').click();swipeStart=null});
 arena.addEventListener('pointercancel',()=>{swipeStart=null});
 get('enc').addEventListener('close',()=>cancelAnimationFrame(clock));
+get('enc').addEventListener('keydown',event=>{
+  if(event.key==='ArrowUp'&&!finished&&!event.repeat){event.preventDefault();get('throw').click()}
+});
 get('openLog').onclick=()=>{
   get('entries').replaceChildren();
   stops.forEach((s,i)=>{
@@ -303,10 +344,12 @@ get('openLog').onclick=()=>{
     const title=document.createElement('strong'),where=document.createElement('span');
     title.textContent=known?s.name:'Unknown creature';where.textContent=known?s.keepsake+' — '+s.note:s.place;
     details.append(title,where);row.append(canvas,details);get('entries').append(row);
-  });get('log').showModal();
+  });
+  const tally=get('biscuits').textContent.match(/(\d+) \/ (\d+)/);
+  if(tally)get('treats').textContent=tally[1]===tally[2]?'★ Cosmo’s biscuits · '+tally[0]+' · every last crumb':'Cosmo’s biscuits · '+tally[0];
+  get('log').showModal();
 };
 document.querySelectorAll('.close').forEach(b=>b.onclick=()=>b.closest('dialog').close());
-let callTimer;
 const pikaHint=get('pikaHint');
 let hintSeen=false;
 try{hintSeen=sessionStorage.getItem('nico-pika-hint')==='yes'}catch{}

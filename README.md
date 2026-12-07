@@ -8,7 +8,8 @@ A Christmas Eve birthday game for Nico, made by Juliette with a little help from
 
 1. Tap a creature to send Cosmo to its stop, or steer him there yourself. The encounter opens on arrival. Use arrows, WASD, the D-pad, or swipe to send Cosmo down a lane. He keeps moving and collects biscuits. Queue a direction before the junction to turn. Pikachu follows. Tap either buddy for Pikachu’s game cry.
 2. Flick upward in the encounter or select **Toss a treat** when the ring shrinks. Cosmo helps after a few misses. Rayquaza circles above Tiki Hut Lookout and has a tighter catch window. Pikachu stays beside Cosmo on the trail.
-3. Earn 100 XP for each new creature. Each catch earns a numbered field card with its place, type and keepsake. Open the **Dex** and select a caught Pokémon to see its card again. All three encounters add up to 300 XP.
+3. Earn 100 XP for each new creature. Each catch earns a numbered field card with its place, type and keepsake. Open the **Dex** and select a caught Pokémon to see its card again. All three encounters add up to 300 XP. A throw at the ring’s smallest point earns a **Perfect throw!** stamp. Press ↑ to toss from a keyboard.
+4. Collect every biscuit on the trail for a happy-pug celebration. The Dex keeps the biscuit count. Confetti marks each catch, Cosmo’s pack, the card and the date pick, and stays off when the device asks for reduced motion.
 
 Birthday Bay opens on the map with Cosmo and Pikachu already together. Open the folded note under the map to find the next stop. Each catch or charm earns a handwritten riddle from Juliette. Tap her portrait to reread the current note. The nine-step tracker ends with Nico’s date pick. You can wander anywhere, and the story advances in order. A refresh starts a fresh trail.
 

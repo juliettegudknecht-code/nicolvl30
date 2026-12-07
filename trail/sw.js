@@ -1,9 +1,9 @@
-const cacheName = 'nico-bay-trail-v28';
+const cacheName = 'nico-bay-trail-v29';
 const home = new URL('./', self.registration.scope).href;
 self.addEventListener('install', event => {
   event.waitUntil(caches.open(cacheName).then(cache => cache.addAll([
-    home, './birthday-bay.webp', './trail.js?v=28', './trail.css?v=28', './app.webmanifest', './fonts/trail-bold.woff2', './fonts/exo2.woff2', './fonts/roboto.woff2',
-    '../birthday-template.txt', '../cosmo-catch.js?v=25', '../cosmo-catch.css?v=25', '../Nico-Lv-30.png', '../cosmo.webp', '../game-world.webp', './cameos.js?v=28', './manatees.js', './maze.js?v=25', '../controller.js?v=25', '../trainer-music.js?v=27', '../letter.css', './fonts/caveat.woff2', './fonts/silkscreen.woff2', '../run.js?v=25', '../pika.js?v=27', '../pika.png', '../pika-cry.mp3', '../cosmo-180.png', '../cosmo-192.png', '../cosmo-512.png'
+    home, './birthday-bay.webp', './trail.js?v=29', './trail.css?v=29', './app.webmanifest', './fonts/trail-bold.woff2', './fonts/exo2.woff2', './fonts/roboto.woff2',
+    '../birthday-template.txt', '../cosmo-catch.js?v=26', '../cosmo-catch.css?v=25', '../Nico-Lv-30.png', '../cosmo.webp', '../game-world.webp', './cameos.js?v=28', './manatees.js', './maze.js?v=26', '../controller.js?v=25', '../trainer-music.js?v=27', '../letter.css', './fonts/caveat.woff2', './fonts/silkscreen.woff2', '../run.js?v=25', '../pika.js?v=27', '../pika.png', '../pika-cry.mp3', '../cosmo-180.png', '../cosmo-192.png', '../cosmo-512.png'
   ].map(url => new Request(new URL(url, home), {cache:'reload'})))).then(() => self.skipWaiting()));
 });
 self.addEventListener('activate', event => {

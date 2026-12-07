@@ -36,12 +36,15 @@ biscuit.onclick=()=>{
   get('catchTitle').textContent='Cosmo dropped the pack!';
   chaseText.textContent='One biscuit and he gives up my whole surprise lol.';
   biscuit.textContent='Unfold the note on my pack ♡';
+  celebrate();buzz([30,40,70]);
 };
 reward.addEventListener('close',()=>cancelAnimationFrame(chaseFrame));
 function openBirthdayCard(){
   if(!['card','date','done'].includes(currentNote().key)){showQuestHelp();return}
   const card=get('card');card.querySelector('img').src='../Nico-Lv-30.png';
+  const unwrapped=!sessionStorage.getItem('nico-card-open');
   sessionStorage.setItem('nico-card-open','yes');surpriseProgress();rewardPanel('card');
+  if(unwrapped){celebrate();buzz([30,40,70])}
 }
 get('cardNote').onclick=()=>{showNote()};
 get('card').querySelector('.closeCard').onclick=()=>reward.close();
@@ -55,7 +58,7 @@ function chooseDate(choice,message){
   get('hibachi').setAttribute('aria-pressed',String(choice==='hibachi'));
   get('customDate').setAttribute('aria-pressed',String(choice==='custom'));
   get('dateTitle').textContent='It’s a date ♡';
-  get('dateMsg').textContent=message;get('dateNote').hidden=false;surpriseProgress();
+  get('dateMsg').textContent=message;get('dateNote').hidden=false;surpriseProgress();celebrate();buzz([30,40,30,40,80]);
 }
 get('hibachi').onclick=()=>chooseDate('hibachi','Hibachi it is!! Save me the seat next to you. And remind me to grab my purse before we leave this time lol. <3');
 get('customDate').onclick=()=>{

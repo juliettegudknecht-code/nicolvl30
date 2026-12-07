@@ -38,7 +38,7 @@
    pika.style.top='calc('+y+'% + 6px)';
    let changed=false;
    for(const c of crumbs)if(!c.eaten&&Math.hypot(c.x-x,c.y-y)<1.65){c.eaten=true;collected++;changed=true}
-   if(changed){try{sessionStorage.setItem('nico-biscuits',JSON.stringify(crumbs.flatMap((c,i)=>c.eaten?[i]:[])))}catch{}count.textContent=collected+' / '+crumbs.length+' biscuits';paint()}
+   if(changed){try{sessionStorage.setItem('nico-biscuits',JSON.stringify(crumbs.flatMap((c,i)=>c.eaten?[i]:[])))}catch{}count.textContent=collected+' / '+crumbs.length+' biscuits';paint();if(collected===crumbs.length)biscuitFeast()}
  }
  function depart(){
    if(route && !route.length){route=null;dir=null;return false}
