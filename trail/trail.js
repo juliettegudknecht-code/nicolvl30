@@ -56,30 +56,31 @@ const stops = [
     ]
   },
   {
-    "name": "Pikachu",
-    "legacy": "Palmling",
-    "type": "Electric",
+    "name": "Rayquaza",
+    "legacy": "Rayquaza",
+    "type": "Dragon / Flying",
     "place": "Palm Lookout",
     "x": 20,
     "y": 81,
-    "clue": "Cosmo called shotgun. Again.",
+    "clue": "Look up, Nico. Something green just flew over the palms.",
     "note": "His birthday contribution was accepting treats. Somehow we’re sharing credit.",
     "keepsake": "Cosmo’s biscuit",
     "rows": [
-      "  kk       kk",
-      "  kyk     kyk",
-      "   kyk   kyk",
-      "   kyyyyyyk",
-      "  kyyyyyyyyk",
-      "  kykkyykkyk",
-      "  kryybyyyrk",
-      "   kyyyyyyk    yy",
-      "    kyyyyk   yyby",
-      "   kyyyyyyk  yby",
-      "  kyyyyyyyyk by",
-      "   kyyyyyykbb",
-      "   kyykkyyk",
-      "   kkk  kkk"
+      "        g     g    ",
+      "       gGg   gG   R",
+      "      gGGGGggGg  RR",
+      "     gGyGGGyGGGgRR ",
+      "    gGGeGGGGeGGGrr ",
+      "   gGGGGGGGGGGg    ",
+      "    ggwwwrrwgg    g",
+      "      ggGGg      gG",
+      "    ggGGYGGg    gYG",
+      "  rgGGYGGggg   gGGg",
+      " rGGGGgg     ggGGg ",
+      "  gGGGGgg  ggGYGg  ",
+      "   ggGYGGggGGGgg   ",
+      "     ggGYGGGGg     ",
+      "       ggggg       "
     ]
   }
 ];
@@ -93,7 +94,7 @@ let active=Math.max(0,stops.findIndex(s=>!caught.includes(s.name)));
 let clock=0, started=0, finished=false, attempts=0;
 function drawCreature(canvas,stop){
   const c=canvas.getContext('2d');c.clearRect(0,0,canvas.width,canvas.height);
-  const colors={k:'#332f43',y:'#f7c83f',b:'#a86a37',r:'#e6644a',o:'#ed9254',c:'#7bbcca',l:'#ffdfa1',w:'#fffaf0'};
+  const colors={k:'#332f43',y:'#f7c83f',b:'#a86a37',r:'#e6644a',o:'#ed9254',c:'#7bbcca',l:'#ffdfa1',w:'#fffaf0',g:'#145447',G:'#37ac70',Y:'#ffd75f',e:'#ffee8d',R:'#ee6859'};
   stop.rows.forEach((row,y)=>Array.from(row).forEach((pixel,x)=>{
     if(colors[pixel]){c.fillStyle=colors[pixel];c.fillRect(x+2,y+1,1,1)}
   }));
@@ -121,7 +122,7 @@ function animate(now){
 }
 get('visit').onclick=()=>{
   const s=stops[active];finished=false;attempts=0;
-  get('enc').dataset.element=({Water:'tide',Fire:'ember',Electric:'grove'})[s.type];drawCreature(get('critter'),s);get('speciesType').textContent='WILD '+s.type.toUpperCase()+' TYPE';get('species').textContent=s.name;
+  get('enc').dataset.element=({Water:'tide',Fire:'ember','Dragon / Flying':'sky'})[s.type];drawCreature(get('critter'),s);get('speciesType').textContent='WILD '+s.type.toUpperCase()+' TYPE';get('species').textContent=s.name;
   get('result').textContent='Flick up to throw.';get('throw').textContent='Toss a treat';
   get('enc').showModal();started=performance.now();animate(started);
 };
@@ -129,8 +130,11 @@ get('throw').onclick=()=>{
   if(finished){get('enc').close();select((active+1)%stops.length);return}
   const s=stops[active];attempts++;
   const treat=document.createElement('i');treat.className='flyingTreat';document.querySelector('.habitat').append(treat);treat.animate([{bottom:'4%',transform:'rotate(-30deg) scale(1.6)'},{bottom:'65%',transform:'rotate(100deg) scale(.95)',offset:.7},{bottom:'49%',transform:'rotate(150deg) scale(.55)'}],{duration:430,easing:'ease-out'}).finished.then(()=>treat.remove());
-  if(phase(performance.now())>.42 && attempts<3){
-    get('result').textContent=attempts===2?'Cosmo has its attention! Toss one more treat.':'Missed! Toss when the ring shrinks.';return;
+  const sky=s.name==='Rayquaza';
+  const catchWindow=sky ? 0.30 : 0.42;
+  const maxThrows=sky ? 4 : 3;
+  if(phase(performance.now())>catchWindow && attempts<maxThrows){
+    get('result').textContent=attempts===maxThrows-1?'Cosmo has its attention! Toss one more treat.':'Missed! Toss when the ring shrinks.';return;
   }
   finished=true;cancelAnimationFrame(clock);
   const first=!caught.includes(s.name);

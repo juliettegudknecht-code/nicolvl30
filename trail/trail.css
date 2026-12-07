@@ -96,3 +96,4 @@ main>.gameAudio{grid-column:1/-1;width:min(100%,360px)}
 .pin canvas{width:76px;height:62px}.pin:before{background:#172638dc;border-color:#a8f1df}.pin span{background:#0c192a;color:#fff8df;border-color:#99beb8;text-shadow:none}
 #manatees canvas{filter:drop-shadow(1px 0 0 #d6ffff) drop-shadow(-1px 0 0 #d6ffff) drop-shadow(0 2px 1px #10283c)}
 #talk,#buddy,.cameoPin,#manatees{z-index:3}#pad{z-index:4}#talk .portrait{border-color:#ffdf7c;box-shadow:0 2px 4px #0a152b}#pikaLine{z-index:5}
+#enc[data-element=sky] .habitat{background-image:linear-gradient(#15204766,#342e5b44),url('./birthday-bay.webp');background-size:auto,190% auto;background-position:center,95% 0}#enc[data-element=sky] #critter{width:200px;animation:skyCoil 2.4s ease-in-out infinite}.pin:nth-child(3) canvas{width:82px;height:67px}@keyframes skyCoil{50%{translate:2px -5px;rotate:-3deg}}@media(prefers-reduced-motion:reduce){#enc[data-element=sky] #critter{animation:none}}
