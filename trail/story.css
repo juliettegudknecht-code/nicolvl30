@@ -251,3 +251,15 @@ main>header .brand small {color:#244669;background:#ffda68;border:1px solid #b28
 
 .pugSeal{display:flex;align-items:center;gap:6px;transform:rotate(-4deg);color:#775144;font:19px NicoHand,sans-serif}
 .pawInk{position:relative;width:19px;height:18px;display:inline-block;background:radial-gradient(ellipse at 50% 69%,currentColor 0 29%,transparent 32%),radial-gradient(ellipse at 13% 40%,currentColor 0 11%,transparent 14%),radial-gradient(ellipse at 37% 19%,currentColor 0 12%,transparent 15%),radial-gradient(ellipse at 65% 18%,currentColor 0 12%,transparent 15%),radial-gradient(ellipse at 88% 40%,currentColor 0 11%,transparent 14%)}
+
+.fieldCard .turnCard{padding:4px 8px;min-height:44px;background:transparent;border:0;color:#27394b;text-decoration:underline;text-underline-offset:3px;font:600 15px GameLabel,sans-serif}
+.fieldCard .cardInscription:not([hidden]){display:flex;flex-direction:column;justify-content:safe center;align-items:flex-start;position:absolute;inset:8px 8px 58px;overflow:auto;padding:12px 17px;border:1px solid #bea475;background:#fff2d5;color:#533945}
+.cardInscription img{width:35px;height:auto;image-rendering:pixelated;align-self:flex-end}
+.fieldCard .cardInscription small{font:600 16px GameLabel,sans-serif;color:#765643;letter-spacing:0}
+.fieldCard .cardInscription p,.fieldCard .cardInscription b{margin:6px 0;color:#493744;font:400 clamp(19px,3vw,24px)/1.22 NicoHand,sans-serif}
+@media(orientation:landscape) and (max-height:520px){.fieldCard:has(.cardInscription:not([hidden])) .fieldEdition{grid-column:1/-1}.cardInscription img{position:absolute;top:6px;right:9px;width:24px}}
+
+/* Keep battle dialogue and its action in one continuous paper panel. */
+#enc:not(.caught) .wildInfo{display:flow-root;background:#f8f2dc}
+#enc:not(.caught) #result{margin:6px 0 0;padding-bottom:5px}
+#enc:not(.caught) .encActions{background:#f8f2dc}

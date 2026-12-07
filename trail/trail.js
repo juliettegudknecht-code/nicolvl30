@@ -78,6 +78,21 @@ function renderFieldCard(slot,stop,number){
     memory.setAttribute('aria-label','Nico and Juliette’s aquarium selfie');
     card.querySelector('.fieldMemory').append(memory);
   }
+  const inscription=card.querySelector('.cardInscription');
+  inscription.querySelector('p').textContent=stop.note || 'Cosmo got his own Pokémon card before either of us lol. He’ll accept payment in treats.';
+  const turn=card.querySelector('.turnCard');
+  turn.onclick=()=>{
+    const back=inscription.hidden;
+    inscription.hidden=!back;
+    for(const face of card.querySelectorAll('.fieldHead,.fieldArt,.fieldStats,.fieldMemory')){
+      face.style.visibility=back?'hidden':'';
+    }
+    turn.textContent=back?'Back to front':'Turn card over';
+    turn.setAttribute('aria-pressed',String(back));
+    if(back && !matchMedia('(prefers-reduced-motion: reduce)').matches){
+      inscription.querySelector('img').animate([{transform:'translateY(0)'},{transform:'translateY(-7px) rotate(-8deg)'},{transform:'translateY(0)'}],{duration:340});
+    }
+  };
   slot.replaceChildren(card);
 }
 // The first unfinished note is the only stop that can advance the birthday trail.
