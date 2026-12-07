@@ -73,3 +73,27 @@
 :is(#enc,#rewardScene,#binderView) .foilBack p{color:#302637;text-shadow:none;opacity:1;line-height:1.32}
 :is(#enc,#rewardScene,#binderView) .foilBack small{color:#664326}
 :is(#enc,#rewardScene,#binderView) .foilBack b{color:#74381e}
+
+/* Small foil flecks stay in the margins of the keepsake. */
+.welcomePhotos{position:relative}
+.welcomePhotos:after,.shinyEdition .foilFace:has(.foilPrint:not([hidden])):before{
+  content:"";position:absolute;pointer-events:none;z-index:1;
+  width:19px;height:23px;
+  background:radial-gradient(ellipse 13% 50%,#fff8c3 0 45%,#d8942c 80%,transparent 100%),
+             radial-gradient(ellipse 50% 12%,#fff5af 0 45%,#d8942c 80%,transparent 100%);
+  filter:drop-shadow(8px 10px 0 #ffd889aa);
+}
+.welcomePhotos:after{top:-8px;right:5%}
+.shinyEdition .foilFace:has(.foilPrint:not([hidden])):before{right:8%;top:19%}
+#bayWelcome:before{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(circle at 11% 22%,#fff4c9 0 2px,transparent 3px),
+             radial-gradient(circle at 18% 20%,#de9b44 0 1px,transparent 2px),
+             radial-gradient(circle at 77% 14%,#ffe9ac 0 2px,transparent 3px),
+             radial-gradient(circle at 90% 68%,#fff2bb 0 2px,transparent 3px),
+             radial-gradient(circle at 13% 81%,#ffdda0 0 2px,transparent 3px);
+}
+@media(prefers-reduced-motion:no-preference){
+  .welcomePhotos:after,.shinyEdition .foilFace:has(.foilPrint:not([hidden])):before{animation:foilTwinkle 3.8s ease-in-out infinite alternate}
+  @keyframes foilTwinkle{from{opacity:.5;transform:scale(.78)}to{opacity:1;transform:scale(1.07)}}
+}
