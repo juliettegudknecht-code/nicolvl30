@@ -826,3 +826,40 @@ main > footer #installGame { color: #492b36 }
  #duoPrize:not([hidden]) .coupleDust::after { animation:coupleGoldRise 5s -2s ease-in-out infinite }
  @keyframes coupleGoldRise {0%{transform:translateY(12px);opacity:0}30%,65%{opacity:1}100%{transform:translateY(-16px);opacity:0}}
 }
+
+/* Keep the Dex controls in place while the collection scrolls. */
+body > #log[open] {
+  display: flex;
+  flex-direction: column;
+  padding: 0;
+  overflow: hidden;
+  max-height: min(90dvh, calc(100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom) - 12px));
+}
+#log .dexHeader {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: space-between;
+  padding: 5px 10px 5px 14px;
+  background: #922f40;
+  border-bottom: 2px solid #682236;
+}
+#log .dexHeader h2 { margin: 0; padding-right: 0 }
+#log .dexHeader .close { position: static; width: 44px; height: 44px; flex: none }
+#log > section { min-height: 0; overflow-y: auto; overscroll-behavior: contain }
+.installed #log > #appDock { position: static; flex: none }
+#log .restartGame { padding: 0 10px; color: #fff8dc }
+#log .restartGame p { color: #fff8dc }
+#log #entries button.entry::after { color: #385640 }
+@media (max-width: 540px) {
+  #log #binderGrid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px }
+  #log #entries { display: block }
+  #log #entries .entry {
+    display: grid;
+    grid-template-columns: 38px minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 8px;
+    min-height: 48px;
+    padding: 5px 2px;
+  }
+}
