@@ -689,3 +689,41 @@ main > footer #installGame { color: #492b36 }
   color: #4a3043;
   font: 600 15px/1.2 GameLabel,sans-serif;
 }
+
+#birthdaySeal #giftLevelHint { font: 600 16px/1.25 GameLabel,sans-serif; color:#432735 }
+#birthdaySeal [hidden] { display:none!important }
+
+#rewardScene[data-panel=trainerMilestone] {
+  width:min(94vw,440px); padding:0; max-height:94dvh; overflow:auto;
+  background:#fff2d2; border:3px solid #62384d; border-radius:12px;
+}
+#trainerMilestone { text-align:center; padding:0; background:#fff2d2; color:#432738 }
+#trainerMilestone .milestoneArt {
+  position:relative; isolation:isolate; display:grid; place-items:center;
+  height:clamp(145px,32dvh,245px); overflow:hidden; border-bottom:4px solid #ac5935;
+  background:repeating-conic-gradient(from -8deg at 50% 60%,#ffaf55 0 14deg,#ffd381 14deg 28deg);
+}
+.milestoneMedal {
+  display:grid; align-content:center; width:clamp(100px,22dvh,165px); aspect-ratio:1;
+  border:5px double #774925; border-radius:50%; background:linear-gradient(135deg,#fff1ab,#ffd461 48%,#ef9d38);
+  box-shadow:0 0 0 4px #fff0ac,0 7px 0 4px #a66236; color:#48283f;
+}
+.milestoneMedal span {font:700 16px/1 GameLabel,sans-serif}
+.milestoneMedal b {font:700 clamp(54px,12dvh,92px)/.95 GameLabel,sans-serif}
+.milestonePug,.milestonePack {position:absolute;bottom:4%;object-fit:contain;filter:drop-shadow(1px 3px #643d4977)}
+.milestonePug {width:27%;height:48%;right:60%}
+.milestonePack {width:17%;height:30%;left:62%;image-rendering:pixelated}
+.milestoneMessage {padding:18px clamp(16px,5vw,28px)}
+#trainerMilestone small {color:#713f32;font:700 16px/1 GameLabel,sans-serif}
+#trainerMilestone h2 {margin:6px 0;color:#442638;font:700 clamp(34px,8vw,48px)/1 GameLabel,sans-serif}
+#trainerMilestone p {margin:9px auto 16px;color:#43273a;max-width:30ch;font:400 22px/1.22 NicoHand,sans-serif}
+#milestoneNext {width:100%;min-height:46px;background:#583552;color:#fff4d7;border:2px solid #38263c;border-radius:8px;box-shadow:0 3px #352338;font:600 19px GameLabel,sans-serif}
+@media(prefers-reduced-motion:no-preference){
+ #trainerMilestone:not([hidden]) .milestoneMedal {animation:medalArrive .55s ease-out both}
+ @keyframes medalArrive {from{transform:translateY(-24px) scale(.7) rotate(-10deg)}70%{transform:scale(1.06) rotate(2deg)}to{transform:none}}
+}
+@media(orientation:landscape) and (max-height:520px){
+ #rewardScene[data-panel=trainerMilestone]{width:min(94vw,620px)}
+ #trainerMilestone:not([hidden]){display:grid;grid-template-columns:38% 62%;align-items:stretch}
+ #trainerMilestone .milestoneArt{height:100%;min-height:150px;border:0}
+}

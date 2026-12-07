@@ -30,11 +30,14 @@ function openCosmo(){
 }
 function giveTreat(){
   if(hasPack)return;
+  const levelUp=!atGiftLevel();
   hasPack=true;collectCard(cosmoCard);sessionStorage.setItem('nico-cosmo-caught','yes');surpriseProgress();
   cancelAnimationFrame(chaseFrame);chaseDialog.classList.add('caught');
-  get('catchTitle').textContent='Gotcha, Cosmo!';
+  get('catchTitle').textContent=levelUp?'Level up! Nico reached Lv. 30!':'Gotcha, Cosmo!';
+  refreshBirthday();
   chaseText.textContent='Look at that little face, Nico. Cosmo makes me so happy. And yes, he absolutely got the treat lol. ♡';
   biscuit.textContent='See Cosmo’s card';
+  if(levelUp)rewardPanel('trainerMilestone');
 }
 biscuit.onclick=()=>{if(hasPack)openPugCard(false);else giveTreat()};
 let treatPress=null;
@@ -56,6 +59,7 @@ chaseDialog.addEventListener('pointerup',event=>{
   }
 });
 chaseDialog.addEventListener('pointercancel',()=>{treatPress=null});
+get('milestoneNext').onclick=()=>openPugCard(false);
 function openPugCard(dex){
   if(sessionStorage.getItem('nico-cosmo-caught')!=='yes')return;
   renderFieldCard(get('pugCardSlot'),cosmoCard,4);rewardPanel('cosmoFieldCard');
@@ -92,7 +96,12 @@ let giftClockTimer;
 function tickGiftClock(){
   clearTimeout(giftClockTimer);
   if(!reward.open || reward.dataset.panel!=='birthdaySeal')return;
-  if(birthdayOpen()){refreshBirthday();return}
+  if(birthdayOpen()){openDates();return}
+  get('giftLevelHint').textContent=atGiftLevel()?'Lv. 30 reached!':'Lv. 30 required. Follow Juliette’s clues and catch Cosmo to level up!';
+  get('earlyEntry').hidden=birthdayTimeOpen();
+  get('giftCountdown').hidden=birthdayTimeOpen();
+  get('giftClockLabel').textContent=birthdayTimeOpen()?'Birthday seal open · Reach Lv. 30 to claim':'Opens at midnight, Florida time';
+  if(birthdayTimeOpen())return;
   const seconds=Math.ceil((birthdayMidnight-Date.now())/1000);
   const days=Math.floor(seconds/86400),hours=Math.floor(seconds/3600)%24;
   const minutes=Math.floor(seconds/60)%60;
@@ -114,13 +123,13 @@ get('earlyForm').onsubmit=event=>{
   clearTimeout(giftClockTimer);refreshBirthday();surpriseProgress();
 };
 function refreshBirthday(){
-  get('dexPlans').textContent=birthdayOpen()?'Open your date & trip picks 🌴':'Birthday gifts · Opens Dec 24 🌴';
-  if(birthdayOpen() && reward.open && reward.dataset.panel==='birthdaySeal')openDates();
+  get('dexPlans').textContent=!atGiftLevel()?'Birthday gifts · Reach Lv. 30':birthdayOpen()?'Open your date & trip picks 🌴':'Birthday gifts · Opens Dec 24 🌴';
+  if(reward.open && reward.dataset.panel==='birthdaySeal')tickGiftClock();
 }
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)refreshBirthday()});
 function watchBirthday(){
   refreshBirthday();
-  if(!birthdayOpen())setTimeout(watchBirthday,Math.min(2147483647,Math.max(1,Date.parse('2026-12-24T00:00:00-05:00')-Date.now())));
+  if(!birthdayTimeOpen())setTimeout(watchBirthday,Math.min(2147483647,Math.max(1,Date.parse('2026-12-24T00:00:00-05:00')-Date.now())));
 }
 watchBirthday();
 function syncLastNote(){get('dateNote').hidden=currentNote().key!=='done'}

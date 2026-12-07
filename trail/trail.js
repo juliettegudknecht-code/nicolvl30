@@ -62,7 +62,7 @@ const collected=new Set(caught);
 try {
   const saved=JSON.parse(localStorage.getItem(binderKey)||'[]');
   if(Array.isArray(saved)) saved.forEach(name=>collected.add(name));
-  if(sessionStorage.getItem('nico-cosmo-caught')==='yes')collected.add('Cosmo');
+  if(sessionStorage.getItem('nico-cosmo-caught')==='yes' || localStorage.getItem('birthday-bay-couple-card')==='yes')collected.add('Cosmo');
 }catch{}
 const shinyKey='birthday-bay-shiny-binder';
 let shinyCards=new Set();
@@ -179,7 +179,9 @@ try{charms=new Set(JSON.parse(sessionStorage.getItem('nico-charms')||'[]'))}catc
 const birthdayMidnight=Date.parse('2026-12-24T00:00:00-05:00');
 let openedEarly=false;
 try{openedEarly=localStorage.getItem('nico-birthday-early')==='yes'}catch{}
-function birthdayOpen(){return openedEarly || Date.now()>=birthdayMidnight}
+function atGiftLevel(){return collected.has('Cosmo')}
+function birthdayTimeOpen(){return openedEarly || Date.now()>=birthdayMidnight}
+function birthdayOpen(){return atGiftLevel() && birthdayTimeOpen()}
 function birthdayPicks(){
   try{return JSON.parse(localStorage.getItem('birthday-bay-plans')||'{}')||{}}catch{return {}}
 }
@@ -249,6 +251,7 @@ get('nextClue').onclick=showNote;
 get('followClue').onclick=followNote;
 function surpriseProgress(){
   const note=currentNote(),count=notes.indexOf(note);
+  get('trainerLevel').textContent=atGiftLevel()?'Lv. 30':'Lv. 29';
   updateDexCount();get('questCount').textContent=count+' / 9';get('questBar').value=count;
   get('biscuits').hidden=note.key==='done';
   get('ticketEarned').hidden=note.key!=='done';
