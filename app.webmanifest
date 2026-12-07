@@ -4,11 +4,11 @@
   "short_name": "Nico Lv. 30",
   "description": "Nico, Juliette and Cosmo’s birthday adventure.",
   "lang": "en",
-  "start_url": "./",
+  "start_url": "./trail/?launch=map-v22",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#fcf5e7",
-  "theme_color": "#fcf5e7",
+  "background_color": "#0b1823",
+  "theme_color": "#0b1823",
   "icons": [
     {"src":"cosmo-192.png","sizes":"192x192","type":"image/png","purpose":"any maskable"},
     {"src":"cosmo-512.png","sizes":"512x512","type":"image/png","purpose":"any maskable"}

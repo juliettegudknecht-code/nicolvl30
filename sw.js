@@ -1,5 +1,5 @@
 const prefix = 'nicolvl30-birthday-';
-const cacheName = prefix + 'v19';
+const cacheName = prefix + 'v20';
 const home = new URL('./', self.registration.scope).href;
 self.addEventListener('install', event => {
   event.waitUntil(caches.open(cacheName).then(cache =>
@@ -18,7 +18,7 @@ self.addEventListener('fetch', event => {
       const cache = await caches.open(cacheName);
       try {
         const response = await fetch(event.request);
-        if (response.ok) await cache.put(home, response.clone());
+        if (response.ok && event.request.url === home) await cache.put(home, response.clone());
         return response;
       } catch {
         return await cache.match(home) || Response.error();

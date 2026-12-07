@@ -59,10 +59,10 @@ const stops = [
     "name": "Rayquaza",
     "legacy": "Rayquaza",
     "type": "Dragon / Flying",
-    "place": "Palm Lookout",
+    "place": "Tiki Hut Lookout",
     "x": 20,
     "y": 81,
-    "clue": "Look up, Nico. Something green just flew over the palms.",
+    "clue": "Remember our date at the tiki hut on the beach? Look up, Nico.",
     "note": "His birthday contribution was accepting treats. Somehow we’re sharing credit.",
     "keepsake": "Cosmo’s biscuit",
     "rows": [
@@ -103,7 +103,7 @@ function nextRiddle(){
   const riddles={
     Squirtle:'Your new coworkers come up for air. Who’s hiding in a shell by their dock?',
     Charmander:'I left without my purse. Who stayed behind to keep the grill hot?',
-    Rayquaza:'Look above the palms. What’s long, green, and flying without wings?'
+    Rayquaza:'Remember the tiki hut on our beach date? Look up. What’s long, green, and flying without wings?'
   };
   const missing=stops.find(s=>!caught.includes(s.name));if(missing)return riddles[missing.name];
   try{

@@ -14,6 +14,7 @@
  let collected=0,at=8,to=null,t=0,dir=null,queued=null,prev=0,anim=0,x=nodes[at][0],y=nodes[at][1];
  const buddy=document.getElementById('buddy'),count=document.getElementById('biscuits'),pika=document.getElementById('trailPika');
  let heading='right';
+ let route=null;
  try{
    const saved=JSON.parse(sessionStorage.getItem('nico-biscuits')||'[]');
    if(Array.isArray(saved))for(const index of new Set(saved)){if(crumbs[index]){crumbs[index].eaten=true;collected++}}
@@ -30,15 +31,17 @@
  }
  function position(){
    buddy.style.left=x+'%';buddy.style.top=y+'%';
-   const behind={right:[-54,0],left:[54,0],up:[0,62],down:[0,-54]}[heading];
-   pika.style.left='calc('+x+'% + '+behind[0]+'px)';
-   pika.style.top='calc('+y+'% + '+behind[1]+'px)';
+   const roomRight=terrain.clientWidth*(1-x/100);
+   const companionOffset=roomRight>=80 ? 60 : -60;
+   pika.style.left='calc('+x+'% + '+companionOffset+'px)';
+   pika.style.top='calc('+y+'% + 6px)';
    let changed=false;
    for(const c of crumbs)if(!c.eaten&&Math.hypot(c.x-x,c.y-y)<1.65){c.eaten=true;collected++;changed=true}
    if(changed){try{sessionStorage.setItem('nico-biscuits',JSON.stringify(crumbs.flatMap((c,i)=>c.eaten?[i]:[])))}catch{}count.textContent=collected+' / '+crumbs.length+' biscuits';paint()}
  }
  function depart(){
-   const next=queued&&adj[at][queued]!==undefined?queued:dir;
+   if(route && !route.length){route=null;dir=null;return false}
+   const next=route ? route.shift() : (queued && adj[at][queued]!==undefined ? queued : dir);
    if(!next||adj[at][next]===undefined){dir=null;return false}
    dir=next;if(queued===dir)queued=null;to=adj[at][dir];t=0;
    heading=dir;buddy.classList.toggle('west',heading==='left');return true;
@@ -48,6 +51,7 @@
    if(document.hidden||document.querySelector('dialog[open]')){prev=0;return}
    const delta=prev?Math.min((now-prev)/1000,.05):0;prev=now;
    if(to===null&&!depart()){prev=0;buddy.classList.remove('walking');return}
+   buddy.classList.add('walking');
    const [ax,ay]=nodes[at],[bx,by]=nodes[to];t=Math.min(1,t+delta*20/Math.hypot(bx-ax,by-ay));
    x=ax+(bx-ax)*t;y=ay+(by-ay)*t;position();
    if(t===1){at=to;to=null;const stop={0:2,7:1,13:0}[at];if(stop!==undefined)select(stop)}
@@ -55,17 +59,48 @@
  }
  function walk(input){
    if(!directions.includes(input)||document.querySelector('dialog[open]'))return;
+   route=null;
    if(!anim)prev=0;
    if(to!==null&&dir===reverse[input]){[at,to]=[to,at];t=1-t;dir=input;heading=input;buddy.classList.toggle('west',heading==='left');queued=null}
    else queued=input;
-   buddy.classList.add('walking');if(!anim)anim=requestAnimationFrame(frame);
+   if(!anim)anim=requestAnimationFrame(frame);
  }
  const keys={ArrowUp:'up',ArrowDown:'down',ArrowLeft:'left',ArrowRight:'right',w:'up',s:'down',a:'left',d:'right'};
  window.addEventListener('keydown',e=>{if(keys[e.key]&&!document.querySelector('dialog[open]')){e.preventDefault();walk(keys[e.key])}});
  document.querySelectorAll('[data-walk]').forEach(b=>b.onclick=()=>walk(b.dataset.walk));
- let touch;
- terrain.addEventListener('pointerdown',e=>{if(e.target.closest('button'))return;touch=[e.clientX,e.clientY];terrain.setPointerCapture(e.pointerId)});
- terrain.addEventListener('pointerup',e=>{if(!touch)return;const dx=e.clientX-touch[0],dy=e.clientY-touch[1];touch=null;if(Math.max(Math.abs(dx),Math.abs(dy))>14)walk(Math.abs(dx)>Math.abs(dy)?dx>0?'right':'left':dy>0?'down':'up')});
- terrain.addEventListener('pointercancel',()=>touch=null);
+ function walkTo(clientX,clientY){
+   const rect=terrain.getBoundingClientRect();
+   const distance=([nx,ny])=>Math.hypot(rect.left+nx*rect.width/100-clientX,rect.top+ny*rect.height/100-clientY);
+   const destination=nodes.reduce((best,node,i)=>distance(node)<distance(nodes[best])?i:best,0);
+   const start=to===null?at:to;
+   const paths=new Map([[start,[]]]),frontier=[start];
+   for(const node of frontier){
+     if(node===destination)break;
+     for(const [turn,neighbor] of Object.entries(adj[node])){
+       if(paths.has(neighbor))continue;
+       paths.set(neighbor,[...paths.get(node),turn]);frontier.push(neighbor);
+     }
+   }
+   route=paths.get(destination);queued=null;
+   if(!anim){prev=0;anim=requestAnimationFrame(frame)}
+ }
+ let touch=null,swipedButton=null;
+ terrain.addEventListener('pointerdown',e=>{
+   swipedButton=null;
+   const button=e.target.closest('button');
+   if(!e.isPrimary || e.button!==0 || (button && button!==buddy && button!==pika))return;
+   touch={id:e.pointerId,x:e.clientX,y:e.clientY,button};
+   (button||terrain).setPointerCapture(e.pointerId);
+ });
+ terrain.addEventListener('pointerup',e=>{
+   if(!touch || e.pointerId!==touch.id)return;
+   const {x,y,button}=touch;touch=null;
+   const dx=e.clientX-x,dy=e.clientY-y;
+   if(Math.max(Math.abs(dx),Math.abs(dy))>14){
+     swipedButton=button;walk(Math.abs(dx)>Math.abs(dy)?dx>0?'right':'left':dy>0?'down':'up');
+   }else if(!button)walkTo(e.clientX,e.clientY);
+ });
+ terrain.addEventListener('click',e=>{if(swipedButton?.contains(e.target)){e.stopPropagation();swipedButton=null}},true);
+ terrain.addEventListener('pointercancel',()=>{touch=null});
  new ResizeObserver(paint).observe(terrain);position();paint();count.textContent=collected+' / '+crumbs.length+' biscuits';
 })();

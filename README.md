@@ -7,7 +7,7 @@ A Christmas Eve birthday game for Nico, made by Juliette with a little help from
 ## Playing the trail
 
 1. Tap a creature on the map to start an encounter. Use arrows, WASD, the D-pad, or swipe to send Cosmo down a lane. He keeps moving and collects biscuits. Queue a direction before the junction to turn. Pikachu follows. Tap the buddies for the [Pikachu call on YouTube](https://www.youtube.com/watch?v=gF1FJRM8Wck). The recording plays in the game’s inline embed. Offline, Pikachu’s call appears as text.
-2. Flick upward in the encounter or select **Toss a treat** when the ring shrinks. Cosmo helps after a few misses. Rayquaza circles above Palm Lookout and has a tighter catch window. Pikachu stays beside Cosmo on the trail.
+2. Flick upward in the encounter or select **Toss a treat** when the ring shrinks. Cosmo helps after a few misses. Rayquaza circles above Tiki Hut Lookout and has a tighter catch window. Pikachu stays beside Cosmo on the trail.
 3. Earn 100 XP for each new creature. Open the **Dex** to see who you’ve found. All three encounters add up to 300 XP.
 
 You can explore the stops in any order from the couch. The map uses illustrated locations and requires no GPS permission. The map and pack share progress during one playthrough. A fresh visit or refresh starts a new game, including the starter, Dex, XP, kisses, and card unlock.
