@@ -218,6 +218,10 @@ get('saveTicket').onclick=()=>{
     ctx.beginPath();ctx.ellipse(x,y,r,r*.88,0,0,Math.PI*2);ctx.fill();
   }
   ctx.font='23px NicoHand,sans-serif';ctx.fillText('Cosmo approves',0,54);ctx.restore();
-  ctx.font='600 27px GameLabel,sans-serif';ctx.fillText('Christmas     /     Nico Lv. 30',450,433);
-  const link=document.createElement('a');link.download='Nico-and-Juliette-date-ticket.png';link.href=canvas.toDataURL();link.click();
+  const trip=birthdayPicks().trip;
+  if(trip){
+    ctx.font='600 25px GameLabel,sans-serif';ctx.fillText('Our trip: '+trip,450,399,790);
+  }
+  ctx.font='600 27px GameLabel,sans-serif';ctx.fillText('Christmas     /     Nico Lv. 30',450,trip?447:433);
+  const link=document.createElement('a');link.download='Nico-and-Juliette-date-ticket.png';link.href=canvas.toDataURL();document.body.append(link);link.click();link.remove();
 };

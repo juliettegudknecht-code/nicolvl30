@@ -134,7 +134,7 @@ function renderFieldCard(slot,stop,number){
       const file=new File([await res.blob()],save.download,{type:'image/jpeg'});
       if(navigator.canShare({files:[file]})){await navigator.share({files:[file]});return}
     }catch(error){if(error.name==='AbortError')return}
-    const download=document.createElement('a');download.href=save.href;download.download=save.download;download.click();
+    const download=document.createElement('a');download.href=save.href;download.download=save.download;document.body.append(download);download.click();download.remove();
   };
   flip.onclick=()=>{
     const showing=back.hidden;back.hidden=!showing;art.hidden=showing;
@@ -196,7 +196,8 @@ function hasPiece(piece){
 }
 function atGiftLevel(){return levelPieces.every(hasPiece)}
 function paintPieces(row){
-  if(!row.children.length){
+  const firstPaint=!row.children.length;
+  if(firstPaint){
     for(const piece of levelPieces){
       const slot=document.createElement('li');
       if(piece.icon)slot.textContent=piece.icon;
@@ -209,6 +210,10 @@ function paintPieces(row){
   }
   Array.from(row.children).forEach((slot,i)=>{
     const piece=levelPieces[i],earned=hasPiece(piece);
+    if(earned && !firstPaint && row.id==='ticketPunches' && !slot.classList.contains('earned') &&
+       !matchMedia('(prefers-reduced-motion: reduce)').matches){
+      slot.animate([{transform:'scale(.82)'},{transform:'scale(1.10)'},{transform:'none'}],{duration:320});
+    }
     slot.classList.toggle('earned',earned);
     slot.title=piece.name+(earned?' · collected':' · missing');
     slot.setAttribute('aria-label',slot.title);
@@ -259,7 +264,10 @@ function showNote(){
   get('noteNumber').textContent=note.key==='done'?'Bonus tip':'Tip '+(index+1)+' of 9';
   stampNote(note);get('noteOrigin').textContent=note.from;
   get('noteWords').textContent=note.riddle;
-  get('followClue').textContent=note.key==='done'?'Back to the bay':'Follow this clue';
+  const actions={Squirtle:'Walk to the pier',Naruto:'Talk to Naruto',Charmander:'Visit Hibachi Corner',
+    Frieren:'Talk to Frieren',Rayquaza:'Walk to the tiki hut',letter:'Open my letter',
+    cosmo:'Find Cosmo',card:'Unwrap my birthday card',date:'Open my gifts',done:'Back to the bay'};
+  get('followClue').textContent=actions[note.key];
   if(get('rewardScene').open){
     get('rewardNote').append(get('noteSheet'));rewardPanel('rewardNote');
   }else{
@@ -565,6 +573,7 @@ function displayLetterPage(){
   const paragraphs=[...body.querySelectorAll('p:not(.signature)')];
   if(!paragraphs.length)return;
   const last=letterPage===paragraphs.length-1;
+  get('paperLetter').scrollTop=0;
   for(const child of body.children){
     child.hidden=child.matches('h2')?letterPage!==0:
       paragraphs.includes(child)?child!==paragraphs[letterPage]:!last;
@@ -602,14 +611,15 @@ function openIntro(){
   try{seen=!!sessionStorage.getItem('nico-intro-seen')}catch{}
   if(seen || notes.indexOf(currentNote())>0){showBuddyHint();return}
   advance.onclick=()=>{
-    if(scene.dataset.beat==='chase'){scene.close();return}
+    if(scene.dataset.beat==='chase'){scene.close('follow');return}
     scene.dataset.beat='chase';
     get('openingWords').textContent='Pikachu went after him lol. Check Cosmo’s collar when you catch up. I tucked your first note in there <3';
     advance.textContent='Follow Cosmo';
   };
-  get('skipOpening').onclick=()=>scene.close();
+  get('skipOpening').onclick=()=>scene.close('skip');
   scene.addEventListener('close',()=>{
     try{sessionStorage.setItem('nico-intro-seen','yes')}catch{}
+    if(scene.returnValue==='follow'){showNote();return}
     get('buddy').focus({preventScroll:true});
     showBuddyHint();
   },{once:true});

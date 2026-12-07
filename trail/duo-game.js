@@ -67,14 +67,14 @@ function openDuoGame(){
     const pic=new Image();pic.src=pair.src;pic.alt='';
     const cover=document.createElement('span');cover.textContent='✦';
     tile.append(pic,cover);
-    function reveal(button,open){
+    function reveal(button,open,label){
       button.classList.toggle('faceUp',open);
-      button.setAttribute('aria-label',open?pair.name:'Flip card '+(Array.from(board.children).indexOf(button)+1));
+      button.setAttribute('aria-label',open?label:'Flip card '+(Array.from(board.children).indexOf(button)+1));
     }
     tile.setAttribute('aria-label','Flip card '+(index+1));
     tile.onclick=()=>{
       if(busy || tile===first?.tile || tile.disabled)return;
-      reveal(tile,true);
+      reveal(tile,true,pair.name);
       if(!first){first={tile,pair};return}
       const other=first;first=null;
       if(other.pair===pair){
