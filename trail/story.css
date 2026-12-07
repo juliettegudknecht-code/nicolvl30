@@ -207,3 +207,29 @@
 #enc.ballMiss .wildBall{animation:missThrow .45s ease-out both}
 @keyframes missThrow{0%{transform:translate(45%,140%) scale(.65)}55%{transform:translate(-48%,-42%)}100%{transform:translate(-160%,70%) rotate(-60deg);opacity:0}}
 @media(prefers-reduced-motion:reduce){#enc.ballHit .wildBall,#enc.ballMiss .wildBall,#enc.ballHit #ring #critter{animation:none}#enc.ballHit #ring #critter{opacity:0}}
+
+/* Pokédex red, cartridge blue and the yellow edge of Nico’s card. */
+body {background:#e7f1f5;color:#213b55}
+main>header .brand {color:#183c63;text-shadow:none}
+main>header .brand small {color:#244669;background:#ffda68;border:1px solid #b28d3b;border-radius:3px;padding:3px 5px}
+#trainerSound,.trailDock .mapGames button {background:#325b96;color:#fffdf1;border-color:#234775;box-shadow:inset 0 1px #779bcb,0 2px #193452}
+#openLog {background:#b93442;color:#fff8df;border-color:#812834;box-shadow:inset 0 1px #e98785,0 2px #762735}
+#openLog #total {color:#fff3ae}
+.atlas {border-color:#34577b;background:#315f85}
+.terrain #map {filter:brightness(.94) saturate(.98);opacity:1}
+.terrain:after {background:linear-gradient(165deg,#152a4433,transparent 28%)}
+.mapfoot {background:#e1eef1;color:#294668;border-color:#829eb1}
+.mapfoot #biscuits,.mapfoot #xp,.mapfoot .signal,.mapfoot .walkTip {color:#294668}
+.mapfoot #ticketEarned {color:#704514;font:600 16px GameLabel,sans-serif}
+.trailDock {background:#fff9e7;border:2px solid #839ab0;border-top:4px solid #bb3948;box-shadow:0 3px #a4bac8}
+.trailDock .objective {color:#244669;border-color:#c2bd9f}
+.trailDock .objective #questCount {color:#334f70}
+.trailDock .objective li {color:#536479}.trailDock .objective li.done {color:#21604a}
+.objective #ticketPunches {background:#fff0be;border-color:#bc9042}
+#ticketPunches i {color:#84602d}#ticketPunches i.earned {color:#825214;background:#ffd563;border-radius:3px}
+.trailDock .mission,.trailDock .mission h2 {color:#203c5f}.trailDock .mission p {color:#43586a}
+.trailDock .gift {color:#533b23;background:#ffe19a;border-color:#b58c49}.trailDock .gift:before {color:#805023}
+#enc .wildInfo,#enc .encActions,#cosmoFieldCard .encActions {background:#f8f2dc;color:#273e54}
+#enc .wildInfo h2,#enc .wildInfo p,#enc .wildInfo small {color:#273e54}
+#encXP {background:#ffe09a;color:#573c21}
+#installGame {color:#294d72}
