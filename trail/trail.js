@@ -103,7 +103,7 @@ function select(i){
   get('pins').querySelectorAll('button').forEach((b,n)=>{
     b.setAttribute('aria-pressed',String(i===n));b.classList.toggle('registered',caught.includes(stops[n].name));
   });
-  standAt(s.x-12,s.y+5);
+
   get('place').textContent=s.place;
   get('hint').textContent=found?'Caught '+s.name+' · '+s.keepsake:s.clue;
   document.querySelector('.mission').dataset.element=s.type.toLowerCase();get('visit').textContent=found?'Visit '+s.name:'Encounter ▸';
@@ -155,20 +155,6 @@ get('openLog').onclick=()=>{
   });get('log').showModal();
 };
 document.querySelectorAll('.close').forEach(b=>b.onclick=()=>b.closest('dialog').close());
-let pos={x:46,y:58};
-function standAt(x,y){pos={x,y};get('buddy').style.left=x+'%';get('buddy').style.top=y+'%'}
-const steps={up:[0,-5],down:[0,5],left:[-5,0],right:[5,0]};
-function walk(dir){
-  const [dx,dy]=steps[dir];const x=Math.min(93,Math.max(7,pos.x+dx)),y=Math.min(91,Math.max(14,pos.y+dy));
-  const near=stops.reduce((best,s,i)=>Math.hypot(s.x-x,s.y-y)<Math.hypot(stops[best].x-x,stops[best].y-y)?i:best,0);
-  if(near!==active)select(near);standAt(x,y);
-}
-document.querySelectorAll('[data-walk]').forEach(b=>b.onclick=()=>walk(b.dataset.walk));
-window.addEventListener('keydown',e=>{
-  if(document.querySelector('dialog[open]'))return;
-  const dir={ArrowUp:'up',ArrowDown:'down',ArrowLeft:'left',ArrowRight:'right'}[e.key];
-  if(dir){e.preventDefault();walk(dir)}
-});
 let callTimer;
 get('buddy').onclick=()=>{pikaCall(get('pikaLine'));clearTimeout(callTimer);callTimer=setTimeout(()=>get('pikaLine').textContent='',2200)};
 let installPrompt;
@@ -186,11 +172,22 @@ let line=0;
 get('talk').onclick=()=>{get('speech').textContent=lines[line];line=(line+1)%lines.length;get('conversation').showModal()};
 get('conversation').querySelector('.close').onclick=()=>get('conversation').close();
 get('reply').onclick=()=>get('conversation').close();
-async function loadTrainerPortraits(){
+async function loadKeepsakes(){
   try{
     const response=await fetch('../birthday-template.txt');
     if(!response.ok)return;
     const template=document.createElement('template');template.innerHTML=await response.text();
+    const original=template.content.querySelector('#birthdayLetter');
+    if(original){
+      const copy=document.createDocumentFragment();
+      for(const child of original.children){
+        const part=document.createElement(child.tagName);
+        part.textContent=child.classList.contains('signature')?'Juliette':child.textContent;
+        if(child.classList.contains('signature'))part.className='signature';
+        copy.append(part);
+      }
+      get('letterBody').replaceChildren(copy);
+    }
     for(const name of ['Nico','Juliette']){
       const source=template.content.querySelector('img.crewface[alt="'+name+'"]')?.getAttribute('src');
       if(source?.startsWith('data:image/webp;base64,')){
@@ -199,5 +196,12 @@ async function loadTrainerPortraits(){
     }
   }catch{}
 }
-loadTrainerPortraits();
+const keepsakes=loadKeepsakes();
+get('envelope').onclick=async()=>{
+  const letter=get('paperLetter');
+  letter.showModal();letter.scrollTop=0;
+  await keepsakes;
+  if(!get('letterBody').children.length){await loadKeepsakes();if(!get('letterBody').children.length)get('letterBody').textContent='Reconnect to open your letter.'}
+};
+
 try{if(sessionStorage.getItem('nico-cosmo-caught')==='yes'){document.querySelector('.gift strong').textContent='My card';document.querySelector('.objective').textContent='Caught Cosmo! Birthday card unlocked.'}}catch{}

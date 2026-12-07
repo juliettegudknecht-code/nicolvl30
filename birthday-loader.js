@@ -3,7 +3,7 @@
   try {
     const response = await fetch('./birthday-template.txt');
     if (!response.ok) throw new Error('Pack unavailable');
-    const template = (await response.text()).replaceAll('localStorage','sessionStorage');
+    const template = (await response.text()).replaceAll('localStorage','sessionStorage').replace('startSoundtrack();if(recalled', 'if(recalled');
     const gate = await fetch('./cosmo-catch.js');
     if (!gate.ok) throw new Error('Encounter unavailable');
     const gateSource = await gate.text();
@@ -12,6 +12,7 @@
     document.write(page);
     document.close();
     const sound=document.createElement('script');sound.src='./pika.js';document.head.append(sound);
+    const music=document.createElement('script');music.src='./trainer-music.js';document.head.append(music);
   } catch {
     document.getElementById('loading').textContent = 'The birthday pack could not load. Reconnect and try again.';
   }

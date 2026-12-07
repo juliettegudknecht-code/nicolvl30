@@ -9,6 +9,9 @@
  dialog.innerHTML='<button type="button" class="leaveCatch" aria-label="Leave encounter">×</button><div class="catchHabitat"><div class="catchAura"></div><img class="pikaPal leftPal" src="./pika.png" alt="Pikachu"><img class="pikaPal rightPal" src="./pika.png" alt="Pikachu"><img src="./cosmo.webp" alt="Cosmo in his green vest"></div><section><small>BIRTHDAY ENCOUNTER</small><h2 id="catchTitle">Cosmo has your card!</h2><p role="status">Toss a biscuit when the ring turns gold.</p><button type="button" class="tossBiscuit">Toss a biscuit</button></section>';
  document.body.append(dialog);
  const style=document.createElement('link');style.rel='stylesheet';style.href='./cosmo-catch.css';document.head.append(style);
+ const paper=document.createElement('link');paper.rel='stylesheet';paper.href='./letter.css';document.head.append(paper);
+ const sign=document.querySelector('#birthdayLetter .signature');if(sign)sign.textContent='Juliette';
+ const toggle=document.createElement('button');toggle.id='trainerSound';toggle.className='subtle';toggle.textContent='♫ Sound';document.querySelector('header').append(toggle);
  const back=document.createElement('a');back.href='./trail/';back.textContent='‹ Trail map';back.className='trailReturn';document.querySelector('header').prepend(back);
  const toss=dialog.querySelector('.tossBiscuit'),feedback=dialog.querySelector('[role=status]'),aura=dialog.querySelector('.catchAura');
  let frame=0,start=0,tries=0;
