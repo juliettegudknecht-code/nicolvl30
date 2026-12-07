@@ -5,7 +5,7 @@
   "description": "Nico, Juliette and Cosmo’s birthday adventure.",
   "lang": "en",
   "start_url": "./",
-  "scope": "./",
+  "scope": "../",
   "display": "standalone",
   "background_color": "#0b1823",
   "theme_color": "#0b1823",

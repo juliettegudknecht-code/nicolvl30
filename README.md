@@ -2,25 +2,25 @@
 
 A Christmas Eve birthday game for Nico, made by Juliette with a little help from Cosmo. Explore an illustrated Florida bay, meet three creatures, and open a birthday pack made for one trainer.
 
-**[Play Birthday Bay](https://juliettegudknecht-code.github.io/nicolvl30/trail/)** · **[Open the birthday pack](https://juliettegudknecht-code.github.io/nicolvl30/)**
+**[Play Birthday Bay](https://juliettegudknecht-code.github.io/nicolvl30/trail/)** · **[Open the birthday pack](https://juliettegudknecht-code.github.io/nicolvl30/?pack=1)**
 
 ## Playing the trail
 
-1. Pick a numbered stop on the map. On desktop, you can also choose a stop from **Nearby stops**.
-2. Select **Start encounter**. Toss a treat when the white ring shrinks. Cosmo helps if your first two throws miss.
+1. Tap a creature on the map to start an encounter. On desktop, you can also choose a stop from **Nearby stops**.
+2. Flick upward in the encounter or select **Toss a treat** when the ring shrinks. Cosmo helps if your first two throws miss.
 3. Earn 100 XP for each new creature. Open the **Field guide** to see who you’ve found. All three encounters add up to 300 XP.
 
 You can explore the stops in any order from the couch. The map uses illustrated locations and requires no GPS permission. Your field guide saves in the current browser on the current device.
 
 ## The birthday pack
 
-Choose a starter, enter **Nico** as the trainer name, and use the Rare Candy to reach level 30. Inside are Juliette’s letter, a collectible birthday card, Cosmo’s treat game, a sunset drive, a ramen mission, and a choice for the next date.
+Choose a starter, enter **Nico** as the trainer name, and use the Rare Candy to reach level 30. Cosmo has the card. Open the sealed pack and toss him a biscuit when the ring turns gold. Catch him once to unlock the card on this device. The pack also includes Juliette’s letter, Cosmo’s treat game, a sunset drive, a ramen mission, and a choice for the next date.
 
 ## Desktop, mobile, and installed play
 
 | Where you play | What to expect |
 | --- | --- |
-| Desktop browser | A large map beside the stop details and route list. Click a pin or use Tab and Enter. |
+| Desktop browser | A large map beside the stop details and route list. Click a creature or use Tab and Enter. |
 | Phone browser | Tap the map and use the encounter controls beneath it in portrait. Wider landscape screens put the controls alongside the map. |
 | Installed web app | Open the trail and select **Install game**. On iPhone, open it in Safari and use **Share → Add to Home Screen**. The trail caches its map, creatures, and field guide for offline play after the initial online load. |
 
@@ -34,15 +34,16 @@ From the repository root, serve the static files with Python 3.
 python3 -m http.server 8000
 ```
 
-Open [the local trail](http://localhost:8000/trail/) or [the local birthday pack](http://localhost:8000/). There are no dependencies to install or build steps to run. Use the published HTTPS site to test installation and offline caching.
+Open [the local trail](http://localhost:8000/trail/) or [the local birthday pack](http://localhost:8000/?pack=1). There are no dependencies to install or build steps to run. Use the published HTTPS site to test installation and offline caching.
 
 ## Project layout
 
 | Path | Purpose |
 | --- | --- |
 | `trail/index.html`, `trail/trail.css` | Responsive map, route controls, encounters, and field guide |
-| `trail/map.js` | Illustrated island, buildings, roads, and waterfront |
+| `trail/birthday-bay.webp` | Illustrated island, buildings, roads, and waterfront |
 | `trail/trail.js` | Encounter timing, creature sprites, XP, and saved collection |
 | `trail/app.webmanifest`, `trail/sw.js` | Trail installation and offline assets |
-| `index.html` | Original birthday pack, letter, card, and minigames |
+| `index.html` | Birthday pack entry point |
+| `birthday-template.txt`, `birthday-loader.js`, `cosmo-catch.js` | Original birthday scenes and the Cosmo card encounter |
 | `app.webmanifest`, `sw.js` | Birthday pack installation and offline assets |

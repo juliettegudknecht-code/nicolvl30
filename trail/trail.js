@@ -1,9 +1,9 @@
 'use strict';
 if (['#party','#quests','#dates','#card'].includes(location.hash)) location.replace('../'+location.hash);
 const stops = [
-  {place:'Aquarium Pier',name:'Tidefin',type:'Tide',x:67,y:33,color:'#419fa7',clue:'A fin just surfaced by your aquarium selfie spot.',rows:['       aa    ','   bb aaaa   ','  bbbbaaa  bb',' baacbaaaa bb',' baaabaaaaabb','  baaaaaaabb ','   bbbbab  bb','       aa    ']},
-  {place:'Hibachi Corner',name:'Emberkit',type:'Ember',x:39,y:54,color:'#dc8151',clue:'Cosmo caught a smoky scent by the hibachi grill.',rows:['  b   b      ','  babab    a ',' baaaaab  aa ',' bacacabb aba','  baaabaaaab ','   baaaaaab  ','   babbab    ','   bb  bb    ']},
-  {place:'Palm Lookout',name:'Palmling',type:'Grove',x:20,y:78,color:'#78ac60',clue:'That sprout by the palms just took a step.',rows:['   aa   aa   ','    aa aa    ','     bbb     ','    aaaaab   ','   aacacabb  ','  baaaaaaab  ','   baaaaab   ','    bb bb    ']}
+  {place:'Aquarium Pier',name:'Tidefin',type:'Tide',x:79,y:37,color:'#419fa7',clue:'A fin just surfaced by your aquarium selfie spot.',rows:['       aa    ','   bb aaaa   ','  bbbbaaa  bb',' baacbaaaa bb',' baaabaaaaabb','  baaaaaaabb ','   bbbbab  bb','       aa    ']},
+  {place:'Hibachi Corner',name:'Emberkit',type:'Ember',x:33,y:51,color:'#dc8151',clue:'Cosmo caught a smoky scent by the hibachi grill.',rows:['  b   b      ','  babab    a ',' baaaaab  aa ',' bacacabb aba','  baaabaaaab ','   baaaaaab  ','   babbab    ','   bb  bb    ']},
+  {place:'Palm Lookout',name:'Palmling',type:'Grove',x:20,y:81,color:'#78ac60',clue:'That sprout by the palms just took a step.',rows:['   aa   aa   ','    aa aa    ','     bbb     ','    aaaaab   ','   aacacabb  ','  baaaaaaab  ','   baaaaab   ','    bb bb    ']}
 ];
 const get=id=>document.getElementById(id);
 let caught=[];
@@ -23,7 +23,7 @@ function drawCreature(canvas,stop){
 function select(i){
   active=i;const s=stops[i],found=caught.includes(s.name);
   get('pins').querySelectorAll('button').forEach((b,n)=>{
-    b.setAttribute('aria-pressed',String(i===n));b.firstChild.textContent=caught.includes(stops[n].name)?'✓':String(n+1).padStart(2,'0');
+    b.setAttribute('aria-pressed',String(i===n));b.classList.toggle('registered',caught.includes(stops[n].name));
   });
   document.querySelectorAll('#routeList button').forEach((b,n)=>{
     b.querySelector('small').textContent=caught.includes(stops[n].name)?'FOUND':'SEARCH';
@@ -37,8 +37,8 @@ function select(i){
 }
 stops.forEach((s,i)=>{
   const b=document.createElement('button');b.className='pin';b.style.left=s.x+'%';b.style.top=s.y+'%';b.setAttribute('aria-label',s.place);
-  b.append(document.createTextNode(''),document.createElement('span'));b.lastChild.textContent=s.place;
-  b.onclick=()=>select(i);get('pins').append(b);
+  const sprite=document.createElement('canvas');sprite.width=22;sprite.height=18;drawCreature(sprite,s);b.append(sprite,document.createElement('span'));b.lastChild.textContent=s.place;
+  b.onclick=()=>{select(i);get('visit').click()};get('pins').append(b);
 });
 function phase(now){return (1+Math.cos((now-started)*Math.PI/1100))/2}
 function animate(now){
@@ -48,12 +48,13 @@ function animate(now){
 get('visit').onclick=()=>{
   const s=stops[active];finished=false;attempts=0;
   get('enc').dataset.element=s.type.toLowerCase();drawCreature(get('critter'),s);get('speciesType').textContent=s.type.toUpperCase()+' · WILD ENCOUNTER';get('species').textContent=s.name;
-  get('result').textContent='Aim for the smallest ring.';get('throw').textContent='Toss a treat';
+  get('result').textContent='Flick a treat up when the ring shrinks.';get('throw').textContent='Toss a treat';
   get('enc').showModal();started=performance.now();animate(started);
 };
 get('throw').onclick=()=>{
   if(finished){get('enc').close();select((active+1)%stops.length);return}
   const s=stops[active];attempts++;
+  const treat=document.createElement('i');treat.className='flyingTreat';document.querySelector('.habitat').append(treat);treat.animate([{bottom:'4%',transform:'rotate(-30deg) scale(1.6)'},{bottom:'65%',transform:'rotate(100deg) scale(.95)',offset:.7},{bottom:'49%',transform:'rotate(150deg) scale(.55)'}],{duration:430,easing:'ease-out'}).finished.then(()=>treat.remove());
   if(phase(performance.now())>.42 && attempts<3){
     get('result').textContent=attempts===2?'Cosmo has its attention! Toss one more treat.':'Missed! Toss when the ring shrinks.';return;
   }
@@ -63,6 +64,11 @@ get('throw').onclick=()=>{
   get('result').textContent=first?(caught.length===3?'Trail complete! All three birthday creatures are in your field guide.':s.name+' joined your field guide!')+' +100 XP':s.name+' remembered you and came right over.';
   get('throw').textContent=caught.length===3?'Return to the bay':'Next trail stop →';select(active);
 };
+let swipeStart=null;
+const arena=document.querySelector('.habitat');
+arena.addEventListener('pointerdown',event=>{if(finished)return;swipeStart={id:event.pointerId,y:event.clientY};arena.setPointerCapture(event.pointerId)});
+arena.addEventListener('pointerup',event=>{if(swipeStart?.id===event.pointerId && swipeStart.y-event.clientY>26 && !finished)get('throw').click();swipeStart=null});
+arena.addEventListener('pointercancel',()=>{swipeStart=null});
 get('enc').addEventListener('close',()=>cancelAnimationFrame(clock));
 get('openLog').onclick=()=>{
   get('entries').replaceChildren();
