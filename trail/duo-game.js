@@ -7,6 +7,7 @@ const duoPairs=[
 ];
 let duoWon=false;
 try{duoWon=localStorage.getItem(duoKey)==='yes'}catch{}
+const shinyCardNote='Look at us, Nico!! I was going to frame our Mote selfie and now we’re a shiny Pokémon card lol. ♡ Juliette';
 function duoLabel(){return duoWon?'✦ Open our shiny card':'✦ Unlock our shiny card'}
 // Render one keepsake at print resolution and share it between the prize and download.
 let coupleFoilReady;
@@ -55,7 +56,7 @@ function openDuoGame(){
   const board=get('duoBoard'),prize=get('duoPrize'),status=get('duoStatus'),dialog=get('duoGame');
   clearTimeout(mismatchTimer);board.replaceChildren();board.hidden=duoWon;prize.hidden=!duoWon;
   get('duoTitle').textContent=duoWon?'Our shiny birthday card':'Christmas Pair Match';
-  status.textContent=duoWon?'For my favorite teammate!! ♡ Juliette':'Flip two cards at a time. Find all three pairs to unlock our shiny card!';
+  status.textContent=duoWon?shinyCardNote:'Flip two cards at a time. Find all three pairs to unlock our shiny card!';
   dialog.showModal();
   if(duoWon)return;
   const deck=[...duoPairs,...duoPairs];
@@ -82,7 +83,7 @@ function openDuoGame(){
         if(matches===3){
           duoWon=true;try{localStorage.setItem(duoKey,'yes')}catch{}
           board.hidden=true;prize.hidden=false;get('duoTitle').textContent='Our shiny birthday card';
-          status.textContent='You found us!! Your shiny card is yours to keep ♡ Juliette';
+          status.textContent=shinyCardNote;
           updateDuoLabels();prize.querySelector('a').focus({preventScroll:true});
         }
       }else{
