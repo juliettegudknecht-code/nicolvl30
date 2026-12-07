@@ -873,3 +873,67 @@ body > #log[open] {
 .refreshControl { grid-column: 1 / -1; margin: 4px auto 0 }
 #refreshBay { min-height: 44px; padding: 5px 14px; background: transparent; border: 0; color: #613655; font: 600 17px GameLabel,sans-serif; text-decoration: underline; text-underline-offset: 3px }
 #refreshStatus { display: block; color: #5d4551; font: 14px/1.35 sans-serif }
+
+/* Miniatures of the bay and Cosmo's card mark their places in the dock. */
+.bayMapIcon, .bayCardIcon {
+  position: relative;
+  display: block;
+  width: 32px;
+  height: 28px;
+  pointer-events: none;
+}
+.bayMapIcon::before {
+  content: "";
+  position: absolute;
+  inset: 3px 0;
+  border: 2px solid #ffe7b5;
+  border-radius: 3px;
+  background: url(birthday-bay.webp) 55% 60% / 62px auto;
+  box-shadow: 1px 2px #10283b;
+  transform: rotate(-7deg);
+}
+.bayMapIcon::after {
+  content: "";
+  position: absolute;
+  top: 6px; left: 16px;
+  width: 6px; height: 6px;
+  border: 2px solid #fff8d8;
+  border-radius: 50% 50% 50% 0;
+  background: #b5394c;
+  transform: rotate(-45deg);
+}
+.bayCardIcon::before, .bayCardIcon::after {
+  content: "";
+  position: absolute;
+  inset: 1px 6px;
+  border-radius: 3px;
+  border: 1px solid #ffe2a1;
+}
+.bayCardIcon::before { background: #9c6ca9; transform: translateX(-3px) rotate(-16deg) }
+.bayCardIcon::after { background: #edd6a4 url(cards/cosmo.jpg?v=53) center / cover; transform: translateX(2px) rotate(7deg) }
+.dateStubIcon {
+  display: inline-grid;
+  place-items: center;
+  width: 23px; height: 16px;
+  margin-inline-end: 3px;
+  vertical-align: middle;
+  border: 1px solid #643333;
+  outline: 1px dashed #b16d57;
+  outline-offset: -3px;
+  border-radius: 3px;
+  color: #913446;
+  background: #fff0cb;
+  font: bold 11px/1 Georgia, serif;
+  transform: rotate(-8deg);
+}
+.binderShelf h3::before {
+  content: "";
+  display: inline-block;
+  flex: none;
+  width: 18px; height: 18px;
+  margin-right: 7px;
+  background: url(../cosmo-180.png) center / cover;
+  border: 1px solid #ffd79b;
+  border-radius: 50%;
+}
+.binderShelf h3 span { margin-left: auto }
