@@ -179,7 +179,8 @@ try{charms=new Set(JSON.parse(sessionStorage.getItem('nico-charms')||'[]'))}catc
 const birthdayMidnight=Date.parse('2026-12-24T00:00:00-05:00');
 let openedEarly=false;
 try{openedEarly=localStorage.getItem('nico-birthday-early')==='yes'}catch{}
-function atGiftLevel(){return collected.has('Cosmo')}
+// The binder is permanent. Level progression belongs to this adventure.
+function atGiftLevel(){return sessionStorage.getItem('nico-cosmo-caught')==='yes'}
 function birthdayTimeOpen(){return openedEarly || Date.now()>=birthdayMidnight}
 function birthdayOpen(){return atGiftLevel() && birthdayTimeOpen()}
 function birthdayPicks(){
