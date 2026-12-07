@@ -12,7 +12,7 @@ A Christmas Eve birthday game for Nico, made by Juliette with a little help from
 
 You can explore the stops in any order from the couch. The map uses illustrated locations and requires no GPS permission. The map and pack share progress during one playthrough. A fresh visit or refresh starts a new game, including the starter, Dex, XP, kisses, and card unlock.
 
-Open **For Nico** on the map to read Juliette’s birthday letter. Tap Juliette on the map to talk. Each first catch adds a personal memory to the Dex. Find Naruto by the hibachi spot and Frieren near the lookout to collect their two charms. Watch for a manatee and calf off Aquarium Pier and log their sighting in the Dex. Choose **Catch Cosmo** to follow him to the birthday pack.
+Open **For Nico** on the map to read Juliette’s birthday letter. Tap Juliette on the map to talk. Each first catch adds a memory to the Dex, including the Mote selfie and the hibachi date with the forgotten purse. Find Naruto by the hibachi spot and Frieren near the lookout to collect their two charms. Watch for a manatee and calf at Mote and log their sighting in the Dex. Choose **Catch Cosmo** to follow him to the birthday pack.
 
 ## Xbox-style controller
 

@@ -17,3 +17,9 @@
    });
  }catch{}
 })();
+
+function personalizeBirthdayLetter(letter){
+  const memory=Array.from(letter?.querySelectorAll('p')||[]).find(p=>p.textContent.includes('that aquarium selfie'));
+  if(!memory)return;
+  memory.textContent=memory.textContent.replace('that aquarium selfie','our selfie at Mote').replace('now you’re about to WORK there??','now you WORK there with the manateeeees??').replace('what the coolest thing you saw was after your first day in January','what the manatees did today');
+}

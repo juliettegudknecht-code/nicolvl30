@@ -16,7 +16,7 @@
  const by=id=>document.getElementById(id), pod=by('manatees'),dialog=by('manateeView');
  pod.querySelectorAll('canvas').forEach(draw);draw(by('manateePortrait'));
  let seen=false;try{seen=sessionStorage.getItem('nico-manatee')==='seen'}catch{}
- function update(){by('logManatee').textContent=seen?'Back to the bay':'Log sighting';if(seen)by('sightings').textContent='Aquarium Pier · Manatee and calf spotted'}
+ function update(){by('logManatee').textContent=seen?'Back to the bay':'Log sighting';if(seen)by('sightings').textContent='Mote · Nico’s manatee coworkers, mom and calf'}
  pod.onclick=()=>{update();dialog.showModal()};
  by('logManatee').onclick=()=>{seen=true;try{sessionStorage.setItem('nico-manatee','seen')}catch{}update();dialog.close()};update();
 })();

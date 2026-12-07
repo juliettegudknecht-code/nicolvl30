@@ -13,6 +13,11 @@
  const paper=document.createElement('link');paper.rel='stylesheet';paper.href='./letter.css';document.head.append(paper);
  const sign=document.querySelector('#birthdayLetter .signature');if(sign)sign.textContent='Juliette';
  const toggle=document.createElement('button');toggle.id='trainerSound';toggle.className='subtle';toggle.textContent='♫ Sound';document.querySelector('header').append(toggle);
+ const dateNotes={hibachi:'Hibachi again? I’m bringing my purse this time lol. Save me the seat next to you. <3',aquarium:'Another Mote selfie, same pose? This time you can introduce me to your manatee coworkers. <3'};
+ for(const choice of Object.keys(dateNotes)){
+   byId(choice).addEventListener('click',()=>{byId('dateMsg').textContent=dateNotes[choice]});
+   if(byId(choice).getAttribute('aria-pressed')==='true')byId('dateMsg').textContent=dateNotes[choice];
+ }
  const back=document.createElement('a');back.href='./trail/';back.textContent='‹ Trail map';back.className='trailReturn';document.querySelector('header').prepend(back);
  const toss=dialog.querySelector('.tossBiscuit'),feedback=dialog.querySelector('[role=status]'),aura=dialog.querySelector('.catchAura');
  let frame=0,start=0,tries=0;

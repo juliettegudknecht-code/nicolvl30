@@ -5,12 +5,12 @@ const stops = [
     "name": "Squirtle",
     "legacy": "Tidefin",
     "type": "Water",
-    "place": "Aquarium Pier",
+    "place": "Mote Aquarium",
     "x": 79,
     "y": 37,
-    "clue": "Nico, same selfie pose?",
-    "note": "Your arm around me, both of us smiling. Still my favorite aquarium picture.",
-    "keepsake": "Aquarium selfie",
+    "clue": "Remember our selfie at Mote? Look who’s by the pier.",
+    "note": "We came to Mote for a date, and now you work here with the manatees. I’m so proud of you, Nico. <3",
+    "keepsake": "Our Mote selfie",
     "rows": [
       "     kkkkk",
       "    kccccck",
@@ -35,9 +35,9 @@ const stops = [
     "place": "Hibachi Corner",
     "x": 33,
     "y": 51,
-    "clue": "Save me the seat next to you.",
-    "note": "Hibachi night again? You get first pick, birthday boy.",
-    "keepsake": "Table for two",
+    "clue": "Babe, you know what I forgot at hibachi?",
+    "note": "My purse. Of course I forgot my purse on our hibachi date lol. I’d still pick the seat next to you every time. <3",
+    "keepsake": "Hibachi date",
     "rows": [
       "     kkkkk",
       "    koooook",
@@ -175,7 +175,7 @@ get('installGame').onclick=async()=>{
 select(active);
 if('serviceWorker' in navigator && location.protocol==='https:')navigator.serviceWorker.register('./sw.js').catch(()=>{});
 
-const lines=['Nico! Cosmo ran off with your birthday card. He’ll do anything for a biscuit.','That aquarium selfie? My favorite part is your smile.','P.S. A pug lick doesn’t count toward your 30 kisses.'];
+const lines=['Nico! Cosmo ran off with your birthday card. He’ll do anything for a biscuit.','Remember our date at hibachi when I forgot my purse? I still think about that lol.','One date at Mote, one selfie, and now you work there with the manateeeees! Look at you, babe. <3','P.S. A pug lick doesn’t count toward your 30 kisses.'];
 let line=0;
 get('talk').onclick=()=>{get('speech').textContent=lines[line];line=(line+1)%lines.length;get('conversation').showModal()};
 get('conversation').querySelector('.close').onclick=()=>get('conversation').close();
@@ -187,6 +187,7 @@ async function loadKeepsakes(){
     const template=document.createElement('template');template.innerHTML=await response.text();
     const original=template.content.querySelector('#birthdayLetter');
     if(original){
+      personalizeBirthdayLetter(original);
       const copy=document.createDocumentFragment();
       for(const child of original.children){
         const part=document.createElement(child.tagName);
