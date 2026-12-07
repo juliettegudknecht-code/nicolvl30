@@ -13,7 +13,7 @@
    options[(i+direction+options.length)%options.length].focus();browsing=true;
  }
  function runButton(index,dlg){
-   if(index===1){if(dlg)dlg.close();else if(!onMap)location.assign('./trail/');browsing=false;return}
+   if(index===1){if(dlg)dlg.close();else if(!onMap){if(parent!==window)parent.postMessage('nico-return-map',location.origin);else location.assign('./trail/')}browsing=false;return}
    if(index===4||index===5){focusStep(dlg||document,index===5?1:-1);return}
    if(onMap&&!dlg){
      if(index===2){by('openLog').click();browsing=false;return}
@@ -41,6 +41,7 @@
    const pressed=pad.buttons.map(b=>b.pressed);
    if(!connected){connected=true;document.documentElement.classList.add('with-controller');lastButtons=pressed;return}
    const dlg=document.querySelector('dialog[open]');
+   if(dlg?.id==='packScene'){lastButtons=pressed;lastDir=null;return}
    const dx=Number(pressed[15])-Number(pressed[14])||pad.axes[0]||0,dy=Number(pressed[13])-Number(pressed[12])||pad.axes[1]||0;
    const dir=Math.max(Math.abs(dx),Math.abs(dy))<.5?null:Math.abs(dx)>Math.abs(dy)?(dx>0?'right':'left'):(dy>0?'down':'up');
    if(dir&&dir!==lastDir){

@@ -36,7 +36,7 @@ const stops = [
     "x": 33,
     "y": 51,
     "clue": "Babe, you know what I forgot at hibachi?",
-    "note": "My purse. Of course I forgot my purse on our hibachi date lol. I’d still pick the seat next to you every time. <3",
+    "note": "I left hibachi without my purse lol. I’d still pick the seat next to you every time. <3",
     "keepsake": "Hibachi date",
     "rows": [
       "     kkkkk",
@@ -63,8 +63,8 @@ const stops = [
     "x": 20,
     "y": 81,
     "clue": "Remember our date at the tiki hut on the beach? Look up, Nico.",
-    "note": "His birthday contribution was accepting treats. Somehow we’re sharing credit.",
-    "keepsake": "Cosmo’s biscuit",
+    "note": "Remember our beach date at the tiki hut? I want another one of those with you.",
+    "keepsake": "Our tiki hut date",
     "rows": [
       "        g     g    ",
       "       gGg   gG   R",
@@ -102,7 +102,7 @@ function drawCreature(canvas,stop){
 function nextRiddle(){
   const riddles={
     Squirtle:'Your new coworkers come up for air. Who’s hiding in a shell by their dock?',
-    Charmander:'I left without my purse. Who stayed behind to keep the grill hot?',
+    Charmander:'I left hibachi without my purse. Who stayed behind to keep the grill hot?',
     Rayquaza:'Remember the tiki hut on our beach date? Look up. What’s long, green, and flying without wings?'
   };
   const missing=stops.find(s=>!caught.includes(s.name));if(missing)return riddles[missing.name];
@@ -130,7 +130,22 @@ function showQuestHelp(){
   get('questHelp').showModal();
 }
 get('findNext').onclick=()=>{get('questHelp').close();select(stops.findIndex(s=>!caught.includes(s.name)));get('visit').click()};
-document.querySelector('.gift').addEventListener('click',event=>{if(caught.length!==3){event.preventDefault();showQuestHelp()}});
+const packScene=get('packScene'),packHost=get('packHost');
+function openPack(screen, chase=false){
+  const url=new URL('../',document.baseURI);url.searchParams.set('pack','1');url.searchParams.set('inmap','1');
+  if(chase)url.searchParams.set('chase','1');url.hash=screen;
+  const frame=document.createElement('iframe');frame.title='Nico’s birthday games';frame.allow='autoplay';frame.src=url;
+  if(get('paperLetter').open)get('paperLetter').close();
+  packHost.replaceChildren(frame);packScene.showModal();
+}
+document.querySelectorAll('[data-game]').forEach(b=>b.onclick=()=>openPack(b.dataset.game));
+packScene.querySelector('.backMap').onclick=()=>packScene.close();
+packScene.addEventListener('close',()=>{packHost.replaceChildren();surpriseProgress()});
+get('letterChase').onclick=()=>openPack('card',true);
+window.addEventListener('message',event=>{
+  if(event.origin===location.origin && event.source===packHost.firstElementChild?.contentWindow && event.data==='nico-return-map')packScene.close();
+});
+document.querySelector('.gift').onclick=event=>{event.preventDefault();if(caught.length!==3)showQuestHelp();else openPack('card',true)};
 function select(i){
   active=i;const s=stops[i],found=caught.includes(s.name);
   get('pins').querySelectorAll('button').forEach((b,n)=>{
@@ -159,7 +174,7 @@ get('visit').onclick=()=>{
   get('enc').showModal();started=performance.now();animate(started);
 };
 get('throw').onclick=()=>{
-  if(finished){get('enc').close();select((active+1)%stops.length);return}
+  if(finished){get('enc').close();const next=stops.findIndex(s=>!caught.includes(s.name));if(next>=0)select(next);else get('envelope').click();return}
   const s=stops[active];attempts++;
   const treat=document.createElement('i');treat.className='flyingTreat';document.querySelector('.habitat').append(treat);treat.animate([{bottom:'4%',transform:'rotate(-30deg) scale(1.6)'},{bottom:'65%',transform:'rotate(100deg) scale(.95)',offset:.7},{bottom:'49%',transform:'rotate(150deg) scale(.55)'}],{duration:430,easing:'ease-out'}).finished.then(()=>treat.remove());
   const sky=s.name==='Rayquaza';
@@ -173,7 +188,7 @@ get('throw').onclick=()=>{
   if(first){caught.push(s.name);try{sessionStorage.setItem('nico-bay-guide',JSON.stringify(caught))}catch{}}
   get('result').textContent=first?'Caught '+s.name+'! +100 XP · '+s.keepsake:'Hey, '+s.name+'!';
   if(first)get('result').textContent+=' '+nextRiddle();
-  get('throw').textContent=caught.length===3?'Return to the bay':'Next trail stop →';select(active);
+  get('throw').textContent=caught.length===3?'Read Juliette’s letter ▸':'Follow the next clue ▸';select(active);
 };
 let swipeStart=null;
 const arena=document.querySelector('.habitat');

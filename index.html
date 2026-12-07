@@ -7,7 +7,7 @@
 <script>
 const packRequested=new URLSearchParams(location.search).get('pack')==='1' ||
   ['#party','#quests','#dates','#card'].includes(location.hash);
-if(!packRequested)location.replace('./trail/?launch=map-v22');
+if(!packRequested)location.replace('./trail/?launch=map-v23');
 </script>
 <style>html{background:#0b1823;color:#edf7f1;font:18px system-ui}a{color:#92ead1}</style>
 </head>
@@ -16,8 +16,8 @@ if(!packRequested)location.replace('./trail/?launch=map-v22');
 if(packRequested){
   const loading=document.createElement('p');loading.id='loading';loading.textContent='Opening Nico’s birthday pack…';
   document.body.append(loading);
-  const run=document.createElement('script');run.src='./run.js';
-  run.onload=()=>{const pack=document.createElement('script');pack.src='./birthday-loader.js';document.body.append(pack)};
+  const run=document.createElement('script');run.src='./run.js?v=23';
+  run.onload=()=>{const pack=document.createElement('script');pack.src='./birthday-loader.js?v=23';document.body.append(pack)};
   document.body.append(run);
 }
 </script></body></html>

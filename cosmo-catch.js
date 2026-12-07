@@ -24,11 +24,11 @@
  dialog.setAttribute('aria-labelledby','catchTitle');
  dialog.innerHTML='<button type="button" class="leaveCatch" aria-label="Leave encounter">×</button><div class="catchHabitat"><div class="catchAura"></div><img class="pikaPal leftPal" src="./pika.png" alt="Pikachu"><img class="pikaPal rightPal" src="./pika.png" alt="Pikachu"><img src="./cosmo.webp" alt="Cosmo in his green vest"></div><section><small>BIRTHDAY ENCOUNTER</small><h2 id="catchTitle">Cosmo has your card!</h2><p role="status">Toss a biscuit when the ring turns gold.</p><button type="button" class="tossBiscuit">Toss a biscuit</button></section>';
  document.body.append(dialog);
- const style=document.createElement('link');style.rel='stylesheet';style.href='./cosmo-catch.css';document.head.append(style);
+ const style=document.createElement('link');style.rel='stylesheet';style.href='./cosmo-catch.css?v=23';document.head.append(style);
  const paper=document.createElement('link');paper.rel='stylesheet';paper.href='./letter.css';document.head.append(paper);
  const sign=document.querySelector('#birthdayLetter .signature');if(sign)sign.textContent='Juliette';
  const toggle=document.createElement('button');toggle.id='trainerSound';toggle.className='subtle';toggle.textContent='♫ Sound';document.querySelector('header').append(toggle);
- const dateNotes={hibachi:'Hibachi again? I’m bringing my purse this time lol. Save me the seat next to you. <3',aquarium:'Another Mote selfie, same pose? This time you can introduce me to your manatee coworkers. <3'};
+ const dateNotes={hibachi:'Hibachi again? Remind me to grab my purse before we leave this time lol. Save me the seat next to you. <3',aquarium:'Another Mote selfie, same pose? This time you can introduce me to your manatee coworkers. <3'};
  for(const choice of Object.keys(dateNotes)){
    byId(choice).addEventListener('click',()=>{byId('dateMsg').textContent=dateNotes[choice]});
    if(byId(choice).getAttribute('aria-pressed')==='true')byId('dateMsg').textContent=dateNotes[choice];
@@ -73,5 +73,16 @@
      byId('view').click();
    });
    observer.observe(gift,{attributes:true,attributeFilter:['hidden']});
+ }
+ if(window.parent!==window && new URLSearchParams(location.search).has('inmap')){
+   document.addEventListener('click',event=>{
+     const link=event.target.closest('a');if(!link||link.origin!==location.origin||!link.pathname.endsWith('/trail/'))return;
+     event.preventDefault();parent.postMessage('nico-return-map',location.origin);
+   });
+   if(sessionStorage.getItem('nico-level')==='30'){
+     const starter=sessionStorage.getItem('nico-starter');
+     const choice=[...document.querySelectorAll('input[name=starter]')].find(input=>input.value===starter);
+     if(choice){choice.checked=true;byId('word').value='Nico';byId('gate').requestSubmit()}
+   }
  }
 })();
