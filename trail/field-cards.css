@@ -73,3 +73,21 @@ main>header .brand{min-width:0}#trainerSound,#openLog{white-space:nowrap;line-he
 @media(max-width:430px){main>header{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:5px}main>header .brand{gap:4px;font-size:clamp(16px,5vw,20px)}#trainerSound,#openLog{padding:6px 8px;font-size:13px}.mapfoot{column-gap:6px;justify-content:space-between}#padToggle{min-height:44px}.trailDock #envelope{gap:6px}}
 @media(max-width:359px){main>header .brand .portrait{width:25px;height:25px}.mapfoot .walkTip{display:none}}
 @media(display-mode:standalone){body{min-height:100svh}main{padding-top:max(8px,env(safe-area-inset-top));padding-bottom:max(12px,env(safe-area-inset-bottom))}dialog[open]{overscroll-behavior:contain}}
+
+/* One square centered in the artwork owns both the sprite and its target. */
+#enc:not(.caught) .habitat{container-type:size;display:flex;align-items:center;justify-content:center}
+#enc:not(.caught) #ring{position:relative;width:120px;height:120px;max-width:84%;max-height:84%;display:grid;grid-template: minmax(0,1fr) / minmax(0,1fr);place-items:center;isolation:isolate;flex:none;background:none}
+@supports(width:1cqh){#enc:not(.caught) #ring{width:min(84cqh,76cqw);height:min(84cqh,76cqw)}}
+#enc:not(.caught) #ring #critter{grid-area:1/1;width:82%;height:82%;max-width:100%;max-height:100%;object-fit:contain;transform:none;image-rendering:pixelated;filter:drop-shadow(0 3px 1px #09273370)}
+#enc:not(.caught) #ring:before{inset:0;box-sizing:border-box;z-index:1;pointer-events:none;border-width:2px}
+.fieldArt{display:flex;align-items:center;justify-content:center}
+.fieldArt img,.fieldArt canvas{flex:none;max-height:calc(100% - 12px);max-width:86%}
+#noteWords{font:400 clamp(20px,3.7vw,24px)/1.32 NicoHand,'Trebuchet MS',sans-serif;letter-spacing:.005em}
+#noteOrigin,#foldedTitle,.noteSpeaker b{font-weight:400;font-synthesis:none}
+#enc:not(.caught) #caughtCard:empty{display:none}
+@media(orientation:landscape) and (max-height:520px) and (min-width:600px){
+ #enc:not(.caught)[open]{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1fr);grid-template-rows:auto auto}
+ #enc:not(.caught) .habitat{grid-column:1;grid-row:1/3;min-height:164px;align-self:stretch}
+ #enc:not(.caught) .wildInfo{grid-column:2;grid-row:1;padding-right:40px}
+ #enc:not(.caught) .encActions{grid-column:2;grid-row:2}
+}

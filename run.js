@@ -22,7 +22,7 @@ function personalizeBirthdayLetter(letter){
   if(!letter)return;
   const paragraphs=[
     'Okay so I was going to frame that picture of us, and somehow you ended up with an entire Pokémon game lol. You only turn 30 once!!',
-    'I keep going back to our selfie at Mote. You’ve got your arm around me and the cutest smile. We went there on a date and now you WORK there with the manateeeees?? I’m so proud of you, Nico. Please be ready to tell me what they did today because I want all the details.',
+    'I keep going back to our selfie at Mote. You’ve got your arm around me and the cutest smile. We went there on a date and now you WORK there with the manateeeees?? I’m so proud of you, Nico. Be prepared to give daily manatee updates lol.',
     'I’m really happy I get to be your girl for this one. I want more beach dates at the tiki hut, more random Tuesdays hearing about your day, and another hibachi date. Last time I left hibachi without my purse 😂',
     'Cosmo accepted a few treats while I coded this whole thing and somehow we’re sharing credit. Happy 30th, handsome!! You get first pick of our next date. And yes, I owe you all 30 kisses. Come get one <3'
   ];
