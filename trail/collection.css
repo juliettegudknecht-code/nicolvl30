@@ -679,3 +679,13 @@ main > footer #installGame { color: #492b36 }
   #cosmoEncounter .pugControls { padding-bottom:max(18px,env(safe-area-inset-bottom)) }
   #cosmoEncounter .pugStatus { top:max(16px,env(safe-area-inset-top)) }
 }
+
+.trailDock .objective .trainerReminder {
+  grid-column: 1 / -1;
+  margin: 1px 0 3px;
+  padding: 3px 8px;
+  background: #fff0cb;
+  border-left: 3px solid #97502c;
+  color: #4a3043;
+  font: 600 15px/1.2 GameLabel,sans-serif;
+}
