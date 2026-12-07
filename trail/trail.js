@@ -156,7 +156,11 @@ get('openLog').onclick=()=>{
 };
 document.querySelectorAll('.close').forEach(b=>b.onclick=()=>b.closest('dialog').close());
 let callTimer;
-get('buddy').onclick=()=>{pikaCall(get('pikaLine'));clearTimeout(callTimer);callTimer=setTimeout(()=>get('pikaLine').textContent='',2200)};
+const pikaHint=get('pikaHint');
+let hintSeen=false;
+try{hintSeen=sessionStorage.getItem('nico-pika-hint')==='yes'}catch{}
+if(!hintSeen){pikaHint.hidden=false;setTimeout(()=>pikaHint.hidden=true,8500);try{sessionStorage.setItem('nico-pika-hint','yes')}catch{}}
+get('buddy').onclick=()=>{pikaHint.hidden=true;pikaCall(get('pikaLine'));clearTimeout(callTimer);callTimer=setTimeout(()=>get('pikaLine').textContent='',2200)};
 let installPrompt;
 window.addEventListener('beforeinstallprompt',event=>{event.preventDefault();installPrompt=event});
 get('installGame').onclick=async()=>{

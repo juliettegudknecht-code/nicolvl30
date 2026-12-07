@@ -1,4 +1,4 @@
-const cacheName = 'nico-bay-trail-v13';
+const cacheName = 'nico-bay-trail-v14';
 const home = new URL('./', self.registration.scope).href;
 self.addEventListener('install', event => {
   event.waitUntil(caches.open(cacheName).then(cache => cache.addAll([
