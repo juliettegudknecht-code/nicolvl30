@@ -147,16 +147,16 @@ function renderBinder(){
 }
 // The first unfinished note is the only stop that can advance the birthday trail.
 const notes=[
-  {key:'Squirtle',kind:'catch',from:'Tucked into Cosmo’s collar',riddle:'Our selfie spot has a pier, and your new coworkers come up for air. Who’s the little blue guy borrowing their dock?'},
-  {key:'Naruto',kind:'charm',from:'Under Squirtle’s shell',riddle:'Your favorite show made it all the way onto the pajamas I got you lol. Who’s waiting by the grill in orange?'},
-  {key:'Charmander',kind:'catch',from:'Tied to the ramen charm',riddle:'I walked out of our hibachi date without my purse. Who’s still there keeping the grill warm with his tail?'},
-  {key:'Frieren',kind:'charm',from:'Beside Charmander’s footprints',riddle:'Our first anime together, remember? Look for the girl with silver hair. If we let her pick the route, we might be here another thousand years lol.'},
-  {key:'Rayquaza',kind:'catch',from:'Folded around Frieren’s staff charm',riddle:'Remember our date at the tiki hut on the beach? Whose green tail is hanging off the roof?'},
-  {key:'letter',from:'Caught under a green scale',riddle:'All three are here. Somewhere on this map is a little envelope with your name in my handwriting. Who else would put a heart on the flap?'},
-  {key:'cosmo',from:'Slipped inside your letter',riddle:'Nico, check Cosmo’s mouth lol. Is that a bit of gold wrapper? Bet he’d trade it for a treat.'},
-  {key:'card',from:'Caught in the gold wrapper',riddle:'Cosmo gave it up! Gold on the outside, your face on the inside. What did I make for your thirtieth?'},
-  {key:'date',from:'Tucked behind your card',riddle:'I tucked two birthday gifts behind our card!! On December 24 you get to pick our next date AND where we take a trip together. Key West maybe?? 🌴'},
-  {key:'done',from:'One last scrap of paper',riddle:'You found everything, Nico. Now come tell me about our date and our trip and collect the first of those 30 kisses. ♡ Juliette'}
+  {key:'Squirtle',kind:'catch',from:'Tucked into Cosmo’s collar',riddle:'Nico, start at our selfie pier at Mote. Look for a little blue shell by the manatees.'},
+  {key:'Naruto',kind:'charm',from:'Under Squirtle’s shell',riddle:'Head to the hibachi grill. See anyone in orange who matches those anime pajamas I got you?'},
+  {key:'Charmander',kind:'catch',from:'Tied to the ramen charm',riddle:'Stay by the grill, handsome. I left my purse there, but somebody else left tiny fiery footprints lol.'},
+  {key:'Frieren',kind:'charm',from:'Beside Charmander’s footprints',riddle:'Look for silver hair on the path. Remember the first anime we watched together? That’s your girl.'},
+  {key:'Rayquaza',kind:'catch',from:'Folded around Frieren’s staff charm',riddle:'Meet me at our beach-date tiki hut. Look up! That green tail hanging off the roof is your next catch.'},
+  {key:'letter',from:'Caught under a green scale',riddle:'You caught all three! Open the envelope marked “For Nico.” You know my handwriting. ♡'},
+  {key:'cosmo',from:'Slipped inside your letter',riddle:'Nico, check Cosmo’s mouth lol. Try offering him a treat for that gold wrapper.'},
+  {key:'card',from:'Caught in the gold wrapper',riddle:'Open the gold wrapper, birthday boy. I put someone very handsome on the card inside.'},
+  {key:'date',from:'Tucked behind your card',riddle:'Peek behind our card on December 24. You pick our next date AND our trip. Key West maybe?? 🌴'},
+  {key:'done',from:'One last scrap of paper',riddle:'Come tell me where we’re going, Nico. You’ve still got 30 birthday kisses to collect. ♡'}
 ];
 let charms=new Set();
 try{charms=new Set(JSON.parse(sessionStorage.getItem('nico-charms')||'[]'))}catch{}
@@ -202,7 +202,7 @@ function showNote(){
   const scenes=['81% 17%','28% 54%','38% 48%','52% 34%','16% 68%','62% 30%','36% 66%','73% 32%','18% 64%','44% 55%'];
   sheet.style.setProperty('--view',scenes[index]);
   get('noteKind').textContent=note.kind==='charm'?'Pokémon Tool':note.kind==='catch'?'Supporter':note.key==='done'?'Special Illustration':'Item';
-  get('noteNumber').textContent=note.key==='done'?'Birthday Bay  ★  010 / 009':'Birthday Bay  •  '+String(index+1).padStart(3,'0')+' / 009';
+  get('noteNumber').textContent=note.key==='done'?'Bonus tip':'Tip '+(index+1)+' of 9';
   stampNote(note);get('noteOrigin').textContent=note.from;
   get('noteWords').textContent=note.riddle;
   get('followClue').textContent=note.key==='done'?'Back to the bay':'Follow this clue';
@@ -244,8 +244,8 @@ function surpriseProgress(){
     punch.classList.toggle('earned',i<count);
   });
   const noteLabel=note.key==='done'?'P.S.':'Note '+(count+1)+' of 9';
-  get('noteTag').textContent='From Juliette';
-  get('nextClue').setAttribute('aria-label','Open Juliette’s chest. '+noteLabel+'. '+note.from);
+  get('noteTag').textContent='Juliette’s trainer tip';
+  get('nextClue').setAttribute('aria-label','Read Juliette’s trainer tip. '+noteLabel+'. '+note.from);
   get('foldedTitle').textContent=note.from;
   get('dateNav').textContent=note.key==='done'?'Our plans ♡':'Birthday gifts';
 
@@ -555,7 +555,7 @@ document.addEventListener('DOMContentLoaded',async ()=>{
     const decoded=map.decode ? map.decode().catch(()=>{}) : Promise.resolve();
     await Promise.race([decoded,delay(4000)]);
     const tapped=new Promise(resolve=>enter.addEventListener('click',resolve,{once:true}));
-    enter.textContent=returning?'Continue adventure':'Start adventure';
+    enter.textContent=returning?'Continue adventure':'Unwrap my gift';
     enter.disabled=false;
     await tapped;
     welcome.remove();
