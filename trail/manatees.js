@@ -14,9 +14,22 @@
    }));
  }
  const by=id=>document.getElementById(id), pod=by('manatees'),dialog=by('manateeView');
- pod.querySelectorAll('canvas').forEach(draw);draw(by('manateePortrait'));
- let seen=false;try{seen=sessionStorage.getItem('nico-manatee')==='seen'}catch{}
- function update(){by('logManatee').textContent=seen?'Back to the bay':'Log sighting';if(seen)by('sightings').textContent='Mote Aquarium: a manatee and her calf'}
- pod.onclick=()=>{update();dialog.showModal()};
- by('logManatee').onclick=()=>{seen=true;try{sessionStorage.setItem('nico-manatee','seen')}catch{}update();dialog.close()};update();
+ const revisit=by('revisitManatees'),action=by('logManatee');
+ [...pod.querySelectorAll('canvas'),by('manateePortrait'),by('manateeCalf'),revisit.querySelector('canvas')].forEach(draw);
+ let seen=false;
+ try{seen=sessionStorage.getItem('nico-manatee')==='seen'}catch{}
+ revisit.hidden=!seen;
+ function openSighting(fromDex){
+   action.textContent=fromDex?'Back to Field Dex':seen?'Back to the bay':'Log sighting';
+   if(!dialog.open)dialog.showModal();
+ }
+ pod.onclick=()=>openSighting(false);
+ revisit.onclick=()=>openSighting(true);
+ action.onclick=()=>{
+   if(!seen){
+     seen=true;revisit.hidden=false;
+     try{sessionStorage.setItem('nico-manatee','seen')}catch{}
+   }
+   dialog.close();
+ };
 })();

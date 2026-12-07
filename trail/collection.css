@@ -97,3 +97,12 @@
   .welcomePhotos:after,.shinyEdition .foilFace:has(.foilPrint:not([hidden])):before{animation:foilTwinkle 3.8s ease-in-out infinite alternate}
   @keyframes foilTwinkle{from{opacity:.5;transform:scale(.78)}to{opacity:1;transform:scale(1.07)}}
 }
+
+#sightings:has(#revisitManatees[hidden]){display:none}
+#dexScreen #sightings{padding:0}
+#revisitManatees{display:flex;align-items:center;gap:9px;min-height:54px;width:100%;padding:6px 3px;border:0;background:transparent;color:#244435;text-align:left;font:600 18px GameLabel,sans-serif}
+#revisitManatees[hidden]{display:none}
+#revisitManatees canvas{width:42px;image-rendering:pixelated}#revisitManatees small{display:block;color:#3c5449;font:500 13px system-ui,sans-serif}
+#revisitManatees b{margin-left:auto;padding-right:7px}#revisitManatees:focus-visible{outline:2px solid #804120}
+.manateePair{display:flex;justify-content:center;align-items:flex-end;gap:3px;margin:12px auto;background:linear-gradient(#c6eee1,#76babd);border-radius:12px;padding:14px}
+.manateePair #manateePortrait{margin:0;width:min(54%,140px)}#manateeCalf{width:min(31%,76px);image-rendering:pixelated}
