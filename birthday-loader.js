@@ -13,6 +13,7 @@
     document.close();
     const sound=document.createElement('script');sound.src='./pika.js';document.head.append(sound);
     const music=document.createElement('script');music.src='./trainer-music.js';document.head.append(music);
+    const pad=document.createElement('script');pad.src='./controller.js';document.head.append(pad);
   } catch {
     document.getElementById('loading').textContent = 'The birthday pack could not load. Reconnect and try again.';
   }

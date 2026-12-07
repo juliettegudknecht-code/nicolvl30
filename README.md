@@ -6,13 +6,17 @@ A Christmas Eve birthday game for Nico, made by Juliette with a little help from
 
 ## Playing the trail
 
-1. Tap a creature on the map to start an encounter. Use arrows, WASD, the D-pad, or swipe to send Cosmo down a lane. He keeps moving and collects biscuits. Queue a direction before the junction to turn. Pikachu follows. Tap the buddies for the [Pikachu call on YouTube](https://www.youtube.com/watch?v=gF1FJRM8Wck). An offline voice fallback depends on browser speech support.
+1. Tap a creature on the map to start an encounter. Use arrows, WASD, the D-pad, or swipe to send Cosmo down a lane. He keeps moving and collects biscuits. Queue a direction before the junction to turn. Pikachu follows. Tap the buddies for the [Pikachu call on YouTube](https://www.youtube.com/watch?v=gF1FJRM8Wck). The recording plays in the game’s inline embed. Offline, Pikachu’s call appears as text.
 2. Flick upward in the encounter or select **Toss a treat** when the ring shrinks. Cosmo helps if your first two throws miss.
 3. Earn 100 XP for each new creature. Open the **Dex** to see who you’ve found. All three encounters add up to 300 XP.
 
 You can explore the stops in any order from the couch. The map uses illustrated locations and requires no GPS permission. The map and pack share progress during one playthrough. A fresh visit or refresh starts a new game, including the starter, Dex, XP, kisses, and card unlock.
 
 Open **For Nico** on the map to read Juliette’s birthday letter. Tap Juliette on the map to talk. Each first catch adds a personal memory to the Dex. Find Naruto by the hibachi spot and Frieren near the lookout to collect their two charms. Watch for a manatee and calf off Aquarium Pier and log their sighting in the Dex. Choose **Catch Cosmo** to follow him to the birthday pack.
+
+## Xbox-style controller
+
+Pair a Bluetooth Xbox controller with the device running the game. In a browser that exposes a standard gamepad, press a button to wake it. Move with the D-pad or left stick. A interacts or throws, B backs out, X opens the Dex, Y opens Juliette’s letter, and Menu opens the birthday pack. LB and RB cycle through available controls. A phone can mirror the game to a compatible TV.
 
 ## The birthday pack
 
@@ -26,7 +30,7 @@ Choose a starter, enter **Nico** as the trainer name, and use the Rare Candy to 
 | Phone browser | Tap the map and use the encounter controls beneath it in portrait. The map adapts when you rotate the phone. |
 | Installed web app | Open the trail and select **Install game**. On iPhone, open it in Safari and use **Share → Add to Home Screen**. The trail caches its map, creatures, and field guide for offline play after the initial online load. |
 
-The birthday pack has its own offline cache after the first online visit. The built-in trainer march plays offline and starts on the first interaction if the browser blocks autoplay. Use the music button to mute it. YouTube clips need a connection. The GitHub Pages edition is the playable preview. The native iPhone and TestFlight release comes after design approval.
+The birthday pack has its own offline cache after the first online visit. The official Indigo League opening and the recorded Pikachu call share one inline YouTube embed. Audio needs a connection. If the browser blocks autoplay, tap the game or the embedded play control. Use the music button to mute the theme. The GitHub Pages edition is the playable preview. The native iPhone and TestFlight release comes after design approval.
 
 ## Run locally
 

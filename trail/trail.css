@@ -85,3 +85,5 @@ header #openLog{background:#a6323e;border:2px solid #d16c6c;border-bottom-color:
 .objective{color:#ffe6a5;background:#282d3f;border-top:2px solid #c2984c;line-height:1.25}.mapfoot{font-size:11px}.mission{background:#f6f1db}.mission .primary{border-radius:3px;background:#224666;box-shadow:inset 0 1px 0 #5b83a0,0 2px 0 #172d42}
 #enc{border:3px solid #334361;border-radius:8px}#enc section{border-top:4px double #6c7680}#enc .primary{border-radius:3px;box-shadow:inset 0 1px #6289a3,0 2px #14283a}
 @media(max-width:359px){.mapfoot{font-size:9px}.signal:before{margin-right:4px}header #openLog{gap:4px;padding-left:6px;padding-right:6px}.dexLens{width:7px;height:7px}}
+.gameAudio{max-width:420px;margin:0 auto 12px}.gameAudio iframe{display:block;width:100%;height:200px;border:0;border-radius:5px}.gameAudio:empty{display:none}
+main>.gameAudio{grid-column:1/-1;width:min(100%,360px)}
