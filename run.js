@@ -5,6 +5,30 @@
  const internal=ref?.origin===root.origin && ref.pathname.startsWith(root.pathname);
  const nav=performance.getEntriesByType('navigation')[0]?.type;
  try{
+   const installed=matchMedia('(display-mode: standalone)').matches || navigator.standalone===true;
+   if(installed){
+     const key='birthday-bay-app-save';
+     if(!sessionStorage.getItem('nico-run')){
+       const save=JSON.parse(localStorage.getItem(key)||'{}');
+       for(const [name,value] of Object.entries(save)){
+         if(name.startsWith('nico-') && typeof value==='string')sessionStorage.setItem(name,value);
+       }
+       if(!sessionStorage.getItem('nico-run'))sessionStorage.setItem('nico-run',crypto.randomUUID());
+     }
+     function checkpoint(){
+       try{
+         const state={};
+         for(const name of Object.keys(sessionStorage)){
+           if(name.startsWith('nico-'))state[name]=sessionStorage.getItem(name);
+         }
+         localStorage.setItem(key,JSON.stringify(state));
+       }catch{}
+     }
+     document.addEventListener('visibilitychange',()=>{if(document.hidden)checkpoint()});
+     window.addEventListener('pagehide',checkpoint);
+     checkpoint();
+     return;
+   }
    if(new URLSearchParams(location.search).get('launch')==='map-v25' || !internal || nav==='reload' || !sessionStorage.getItem('nico-run')){
      for(const key of Object.keys(sessionStorage)){
        if(key.startsWith('nico-'))sessionStorage.removeItem(key);

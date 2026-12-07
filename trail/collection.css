@@ -1,0 +1,18 @@
+.foilCard{margin:auto;width:min(100%,330px,calc(51dvh + 1px));color:#26384c}
+.foilFace{aspect-ratio:5/7;position:relative;border-radius:12px;overflow:hidden;box-shadow:0 4px 12px #101c2c44}
+.foilPrint{width:100%;height:100%;display:block}
+.foilCard [hidden]{display:none}
+.foilBack{height:100%;box-sizing:border-box;background:linear-gradient(150deg,#fff8dc,#f5dfb9);border:6px double #bb9556;border-radius:12px;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding:8%;font:22px/1.22 NicoHand,cursive;overflow:auto}
+.foilBack img{width:42px;image-rendering:pixelated}.foilBack small{font:600 14px GameLabel,sans-serif;color:#825736}.foilBack p{margin:.5em 0}
+.foilTools{display:flex;gap:6px;margin:8px 0 0}.foilTools>*{flex:1;min-height:44px;display:grid;place-items:center;border-radius:7px;border:1px solid #496486;background:#24466b;color:white;font:600 15px GameLabel,sans-serif;text-decoration:none;text-align:center}
+#binderView{padding:32px 14px 12px;background:#e7edef;border:3px solid #375371;border-radius:12px;max-height:90dvh;overflow:auto}
+.binderShelf{margin:8px 0;padding:10px;background:#1d344a;border-radius:8px;color:#fff6d9}.binderShelf h3{display:flex;align-items:center;justify-content:space-between;margin:0 0 8px;font:700 18px GameLabel,sans-serif}.binderShelf h3 span{font-size:15px;color:#ffeea5}
+#binderGrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.binderTile{aspect-ratio:5/7;display:grid;place-items:center;overflow:hidden;border:1px solid #7794a5;background:repeating-linear-gradient(135deg,#354d63 0 7px,#30475b 7px 14px);color:#adc0cb;border-radius:6px;padding:0;font-size:28px}.binderTile img{width:100%;height:100%;object-fit:cover}
+#appDock{display:none}.installed body{overscroll-behavior:none}.installed main>footer{display:none}
+.installed #appDock{position:fixed;z-index:4;inset:auto 0 0;display:flex;justify-content:center;gap:6px;padding:5px max(12px,env(safe-area-inset-right)) max(5px,env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left));background:#213c57;border-top:2px solid #9bb3c7}
+#appDock button{min-width:80px;max-width:150px;flex:1;min-height:44px;border:0;background:transparent;color:#f2f4ed;display:grid;justify-items:center;align-content:center;gap:1px;font:600 14px GameLabel,sans-serif}
+#appDock button:first-child{background:#335574;border-radius:8px}#appDock i{font:22px/1 sans-serif;color:#ffdf8c}
+.installed body{padding-bottom:calc(58px + env(safe-area-inset-bottom))}
+@media(max-width:760px),(max-height:520px){.installed body>main{height:calc(100dvh - 58px - env(safe-area-inset-bottom));padding-bottom:2px}}
+@media(prefers-reduced-motion:no-preference){.foilFace{animation:dealCard .32s ease-out}@keyframes dealCard{from{transform:translateY(7px) rotate(-2deg);opacity:.35}to{transform:none;opacity:1}}}

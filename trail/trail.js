@@ -55,45 +55,52 @@ function drawCreature(canvas,stop){
   if(sprite.complete)draw();else sprite.addEventListener('load',draw,{once:true});
 }
 const cosmoCard={name:'Cosmo',type:'Normal',place:'Birthday Bay',keepsake:'Nico’s birthday pack'};
+const binderKey='birthday-bay-foil-binder';
+const collected=new Set(caught);
+try {
+  const saved=JSON.parse(localStorage.getItem(binderKey)||'[]');
+  if(Array.isArray(saved)) saved.forEach(name=>collected.add(name));
+}catch{}
+function cardFile(stop){return 'cards/'+stop.name.toLowerCase()+'.jpg'}
 function renderFieldCard(slot,stop,number){
+  collected.add(stop.name);
+  try{localStorage.setItem(binderKey,JSON.stringify([...collected]))}catch{}
   const card=get('fieldCardTemplate').content.firstElementChild.cloneNode(true);
-  card.dataset.species=stop.name.toLowerCase();
-  card.querySelector('.fieldName').textContent=stop.name;
-  card.querySelector('.fieldPlace').textContent=stop.place;
-  card.querySelector('.fieldType').textContent=stop.type;
-  card.querySelector('.fieldMemory strong').textContent=stop.keepsake;
-  card.querySelector('.fieldEdition span').textContent=String(number).padStart(3,'0')+'/004';
-  const art=card.querySelector('.fieldArt');
-  if(stop===cosmoCard){
-    const dog=new Image();dog.src='../cosmo.webp';dog.alt='Cosmo in his green vest';art.append(dog);
-    const move=document.createElement('span');move.className='pugMove';move.textContent='Treat Radar';art.append(move);
-  }else{
-    const canvas=document.createElement('canvas');canvas.setAttribute('aria-label',stop.name);
-    drawCreature(canvas,stop);art.append(canvas);
-  }
-  if(stop.name==='Squirtle'){
-    const memory=document.createElement('div');
-    memory.className='motePortrait';
-    memory.setAttribute('role','img');
-    memory.setAttribute('aria-label','Nico and Juliette’s aquarium selfie');
-    card.querySelector('.fieldMemory').append(memory);
-  }
-  const inscription=card.querySelector('.cardInscription');
-  inscription.querySelector('p').textContent=stop.note || 'Cosmo got his own Pokémon card before either of us lol. He’ll accept payment in treats.';
-  const turn=card.querySelector('.turnCard');
-  turn.onclick=()=>{
-    const back=inscription.hidden;
-    inscription.hidden=!back;
-    for(const face of card.querySelectorAll('.fieldHead,.fieldArt,.fieldStats,.fieldMemory')){
-      face.style.visibility=back?'hidden':'';
-    }
-    turn.textContent=back?'Back to front':'Turn card over';
-    turn.setAttribute('aria-pressed',String(back));
-    if(back && !matchMedia('(prefers-reduced-motion: reduce)').matches){
-      inscription.querySelector('img').animate([{transform:'translateY(0)'},{transform:'translateY(-7px) rotate(-8deg)'},{transform:'translateY(0)'}],{duration:340});
-    }
+  const art=card.querySelector('.foilPrint'),back=card.querySelector('.foilBack');
+  art.src=cardFile(stop);
+  art.alt=stop.name+' • '+stop.type+' • '+stop.place+' • gold birthday card '+number+' of 4';
+  back.querySelector('p').textContent=stop.note || 'Cosmo got his own Pokémon card before either of us lol. He’ll accept payment in treats.';
+  const flip=card.querySelector('.flip'),save=card.querySelector('.savePrint');
+  save.href=art.src;save.download='Birthday-Bay-'+stop.name+'.jpg';
+  if(navigator.canShare)save.onclick=async event=>{
+    event.preventDefault();
+    try{
+      const res=await fetch(art.src);
+      if(!res.ok)throw Error();
+      const file=new File([await res.blob()],save.download,{type:'image/jpeg'});
+      if(navigator.canShare({files:[file]})){await navigator.share({files:[file]});return}
+    }catch(error){if(error.name==='AbortError')return}
+    const download=document.createElement('a');download.href=save.href;download.download=save.download;download.click();
+  };
+  flip.onclick=()=>{
+    const showing=back.hidden;back.hidden=!showing;art.hidden=showing;
+    flip.setAttribute('aria-pressed',String(showing));flip.textContent=showing?'Show card front':'Read the back ♡';
   };
   slot.replaceChildren(card);
+}
+function renderBinder(){
+  const cards=[...stops,cosmoCard],grid=get('binderGrid');
+  grid.replaceChildren();get('binderCount').textContent=cards.filter(s=>collected.has(s.name)).length+' / 4';
+  cards.forEach((stop,i)=>{
+    const known=collected.has(stop.name),tile=document.createElement(known?'button':'span');
+    tile.className='binderTile';
+    if(known){
+      const img=new Image();img.src=cardFile(stop);img.alt='';
+      tile.append(img);tile.setAttribute('aria-label','Open collected '+stop.name+' card');
+      tile.onclick=()=>{renderFieldCard(get('binderSlot'),stop,i+1);get('binderView').showModal()};
+    }else{tile.textContent='◇';tile.setAttribute('aria-label','Uncollected card '+(i+1))}
+    grid.append(tile);
+  });
 }
 // The first unfinished note is the only stop that can advance the birthday trail.
 const notes=[
@@ -311,6 +318,7 @@ arena.addEventListener('pointerup',event=>{const r=get('ring').getBoundingClient
 arena.addEventListener('pointercancel',()=>{swipeStart=null});
 get('enc').addEventListener('close',()=>{cancelAnimationFrame(clock);resetThrow();swipeStart=null});
 get('openLog').onclick=()=>{
+  renderBinder();
   get('entries').replaceChildren();
   stops.forEach((s,i)=>{
     const known=caught.includes(s.name),row=document.createElement(known?'button':'div'),canvas=document.createElement('canvas'),details=document.createElement('div');
@@ -450,4 +458,14 @@ document.addEventListener('DOMContentLoaded',()=>{
     return;
   }
   openIntro();
+});
+
+const displayMode=matchMedia('(display-mode: standalone)');
+function syncShell(){document.documentElement.classList.toggle('installed',displayMode.matches||navigator.standalone===true)}
+syncShell();displayMode.addEventListener('change',syncShell);
+get('appDock').addEventListener('click',event=>{
+  const tab=event.target.closest('button')?.dataset.tab;
+  if(tab==='dex')get('openLog').click();
+  if(tab==='clue')get('nextClue').click();
+  if(tab==='map'){get('pins').querySelector('button')?.focus({preventScroll:true});document.querySelector('.atlas').scrollIntoView({block:'nearest'})}
 });
