@@ -49,8 +49,10 @@
 @media(pointer:coarse){.mapGames button,#takeCharm,#followClue,#trainerSound,#openLog,#pugNext{min-height:44px}}
 
 @font-face{font-family:PKMN Western;src:url('fonts/pkmn-western.woff2') format('woff2');font-weight:400;font-display:swap}
-.brand,.maphead h1,#openLog,#log h2,#species,#enc .encActions #throw,#cosmoEncounter .tossBiscuit,.mapGames button,#pugNext{font-family:'PKMN Western',BayPixel,monospace;font-weight:400;letter-spacing:0}
-.maphead h1{font-size:clamp(18px,2.2vw,26px);line-height:1.16}
+#openLog,#log h2,#species,#enc .encActions #throw,#cosmoEncounter .tossBiscuit,.mapGames button,#pugNext{font-family:'PKMN Western',BayPixel,monospace;font-weight:400;letter-spacing:0}
+.maphead h1{font:italic 700 clamp(23px,2.2vw,29px)/1.05 CardTitle,'Arial Narrow',sans-serif;letter-spacing:normal;word-spacing:normal;text-transform:none}
+main>header .brand{font:600 24px/1 GameLabel,'Arial Narrow',sans-serif;letter-spacing:normal;word-spacing:normal}
+main>header .brand small{font:600 13px/1 GameLabel,sans-serif;letter-spacing:.015em}
 .trailDock .mapGames button{font:400 14px/1.35 'PKMN Western',BayPixel,monospace}
 #enc .encActions #throw,#cosmoEncounter .tossBiscuit,#pugNext{font-size:17px;line-height:1.3}
 #openLog{font-size:15px}
@@ -70,7 +72,7 @@
 #pad [data-walk=left]{--turn:-135deg}#pad [data-walk=up]{--turn:-45deg}#pad [data-walk=down]{--turn:135deg}#pad [data-walk=right]{--turn:45deg}
 #pad button:active{background:#455b63}
 main>header .brand{min-width:0}#trainerSound,#openLog{white-space:nowrap;line-height:1.2}
-@media(max-width:430px){main>header{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:5px}main>header .brand{gap:4px;font-size:clamp(16px,5vw,20px)}#trainerSound,#openLog{padding:6px 8px;font-size:13px}.mapfoot{column-gap:6px;justify-content:space-between}#padToggle{min-height:44px}.trailDock #envelope{gap:6px}}
+@media(max-width:430px){main>header{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:5px}main>header .brand{gap:6px;font-size:22px}#trainerSound,#openLog{padding:6px 8px;font-size:13px}.mapfoot{column-gap:6px;justify-content:space-between}#padToggle{min-height:44px}.trailDock #envelope{gap:6px}}
 @media(max-width:359px){main>header .brand .portrait{width:25px;height:25px}.mapfoot .walkTip{display:none}}
 @media(display-mode:standalone){body{min-height:100svh}main{padding-top:max(8px,env(safe-area-inset-top));padding-bottom:max(12px,env(safe-area-inset-bottom))}dialog[open]{overscroll-behavior:contain}}
 
