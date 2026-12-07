@@ -11,6 +11,14 @@
      localStorage.setItem('birthday-bay-couple-card','yes');
    }
    const installed=matchMedia('(display-mode: standalone)').matches || navigator.standalone===true;
+   const visit=new URL(location.href);
+   const token=visit.searchParams.get('bayRefresh');
+   const refreshed=!!token && sessionStorage.getItem('bay-refresh-token')===token;
+   sessionStorage.removeItem('bay-refresh-token');
+   if(token){
+     visit.searchParams.delete('bayRefresh');
+     history.replaceState(history.state,'',visit);
+   }
    if(installed){
      const key='birthday-bay-app-save';
      if(!sessionStorage.getItem('nico-run')){
@@ -34,7 +42,7 @@
      checkpoint();
      return;
    }
-   if(new URLSearchParams(location.search).get('launch')==='map-v25' || !internal || nav==='reload' || !sessionStorage.getItem('nico-run')){
+   if(!refreshed && (new URLSearchParams(location.search).get('launch')==='map-v25' || !internal || nav==='reload' || !sessionStorage.getItem('nico-run'))){
      for(const key of Object.keys(sessionStorage)){
        if(key.startsWith('nico-'))sessionStorage.removeItem(key);
      }

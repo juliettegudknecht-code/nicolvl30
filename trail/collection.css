@@ -869,3 +869,7 @@ body > #log[open] {
   height: 28px;
   border-color: #ffd392;
 }
+
+.refreshControl { grid-column: 1 / -1; margin: 4px auto 0 }
+#refreshBay { min-height: 44px; padding: 5px 14px; background: transparent; border: 0; color: #613655; font: 600 17px GameLabel,sans-serif; text-decoration: underline; text-underline-offset: 3px }
+#refreshStatus { display: block; color: #5d4551; font: 14px/1.35 sans-serif }

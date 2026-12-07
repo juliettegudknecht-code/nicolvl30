@@ -1,9 +1,57 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Birthday Bay"><meta name="theme-color" content="#f29852"><title>Birthday Bay | Nico’s birthday adventure</title><link rel="icon" href="../cosmo-192.png"><link rel="apple-touch-icon" href="../cosmo-180.png"><link rel="manifest" href="app.webmanifest"><link rel="stylesheet" href="trail.css?v=33"><link rel="stylesheet" href="../letter.css?v=32"><link rel="stylesheet" href="../cosmo-catch.css?v=29"><link rel="stylesheet" href="field-cards.css?v=33"><link rel="stylesheet" href="story.css?v=48"><link rel="stylesheet" href="collection.css?v=27"><noscript><style>#bayWelcome{display:none}</style></noscript></head>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Birthday Bay"><meta name="theme-color" content="#f29852"><title>Birthday Bay | Nico’s birthday adventure</title><link rel="icon" href="../cosmo-192.png"><link rel="apple-touch-icon" href="../cosmo-180.png"><link rel="manifest" href="app.webmanifest"><link rel="stylesheet" href="trail.css?v=33"><link rel="stylesheet" href="../letter.css?v=32"><link rel="stylesheet" href="../cosmo-catch.css?v=29"><link rel="stylesheet" href="field-cards.css?v=33"><link rel="stylesheet" href="story.css?v=48"><link rel="stylesheet" href="collection.css?v=28"><noscript><style>#bayWelcome{display:none}</style></noscript></head>
 <body><div id="bayWelcome" aria-labelledby="welcomeTitle"><div class="welcomeInner"><div class="giftRibbon" aria-hidden="true"><i class="giftSeal"></i></div>
 <div class="welcomePhotos"><img class="welcomePhoto" src="mote-selfie.jpg" alt="Our aquarium selfie"><span aria-hidden="true">♥</span><div class="welcomeAnime" role="img" aria-label="Nico and Juliette in anime style"></div></div>
 <h2 id="welcomeTitle">Happy 30th, Nico!</h2><p id="welcomeLetter">I was going to frame our aquarium selfie. Then I thought, what if you could catch something at our favorite date spots? You make me so happy, Nico. Merry Christmas, handsome!! Your first clue is with Cosmo. ♡</p><b class="welcomeSignature">Juliette &amp; Cosmo 🧡</b>
-<button type="button" id="enterBay" disabled>Loading Birthday Bay…</button></div></div><main inert>
+<button type="button" id="enterBay" disabled>Loading Birthday Bay…</button>
+<div class="refreshControl"><button type="button" id="refreshBay">↻ Hard refresh</button><small id="refreshStatus" role="status">Keeps your progress and cards.</small></div>
+<script>
+document.getElementById('refreshBay').onclick = async function () {
+  const status = document.getElementById('refreshStatus');
+  const target = new URL(location.href);
+  const token = Date.now().toString();
+  target.searchParams.set('bayRefresh', token);
+  this.disabled = true;
+  status.textContent = 'Refreshing game files…';
+  const controller = new AbortController();
+  const timeout = setTimeout(() => controller.abort(), 60000);
+  try {
+    const page = await fetch(target, {cache: 'no-store', signal: controller.signal});
+    if (!page.ok) throw new Error();
+    const worker = navigator.serviceWorker?.controller;
+    if (worker && new URL(worker.scriptURL).pathname === new URL('./sw.js', location.href).pathname) {
+      await new Promise((resolve, reject) => {
+        const channel = new MessageChannel();
+        controller.signal.onabort = () => { channel.port1.close(); reject(new Error()); };
+        channel.port1.onmessage = event => {
+          channel.port1.close();
+          if (event.data === 'ready') resolve(); else reject(new Error());
+        };
+        worker.postMessage('refresh-birthday-bay', [channel.port2]);
+      });
+    }
+    else {
+      const html = new DOMParser().parseFromString(await page.text(), 'text/html');
+      const assets = [...html.querySelectorAll('script[src],link[rel="stylesheet"]')];
+      await Promise.all(assets.map(async element => {
+        const url = new URL(element.getAttribute('src') || element.getAttribute('href'), target);
+        if (url.origin !== location.origin) return;
+        const file = await fetch(url, {cache: 'reload', signal: controller.signal});
+        if (!file.ok) throw new Error();
+        await file.arrayBuffer();
+      }));
+    }
+    if (!this.isConnected) return;
+    sessionStorage.setItem('bay-refresh-token', token);
+    location.replace(target);
+  } catch {
+    status.textContent = 'Refresh didn’t finish. Check your connection and try again.';
+    this.disabled = false;
+  } finally {
+    clearTimeout(timeout);
+  }
+};
+</script></div></div><main inert>
 <header><a class="brand" href="./"><img class="portrait" data-portrait="Nico" hidden alt=""> Nico <small id="trainerLevel" aria-live="polite">Lv. 29</small></a><button id="trainerSound" aria-label="Mute trainer music">♫ Sound</button><button id="openLog"><i class="dexLens" aria-hidden="true"></i> Dex <b id="total">0/4</b></button></header>
 <section class="atlas" aria-label="Birthday Bay illustrated trail map">
 <div class="maphead"><h1>Birthday Bay</h1></div><span class="north" aria-hidden="true">N</span>
@@ -79,4 +127,4 @@
     <button class="primary" id="findNext">Unfold my clue ♡</button>
   </section>
 </dialog><dialog id="log" aria-labelledby="dexTitle"><div class="dexHeader"><h2 id="dexTitle">Field Dex</h2><button class="close" aria-label="Close Field Dex">×</button></div><section><button id="coupleFeature" type="button" hidden><img src="../Nico-Lv-30.png" alt=""><span><small>Special illustration rare</small><strong>Nico &amp; Juliette</strong><b>Open our birthday card ♡</b></span></button><button type="button" id="dexPlans">Birthday gifts · December 24 🌴</button><div class="binderShelf"><h3>Card binder <span id="binderCount"></span></h3><div id="binderGrid"></div></div><div id="dexScreen"><div id="entries"></div><div id="charms"></div><div id="sightings"><button type="button" id="revisitManatees" aria-haspopup="dialog" hidden><canvas width="32" height="18" aria-hidden="true"></canvas><span>A manatee and her calf<small>Mote Aquarium · View sighting</small></span><b aria-hidden="true">›</b></button></div></div><details class="restartGame"><summary>Restart adventure</summary><p>Start again with Cosmo’s first clue? Your trail progress resets. Your card binder stays yours!</p><button type="button" id="restartGame">Yes, start over</button></details></section></dialog>
-<script src="../run.js?v=68"></script><script src="../trainer-music.js?v=51"></script><script src="../pika.js?v=73"></script><script src="trail.js?v=75"></script><script src="../cosmo-catch.js?v=75"></script><script src="maze.js?v=37"></script><script src="cameos.js?v=28"></script><script src="manatees.js?v=56"></script><script src="../controller.js?v=25"></script><script src="duo-game.js?v=75"></script></body></html>
+<script src="../run.js?v=78"></script><script src="../trainer-music.js?v=51"></script><script src="../pika.js?v=73"></script><script src="trail.js?v=75"></script><script src="../cosmo-catch.js?v=75"></script><script src="maze.js?v=37"></script><script src="cameos.js?v=28"></script><script src="manatees.js?v=56"></script><script src="../controller.js?v=25"></script><script src="duo-game.js?v=75"></script></body></html>
