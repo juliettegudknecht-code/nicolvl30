@@ -1,16 +1,18 @@
 # Nico Lv. 30
 
-A Christmas Eve birthday game for Nico, made by Juliette with a little help from Cosmo. Explore an illustrated Florida bay, meet three creatures, and open a birthday pack made for one trainer.
+A Christmas Eve birthday game for Nico, made by Juliette with a little help from Cosmo. Explore an illustrated Florida bay, catch Squirtle, Charmander, and Pikachu, and open a birthday pack made for one trainer.
 
 **[Play Birthday Bay](https://juliettegudknecht-code.github.io/nicolvl30/trail/)** · **[Open the birthday pack](https://juliettegudknecht-code.github.io/nicolvl30/?pack=1)**
 
 ## Playing the trail
 
-1. Tap a creature on the map to start an encounter. Move Cosmo and Pikachu with the arrow keys or the on-screen D-pad. Tap them to hear Pikachu.
+1. Tap a creature on the map to start an encounter. Move Cosmo and Pikachu with the arrow keys or the on-screen D-pad. Tap the buddies for the [Pikachu call on YouTube](https://www.youtube.com/watch?v=gF1FJRM8Wck). An offline voice fallback depends on browser speech support.
 2. Flick upward in the encounter or select **Toss a treat** when the ring shrinks. Cosmo helps if your first two throws miss.
-3. Earn 100 XP for each new creature. Open the **Field guide** to see who you’ve found. All three encounters add up to 300 XP.
+3. Earn 100 XP for each new creature. Open the **Dex** to see who you’ve found. All three encounters add up to 300 XP.
 
 You can explore the stops in any order from the couch. The map uses illustrated locations and requires no GPS permission. Your field guide saves in the current browser on the current device.
+
+Tap Juliette on the map to talk. Each first catch adds a personal memory to the Dex. Choose **Catch Cosmo** to follow him to the birthday pack.
 
 ## The birthday pack
 

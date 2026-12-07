@@ -37,4 +37,14 @@
  };
  dialog.querySelector('.leaveCatch').onclick=()=>dialog.close();
  dialog.addEventListener('close',()=>cancelAnimationFrame(frame));
+
+ if(new URLSearchParams(location.search).get('chase')==='1'){
+   const gift=byId('gift');
+   const observer=new MutationObserver(()=>{
+     if(gift.hidden)return;
+     observer.disconnect();
+     byId('view').click();
+   });
+   observer.observe(gift,{attributes:true,attributeFilter:['hidden']});
+ }
 })();

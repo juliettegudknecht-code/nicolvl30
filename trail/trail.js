@@ -1,23 +1,101 @@
 'use strict';
 if (['#party','#quests','#dates','#card'].includes(location.hash)) location.replace('../'+location.hash);
 const stops = [
-  {place:'Aquarium Pier',name:'Tidefin',type:'Tide',x:79,y:37,color:'#419fa7',clue:'A fin just surfaced by your aquarium selfie spot.',rows:['       aa    ','   bb aaaa   ','  bbbbaaa  bb',' baacbaaaa bb',' baaabaaaaabb','  baaaaaaabb ','   bbbbab  bb','       aa    ']},
-  {place:'Hibachi Corner',name:'Emberkit',type:'Ember',x:33,y:51,color:'#dc8151',clue:'Cosmo caught a smoky scent by the hibachi grill.',rows:['  b   b      ','  babab    a ',' baaaaab  aa ',' bacacabb aba','  baaabaaaab ','   baaaaaab  ','   babbab    ','   bb  bb    ']},
-  {place:'Palm Lookout',name:'Palmling',type:'Grove',x:20,y:81,color:'#78ac60',clue:'That sprout by the palms just took a step.',rows:['   aa   aa   ','    aa aa    ','     bbb     ','    aaaaab   ','   aacacabb  ','  baaaaaaab  ','   baaaaab   ','    bb bb    ']}
+  {
+    "name": "Squirtle",
+    "legacy": "Tidefin",
+    "type": "Water",
+    "place": "Aquarium Pier",
+    "x": 79,
+    "y": 37,
+    "clue": "Nico, same selfie pose?",
+    "note": "Your arm around me, both of us smiling. Still my favorite aquarium picture.",
+    "keepsake": "Aquarium selfie",
+    "rows": [
+      "     kkkkk",
+      "    kccccck",
+      "   kccwkkcck",
+      "   kccckccck",
+      "    kccccck",
+      "     kccck",
+      "   kclllllbk",
+      "  kcllllllbbk",
+      "   kllbllbbbk",
+      "   kcllllbbbk  kkk",
+      "    kccclbbk  kcck",
+      "    kccccckkkccck",
+      "    kcck kccccck",
+      "    kkk   kkkk"
+    ]
+  },
+  {
+    "name": "Charmander",
+    "legacy": "Emberkit",
+    "type": "Fire",
+    "place": "Hibachi Corner",
+    "x": 33,
+    "y": 51,
+    "clue": "Save me the seat next to you.",
+    "note": "Hibachi night again? You get first pick, birthday boy.",
+    "keepsake": "Table for two",
+    "rows": [
+      "     kkkkk",
+      "    koooook",
+      "   koowkoook",
+      "   koookoook",
+      "   kooooollk",
+      "    kooollk",
+      "     koook     y",
+      "    koollok   yoy",
+      "   koolllook  ryr",
+      "   koollllok  oor",
+      "    koollokk ook",
+      "    kooooookook",
+      "    kook koook",
+      "   kllk  kllk"
+    ]
+  },
+  {
+    "name": "Pikachu",
+    "legacy": "Palmling",
+    "type": "Electric",
+    "place": "Palm Lookout",
+    "x": 20,
+    "y": 81,
+    "clue": "Cosmo called shotgun. Again.",
+    "note": "His birthday contribution was accepting treats. Somehow we’re sharing credit.",
+    "keepsake": "Cosmo’s biscuit",
+    "rows": [
+      "  kk       kk",
+      "  kyk     kyk",
+      "   kyk   kyk",
+      "   kyyyyyyk",
+      "  kyyyyyyyyk",
+      "  kykkyykkyk",
+      "  kryybyyyrk",
+      "   kyyyyyyk    yy",
+      "    kyyyyk   yyby",
+      "   kyyyyyyk  yby",
+      "  kyyyyyyyyk by",
+      "   kyyyyyykbb",
+      "   kyykkyyk",
+      "   kkk  kkk"
+    ]
+  }
 ];
 const get=id=>document.getElementById(id);
 let caught=[];
 try {
   const saved=JSON.parse(localStorage.getItem('nico-bay-guide') || '[]');
-  if(Array.isArray(saved)) caught=stops.filter(s=>saved.includes(s.name)).map(s=>s.name);
+  if(Array.isArray(saved)) caught=stops.filter(s=>(saved.includes(s.name)||saved.includes(s.legacy))).map(s=>s.name);
 } catch {}
 let active=Math.max(0,stops.findIndex(s=>!caught.includes(s.name)));
 let clock=0, started=0, finished=false, attempts=0;
 function drawCreature(canvas,stop){
   const c=canvas.getContext('2d');c.clearRect(0,0,canvas.width,canvas.height);
-  const colors={a:stop.color,b:'#314d49',c:'#fff6ce'};
+  const colors={k:'#332f43',y:'#f7c83f',b:'#a86a37',r:'#e6644a',o:'#ed9254',c:'#7bbcca',l:'#ffdfa1',w:'#fffaf0'};
   stop.rows.forEach((row,y)=>Array.from(row).forEach((pixel,x)=>{
-    if(colors[pixel]){c.fillStyle=colors[pixel];c.fillRect(x+4,y+5,1,1)}
+    if(colors[pixel]){c.fillStyle=colors[pixel];c.fillRect(x+2,y+1,1,1)}
   }));
 }
 function select(i){
@@ -27,7 +105,7 @@ function select(i){
   });
   standAt(s.x-12,s.y+5);
   get('place').textContent=s.place;
-  get('hint').textContent=found?s.name+' is in your field guide. You can visit again.':s.clue;
+  get('hint').textContent=found?'Caught '+s.name+' · '+s.keepsake:s.clue;
   document.querySelector('.mission').dataset.element=s.type.toLowerCase();get('visit').textContent=found?'Visit '+s.name:'Encounter ▸';
   get('xp').textContent=caught.length*100+' XP';get('total').textContent=caught.length+'/3';
 }
@@ -43,7 +121,7 @@ function animate(now){
 }
 get('visit').onclick=()=>{
   const s=stops[active];finished=false;attempts=0;
-  get('enc').dataset.element=s.type.toLowerCase();drawCreature(get('critter'),s);get('speciesType').textContent=s.type.toUpperCase()+' · WILD ENCOUNTER';get('species').textContent=s.name;
+  get('enc').dataset.element=({Water:'tide',Fire:'ember',Electric:'grove'})[s.type];drawCreature(get('critter'),s);get('speciesType').textContent='WILD '+s.type.toUpperCase()+' TYPE';get('species').textContent=s.name;
   get('result').textContent='Flick up to throw.';get('throw').textContent='Toss a treat';
   get('enc').showModal();started=performance.now();animate(started);
 };
@@ -57,7 +135,7 @@ get('throw').onclick=()=>{
   finished=true;cancelAnimationFrame(clock);
   const first=!caught.includes(s.name);
   if(first){caught.push(s.name);try{localStorage.setItem('nico-bay-guide',JSON.stringify(caught))}catch{}}
-  get('result').textContent=first?(caught.length===3?'Trail complete! All three birthday creatures are in your field guide.':s.name+' joined your field guide!')+' +100 XP':s.name+' remembered you and came right over.';
+  get('result').textContent=first?'Caught '+s.name+'! +100 XP · '+s.keepsake:'Hey, '+s.name+'!';
   get('throw').textContent=caught.length===3?'Return to the bay':'Next trail stop →';select(active);
 };
 let swipeStart=null;
@@ -72,7 +150,7 @@ get('openLog').onclick=()=>{
     const known=caught.includes(s.name),row=document.createElement('div'),canvas=document.createElement('canvas'),details=document.createElement('div');
     row.className='entry';canvas.width=22;canvas.height=18;canvas.className='specimen'+(known?'':' unknown');drawCreature(canvas,s);
     const title=document.createElement('strong'),where=document.createElement('span');
-    title.textContent=known?s.name:'Unknown creature';where.textContent='0'+(i+1)+' · '+s.place;
+    title.textContent=known?s.name:'Unknown creature';where.textContent=known?s.keepsake+' — '+s.note:s.place;
     details.append(title,where);row.append(canvas,details);get('entries').append(row);
   });get('log').showModal();
 };
@@ -102,3 +180,24 @@ get('installGame').onclick=async()=>{
 };
 select(active);
 if('serviceWorker' in navigator && location.protocol==='https:')navigator.serviceWorker.register('./sw.js').catch(()=>{});
+
+const lines=['Nico! Cosmo ran off with your birthday card. He’ll do anything for a biscuit.','That aquarium selfie? My favorite part is your smile.','P.S. A pug lick doesn’t count toward your 30 kisses.'];
+let line=0;
+get('talk').onclick=()=>{get('speech').textContent=lines[line];line=(line+1)%lines.length;get('conversation').showModal()};
+get('conversation').querySelector('.close').onclick=()=>get('conversation').close();
+get('reply').onclick=()=>get('conversation').close();
+async function loadTrainerPortraits(){
+  try{
+    const response=await fetch('../birthday-template.txt');
+    if(!response.ok)return;
+    const template=document.createElement('template');template.innerHTML=await response.text();
+    for(const name of ['Nico','Juliette']){
+      const source=template.content.querySelector('img.crewface[alt="'+name+'"]')?.getAttribute('src');
+      if(source?.startsWith('data:image/webp;base64,')){
+        document.querySelectorAll('[data-portrait="'+name+'"]').forEach(image=>{image.src=source;image.hidden=false});
+      }
+    }
+  }catch{}
+}
+loadTrainerPortraits();
+try{if(localStorage.getItem('nico-cosmo-caught')==='yes'){document.querySelector('.gift strong').textContent='My card';document.querySelector('.objective').textContent='Caught Cosmo! Birthday card unlocked.'}}catch{}
