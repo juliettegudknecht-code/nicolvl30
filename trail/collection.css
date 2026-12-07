@@ -463,3 +463,48 @@ body:has(#enc[open]:not(.caught)) { overflow: hidden; overscroll-behavior: none 
   }
   #enc:not(.caught) #ring::before { border-color: Highlight }
 }
+
+#questHelp {
+  width: min(92vw, 420px);
+  max-height: 90dvh;
+  padding: 0;
+  overflow-y: auto;
+  border: 2px solid #b75c2b;
+  border-radius: 18px;
+  background: #ffb26c;
+  color: #382636;
+  box-shadow: 0 12px 40px #261c3870;
+}
+#questHelp::backdrop { background: #211c37a3 }
+#questHelp .clueHeading {
+  display: flex; align-items: center; gap: 12px; padding: 20px 62px 18px 18px;
+  background: radial-gradient(circle at 80% 18%,#ffe9a1 0 2px,transparent 3px), linear-gradient(115deg,#ffba68,#ff9858 70%,#fdab56);
+  border-bottom: 2px solid #b96531;
+}
+.surpriseBall {
+  flex: 0 0 34px; height: 34px; border: 2px solid #633849; border-radius: 50%;
+  background: radial-gradient(circle,#fff7dc 0 14%,#633849 15% 23%,transparent 25%),linear-gradient(#dc6747 0 44%,#633849 45% 55%,#ffefc6 56%);
+  box-shadow: 0 0 0 2px #ffe4a7, 0 3px 0 #ab6034;
+}
+#questHelp h2 { margin: 2px 0 0; color: #412338; font: 700 clamp(24px,6vw,32px)/1.12 CardTitle,Georgia,serif }
+#questHelp .close {
+  top: 10px; right: 10px; width: 44px; height: 44px;
+  background: #4e304e; color: #fff8ed; border: 1px solid #cbacbe;
+  border-radius: 50%; font: 24px/1 sans-serif;
+}
+#questHelp .clueMessage { padding: 16px 20px 20px; background: linear-gradient(155deg,#ffd09a,#ffad69) }
+.clueSender { display: flex; align-items: center; gap: 8px; color: #583552; font: 600 19px/1.2 GameLabel,sans-serif }
+.clueSender .portrait { width: 34px; height: 34px; object-fit: cover; border-radius: 50%; border: 2px solid #9c7257 }
+#questHelpText {
+  position: relative; margin: 9px 0 15px; padding: 12px 14px; color: #382636;
+  border: 1px solid #a27788; border-radius: 4px 16px 16px;
+  background: #fffdfa; font: 400 22px/1.28 NicoHand,sans-serif;
+}
+#questHelpText::before {
+  content: ""; position: absolute; width: 8px; height: 8px; top: -5px; left: 12px;
+  background: inherit; border-top: 1px solid #a27788; border-left: 1px solid #a27788; transform: rotate(45deg);
+}
+#questHelp #findNext {
+  width: 100%; min-height: 46px; background: #583357; color: #fff8ed;
+  border: 1px solid #47253f; box-shadow: 0 3px 0 #64374a; border-radius: 12px; font: 600 18px/1.25 GameLabel,sans-serif;
+}
