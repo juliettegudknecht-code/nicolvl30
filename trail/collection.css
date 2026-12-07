@@ -863,3 +863,9 @@ body > #log[open] {
     padding: 5px 2px;
   }
 }
+
+#appDock [data-tab="clue"] .portrait {
+  width: 28px;
+  height: 28px;
+  border-color: #ffd392;
+}
