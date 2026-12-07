@@ -508,3 +508,6 @@ body:has(#enc[open]:not(.caught)) { overflow: hidden; overscroll-behavior: none 
   width: 100%; min-height: 46px; background: #583357; color: #fff8ed;
   border: 1px solid #47253f; box-shadow: 0 3px 0 #64374a; border-radius: 12px; font: 600 18px/1.25 GameLabel,sans-serif;
 }
+
+/* Recede the painted bay behind the full-color map markers. */
+.terrain #map { filter: brightness(.81) saturate(.80) sepia(.11) }
