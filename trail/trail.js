@@ -136,6 +136,7 @@ function renderBinder(){
   cards.forEach((stop,i)=>{
     const known=collected.has(stop.name),tile=document.createElement(known?'button':'span');
     tile.className='binderTile';
+    if(known && shinyCards.has(stop.name))tile.classList.add('shinyPocket');
     if(known){
       const img=new Image();img.src=cardFile(stop,shinyCards.has(stop.name));img.alt='';
       tile.append(img);tile.setAttribute('aria-label','Open collected '+stop.name+' card');

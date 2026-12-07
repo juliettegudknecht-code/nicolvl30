@@ -108,3 +108,13 @@
 .manateePair #manateePortrait{margin:0;width:min(54%,140px)}#manateeCalf{width:min(31%,76px);image-rendering:pixelated}
 
 .terrain .shinyPin:before{content:"✦";position:absolute;z-index:2;left:-5px;top:-6px;font:700 16px/1 Georgia,serif;color:#ffda72;text-shadow:1px 1px #513520,-1px -1px #513520;pointer-events:none}
+
+/* Amethyst accents mark the shiny edition; orange still marks the main actions. */
+.welcomePhotos:before,.binderTile.shinyPocket:after{content:"✦";pointer-events:none;position:absolute;color:#e1b9ff;text-shadow:0 1px 1px #482958,-1px 0 #6b4182,1px 0 #6b4182;line-height:1}
+.welcomePhotos:before{bottom:-8px;left:5%;font-size:22px;z-index:1}
+.binderTile.shinyPocket{position:relative;border-color:#d5a6f5;box-shadow:0 0 0 1px #a778bb}
+.binderTile.shinyPocket:after{right:3px;top:3px;font-size:15px}
+.shinyEdition .editionSwitch{background:linear-gradient(110deg,#eedaf9,#fce6c5);border-color:#976ba5;color:#472b53}
+.terrain .shinyPin:before{color:#e1b9ff;text-shadow:1px 1px #3c2649,-1px -1px #563768}
+.shinyEdition .foilFace:has(.foilPrint:not([hidden])):before{filter:drop-shadow(8px 9px 0 #d3acffb8)}
+@media(prefers-reduced-motion:no-preference){.welcomePhotos:before{animation:foilTwinkle 3.2s .5s ease-in-out infinite alternate}}
