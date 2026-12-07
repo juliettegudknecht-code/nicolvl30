@@ -213,3 +213,5 @@ main>footer{grid-column:1/-1;padding:0}
 @media(max-height:520px) and (orientation:landscape){
  .terrain{--buddy-half:23px}#buddy{width:46px;height:46px}.pin span{font-size:9px}
 }
+
+.themeAudio{grid-column:1/-1;min-width:0}.themeAudio iframe{display:block;width:100%;height:80px;border:0;border-radius:6px}.themeAudio:has(>div:empty){display:none}

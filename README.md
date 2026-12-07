@@ -30,7 +30,7 @@ The map opens Party, Quests and Dates directly. The birthday pack opens on the m
 | Phone browser | Tap the map and use the encounter controls beneath it in portrait. The map adapts when you rotate the phone. |
 | Installed web app | Open the trail and select **Install game**. On iPhone, open it in Safari and use **Share → Add to Home Screen**. The trail caches its map, creatures, and field guide for offline play after the initial online load. |
 
-The first online trail visit also prepares the birthday pack for offline play. Music is optional. **♫ Theme** opens the original album track in a compact Spotify audio control. The theme uses the internet. The bundled [partner Pikachu cry](https://play.pokemonshowdown.com/audio/cries/pikachu-starter.mp3) plays directly on a tap and is cached for offline play.
+The first online trail visit also prepares the birthday pack for offline play. The Pokémon Theme requests playback when the map opens and retries on the first game input if the browser blocks autoplay. **♫ Pause** stops it. The compact Spotify control stays in the trail menu and requires internet. The bundled [partner Pikachu cry](https://play.pokemonshowdown.com/audio/cries/pikachu-starter.mp3) plays directly on a tap and is cached for offline play.
 
 ## Run locally
 

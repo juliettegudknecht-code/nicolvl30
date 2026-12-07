@@ -1,29 +1,64 @@
-// The official album track and the optional Pikachu clip stay outside the map.
-(() => {
- const button=document.getElementById('trainerSound');if(!button)return;
- const legacy=document.getElementById('music');if(legacy)legacy.hidden=true;
- const dock=document.createElement('section');
- dock.className='soundStrip';dock.hidden=true;dock.setAttribute('aria-label','Game audio');
- const close=document.createElement('button');close.type='button';close.textContent='Close sound';
- const frame=document.createElement('iframe');
- frame.allow='autoplay; encrypted-media';frame.referrerPolicy='strict-origin-when-cross-origin';
- const home=document.querySelector('main');home.append(dock);
- let playing='';
- function stop(){
-   frame.remove();frame.removeAttribute('src');dock.hidden=true;playing='';
-   button.setAttribute('aria-expanded','false');home.append(dock);
- }
- function playTheme(){
-   const scene=document.querySelector('#cosmoEncounter[open]');
-   (scene||home).append(dock);dock.hidden=false;dock.replaceChildren(close);
-   if(!navigator.onLine){dock.append('Audio needs an internet connection.');return}
-   playing='theme';frame.title='Pokémon Theme · audio track';
-   frame.src='https://open.spotify.com/embed/track/3mNH9BXFcNElEFbgKqmq1J';
-   frame.height='80';dock.append(frame);
-   button.setAttribute('aria-expanded','true');
- }
- close.onclick=stop;button.textContent='♫ Theme';button.setAttribute('aria-label','Pokémon theme audio');button.setAttribute('aria-expanded','false');
- button.onclick=()=>{if(playing==='theme'&&!dock.hidden)stop();else{playTheme();dock.scrollIntoView({block:'nearest'})}};
- document.getElementById('cosmoEncounter')?.addEventListener('close',stop);
- window.addEventListener('pagehide',stop);
+// One audio controller belongs to the map for the whole birthday trail.
+(()=>{
+  const button=document.getElementById('trainerSound');
+  if(!button)return;
+  const dock=document.createElement('div');
+  dock.className='themeAudio';dock.setAttribute('aria-label','Pokémon Theme soundtrack');
+  const mount=document.createElement('div');dock.append(mount);
+  document.querySelector('.trailDock').append(dock);
+  let controller,ready=false,wanted=true,playing=false,started=false,lastAttempt=-Infinity,loading=false;
+  function label(){
+    button.textContent=playing?'♫ Pause':'♫ Theme';
+    button.setAttribute('aria-label',playing?'Pause Pokémon Theme':'Play Pokémon Theme');
+    button.setAttribute('aria-pressed',String(playing));
+  }
+  function start(force=false){
+    if(!ready||!wanted||document.hidden||!navigator.onLine||playing)return;
+    if(!force&&performance.now()-lastAttempt<650)return;
+    lastAttempt=performance.now();controller.play();
+  }
+  function load(){
+    if(loading||!navigator.onLine)return;
+    loading=true;dock.hidden=false;
+    window.onSpotifyIframeApiReady=api=>{
+      api.createController(mount,{uri:'spotify:track:3mNH9BXFcNElEFbgKqmq1J',width:'100%',height:80},player=>{
+        controller=player;
+        player.addListener('ready',()=>{ready=true;start(true)});
+        player.addListener('playback_started',()=>{playing=true;started=true;label()});
+        player.addListener('playback_update',event=>{
+          const data=event.data;
+          if(!data)return;
+          playing=!data.isPaused&&!data.isBuffering;
+          if(playing)started=true;
+          label();
+        });
+      });
+    };
+    const api=document.createElement('script');api.async=true;api.src='https://open.spotify.com/embed/iframe-api/v1';
+    api.onerror=()=>{loading=false;api.remove();dock.hidden=true};
+    document.head.append(api);
+  }
+  // A fresh tap or key can release the autoplay restriction without leaving the game.
+  function firstGesture(event){
+    if(!event.isTrusted||started||event.target.closest?.('#trainerSound'))return;
+    if(!loading)load();
+    start(true);
+  }
+  document.addEventListener('click',firstGesture,true);
+  document.addEventListener('keydown',firstGesture,true);
+  button.onclick=()=>{
+    if(playing){wanted=false;controller.pause();playing=false;label();return}
+    wanted=true;
+    if(!navigator.onLine){button.textContent='♫ Offline';return}
+    if(!loading)load();
+    start(true);
+    if(!ready)dock.scrollIntoView({block:'nearest'});
+  };
+  document.addEventListener('visibilitychange',()=>{
+    if(document.hidden){if(playing)controller.pause()}
+    else if(wanted)start(true);
+  });
+  window.addEventListener('pagehide',()=>controller?.pause());
+  window.addEventListener('online',()=>{load();start(true)});
+  dock.hidden=!navigator.onLine;label();load();
 })();
