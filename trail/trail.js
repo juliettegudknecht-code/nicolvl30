@@ -118,7 +118,7 @@ function showNote(){
   get('noteNumber').textContent=note.key==='done'?'P.S.':('Note '+(notes.indexOf(note)+1)+' of 9');
   stampNote(note);get('noteOrigin').textContent=note.from;
   get('noteWords').textContent=note.riddle;
-  get('followClue').textContent=note.key==='done'?'Back to the bay':'Follow this clue ▸';
+  get('followClue').textContent=note.key==='done'?'Back to the bay':'Follow this clue';
   if(get('rewardScene').open){
     get('rewardNote').append(get('noteSheet'));rewardPanel('rewardNote');
   }else{
@@ -159,7 +159,7 @@ function surpriseProgress(){
   get('place').textContent=last?(keepsake?keepsake.keepsake:last.kind==='charm'?(last.key==='Naruto'?'Ramen charm':'Staff charm'):({letter:'Juliette’s letter',cosmo:'Cosmo’s birthday pack',card:'Nico’s gold card',date:'It’s a date ♡'})[last.key]):'Cosmo & Pikachu';
   get('hint').textContent=last?(keepsake?'Caught '+keepsake.name+' at '+keepsake.place:last.kind==='charm'?'From '+last.key:'Nico’s birthday collection'):'Tap a biscuit path to walk. Open my little note when you’re ready. ♡';
   document.querySelector('.gift strong').textContent=count>=7?'My card':count>=6?'Find Cosmo':'Sealed pack';
-  get('envelope').querySelector('strong').textContent=caught.length===3?'Read my letter ▸':'Sealed letter';
+  get('envelope').querySelector('strong').textContent=caught.length===3?'Read my letter':'Sealed letter';
 }
 function showQuestHelp(){
   get('questHelpText').textContent='There’s another stop first, Nico. The little note you’re carrying will get you there. ♡';

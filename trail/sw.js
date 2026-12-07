@@ -1,9 +1,9 @@
-const cacheName = 'nico-bay-trail-v29';
+const cacheName = 'nico-bay-trail-v30';
 const home = new URL('./', self.registration.scope).href;
 self.addEventListener('install', event => {
   event.waitUntil(caches.open(cacheName).then(cache => cache.addAll([
-    home, './birthday-bay.webp', './field-cards.css?v=29', './squirtle.png', './charmander.png', './rayquaza.png', './fonts/pkmn-western.woff2', './fonts/card-title.woff2', './fonts/game-label.woff2', './trail.js?v=29', './trail.css?v=29', './app.webmanifest', './fonts/trail-bold.woff2', './fonts/exo2.woff2', './fonts/roboto.woff2',
-    '../birthday-template.txt', '../cosmo-catch.js?v=29', '../cosmo-catch.css?v=29', '../Nico-Lv-30.png', '../cosmo.webp', '../game-world.webp', './cameos.js?v=28', './manatees.js?v=29', './maze.js?v=25', '../controller.js?v=25', '../trainer-music.js?v=29', '../letter.css', './fonts/caveat.woff2', './fonts/silkscreen.woff2', '../run.js?v=25', '../pika.js?v=27', '../pika.png', '../pika-cry.mp3', '../cosmo-180.png', '../cosmo-192.png', '../cosmo-512.png'
+    home, './birthday-bay.webp', './field-cards.css?v=30', './squirtle.png', './charmander.png', './rayquaza.png', './fonts/pkmn-western.woff2', './fonts/card-title.woff2', './fonts/game-label.woff2', './trail.js?v=30', './trail.css?v=29', './app.webmanifest', './fonts/trail-bold.woff2', './fonts/exo2.woff2', './fonts/roboto.woff2',
+    '../birthday-template.txt', '../cosmo-catch.js?v=29', '../cosmo-catch.css?v=29', '../Nico-Lv-30.png', '../cosmo.webp', '../game-world.webp', './cameos.js?v=28', './manatees.js?v=29', './maze.js?v=30', '../controller.js?v=25', '../trainer-music.js?v=29', '../letter.css', './fonts/caveat.woff2', './fonts/silkscreen.woff2', '../run.js?v=25', '../pika.js?v=27', '../pika.png', '../pika-cry.mp3', '../cosmo-180.png', '../cosmo-192.png', '../cosmo-512.png'
   ].map(url => new Request(new URL(url, home), {cache:'reload'})))).then(() => self.skipWaiting()));
 });
 self.addEventListener('activate', event => {

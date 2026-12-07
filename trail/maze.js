@@ -75,6 +75,8 @@
  }
  const keys={ArrowUp:'up',ArrowDown:'down',ArrowLeft:'left',ArrowRight:'right',w:'up',s:'down',a:'left',d:'right'};
  window.addEventListener('keydown',e=>{if(keys[e.key]&&!document.querySelector('dialog[open]')){e.preventDefault();walk(keys[e.key])}});
+ const pad=document.getElementById('pad'),padToggle=document.getElementById('padToggle');
+ padToggle.onclick=()=>{pad.hidden=!pad.hidden;padToggle.setAttribute('aria-expanded',String(!pad.hidden))};
  document.querySelectorAll('[data-walk]').forEach(b=>b.onclick=()=>walk(b.dataset.walk));
  function walkTo(clientX,clientY){
    const rect=terrain.getBoundingClientRect();
@@ -120,5 +122,5 @@
  });
  terrain.addEventListener('click',e=>{if(swipedButton?.contains(e.target)){e.stopPropagation();swipedButton=null}},true);
  terrain.addEventListener('pointercancel',()=>{touch=null});
- new ResizeObserver(paint).observe(terrain);position();paint();count.textContent=collected+' / '+crumbs.length+' biscuits';
+ new ResizeObserver(()=>{paint();position()}).observe(terrain);position();paint();count.textContent=collected+' / '+crumbs.length+' biscuits';
 })();

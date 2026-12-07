@@ -56,3 +56,20 @@
 #openLog{font-size:15px}
 .cosmoTarget{display:block;padding:0;border:0;background:transparent;cursor:crosshair}
 #cosmoEncounter.caught .cosmoTarget .catchCosmo{transform:initial}
+
+/* Let touch players steer without laying buttons over the shoreline. */
+.atlas .north{display:flex;align-items:center;gap:4px;font:600 12px GameLabel,Arial,sans-serif}
+.atlas .north:before{content:'';display:block;width:6px;height:12px;background:#f5e4b4;clip-path:polygon(50% 0,100% 100%,50% 78%,0 100%)}
+.mapfoot{display:flex;align-items:center;flex-wrap:wrap;gap:4px 9px}
+#padToggle{padding:4px 9px;min-height:34px;border:1px solid #68808b;border-radius:5px;background:#192e40;color:#f7e8c2;font:600 15px GameLabel,sans-serif}
+#padToggle[aria-expanded=true]{background:#f4d492;color:#263441}
+.atlas #pad[hidden]{display:none}
+.atlas #pad:not([hidden]){position:static;inset:auto;display:grid;grid-template:44px/repeat(4,minmax(44px,62px));justify-content:center;gap:7px;padding:6px 8px 8px;background:#192a39;border-top:1px solid #516573;filter:none;transform:none}
+.atlas #pad button[data-walk]{grid-area:auto;display:grid;place-items:center;min-width:44px;min-height:44px;padding:0;border:1px solid #75858b;border-radius:6px;background:#2a4052;box-shadow:0 2px 0 #0b1723;touch-action:manipulation}
+#pad button:before{content:'';width:10px;height:10px;border:solid #ffe3a2;border-width:3px 3px 0 0;transform:rotate(var(--turn));border-radius:1px}
+#pad [data-walk=left]{--turn:-135deg}#pad [data-walk=up]{--turn:-45deg}#pad [data-walk=down]{--turn:135deg}#pad [data-walk=right]{--turn:45deg}
+#pad button:active{background:#455b63}
+main>header .brand{min-width:0}#trainerSound,#openLog{white-space:nowrap;line-height:1.2}
+@media(max-width:430px){main>header{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:5px}main>header .brand{gap:4px;font-size:clamp(16px,5vw,20px)}#trainerSound,#openLog{padding:6px 8px;font-size:13px}.mapfoot{column-gap:6px;justify-content:space-between}#padToggle{min-height:44px}.trailDock #envelope{gap:6px}}
+@media(max-width:359px){main>header .brand .portrait{width:25px;height:25px}.mapfoot .walkTip{display:none}}
+@media(display-mode:standalone){body{min-height:100svh}main{padding-top:max(8px,env(safe-area-inset-top));padding-bottom:max(12px,env(safe-area-inset-bottom))}dialog[open]{overscroll-behavior:contain}}

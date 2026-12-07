@@ -10,13 +10,13 @@ Open the folded note under Nico’s progress bar, or tap Juliette to hear the cu
 
 | Action | Phone or tablet | Desktop |
 | --- | --- | --- |
-| Walk | Tap a biscuit path, swipe, or use the arrows | Click a path or use the arrow keys or WASD |
+| Walk | Tap a biscuit path, swipe, or open D-pad below the map | Click a path or use the arrow keys or WASD |
 | Approach a Pokémon | Tap its map marker or walk to its stop | Click its marker or walk to its stop |
 | Catch | Flick up or tap the throw button when the ring shrinks | Click the throw button |
 | Hear Pikachu | Tap Cosmo or Pikachu | Click either buddy |
 | Reread a clue | Tap Juliette or the folded note | Click either, or focus it and press Enter |
 
-Cosmo keeps moving until he reaches a dead end. Queue a direction before a junction to turn. Pikachu travels beside him. Party and Quests open over the same map. Closing a game returns Nico to the spot he left.
+Cosmo keeps moving until he reaches a dead end. Queue a direction before a junction to turn. The optional D-pad opens below the map and leaves the shoreline clear. Pikachu travels beside him. Party and Quests open over the same map. Closing a game returns Nico to the spot he left.
 
 <details>
 <summary>The route and the four cards (birthday spoilers)</summary>
