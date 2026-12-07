@@ -23,7 +23,7 @@ function openCosmo(){
   hasPack=false;tries=0;chaseStart=performance.now();
   chaseDialog.classList.remove('caught');biscuit.disabled=false;
   get('catchTitle').textContent='Cosmo has your card!';
-  chaseText.textContent='He stopped for a biscuit! Throw when the ring around his nose turns gold.';biscuit.textContent='Throw Poké Ball';
+  chaseText.textContent='He stopped for a treat! Throw when the ring around his nose turns gold.';biscuit.textContent='Throw Poké Ball';
   rewardPanel('cosmoEncounter');drawChase(chaseStart);biscuit.focus({preventScroll:true});
 }
 biscuit.onclick=()=>{
@@ -34,7 +34,7 @@ biscuit.onclick=()=>{
   hasPack=true;sessionStorage.setItem('nico-cosmo-caught','yes');surpriseProgress();
   cancelAnimationFrame(chaseFrame);chaseDialog.classList.add('caught');
   get('catchTitle').textContent='Gotcha, Cosmo!';
-  chaseText.textContent='My little pug made it into your Dex. Of course it took a biscuit lol.';
+  chaseText.textContent='My little pug made it into your Dex. Of course it took a treat lol.';
   biscuit.textContent='See Cosmo’s card';
 };
 function openPugCard(dex){

@@ -1,0 +1,189 @@
+/* The pier is the same bay Nico is about to walk around. */
+#opening {
+  width: min(550px, 94vw);
+  max-height: 92vh;
+  max-height: 92dvh;
+  padding: 0;
+  border: 3px solid #1c2530;
+  border-radius: 8px;
+  background: #f6ead0;
+  box-shadow: 0 0 0 1px #c9aa72, 0 14px 40px #03091194;
+}
+#opening::backdrop { background: #061322ce }
+.openingStage {
+  isolation: isolate;
+  position: relative;
+  overflow: hidden;
+  height: clamp(155px, 34vh, 270px);
+  height: clamp(155px, 34dvh, 270px);
+  border-bottom: 4px solid #433337;
+  background: #172a43;
+}
+.bayView, .pierBoards { position: absolute; inset: 0 }
+.bayView {
+  background: linear-gradient(90deg, #10112569, transparent 60%), url('birthday-bay.webp') 52% 3% / cover;
+  transition: transform 1.05s ease-out;
+}
+.pierBoards {
+  inset: auto -3% -6% -3%;
+  height: 28%;
+  background: repeating-linear-gradient(87deg, transparent 0 45px, #3d3237 46px 48px, #aa8466 49px, transparent 50px),
+    repeating-linear-gradient(89deg, transparent 0 6px, #43363233 7px, transparent 8px 13px),
+    linear-gradient(#91735e, #655047);
+  transform: perspective(180px) rotateX(25deg);
+  border-top: 5px ridge #c09974;
+  box-shadow: 0 -2px #382b32;
+}
+.scenePlace {
+  position: absolute;
+  top: 10%; left: 5%;
+  padding: 6px 12px 8px;
+  color: #fff6d5;
+  border-left: 3px solid #e8c579;
+  background: #18243bec;
+}
+#openingTitle { color: inherit; font: italic 700 clamp(25px, 5vw, 36px)/1 CardTitle, sans-serif; letter-spacing: normal }
+.scenePlace span { font: 600 15px/1.2 GameLabel, sans-serif; color: #f1d3a6 }
+.sceneCosmo, .scenePika {
+  position: absolute;
+  width: auto;
+  bottom: 10%;
+  filter: drop-shadow(1px 3px 1px #332836ae);
+}
+.sceneCosmo { height: 45%; right: 31%; aspect-ratio: 720 / 686; animation: pierEntrance .65s ease-out both }
+.sceneCosmo::before {
+  content: ''; position: absolute; z-index: -1; left: 10%; right: 0; bottom: 1%; height: 11%;
+  border-radius: 50%; background: #322a3a66; filter: blur(2px);
+}
+.sceneCosmo img { width: 100%; height: 100%; display: block }
+.goldPack {
+  position: absolute;
+  left: 13%; top: 31%;
+  width: 20%; height: 21%;
+  border: 1px solid #684338;
+  border-block: 3px ridge #ffe496;
+  background: linear-gradient(114deg, #af7851, #fee599 43%, #c5954f 60%, #f1cb7f);
+  box-shadow: inset 0 -2px #b87c4a;
+  transform: rotate(18deg);
+}
+.goldPack::after {
+  content: '♥'; position: absolute; inset: 2% 0 auto; color: #845442;
+  text-align: center; font: 10px/1 Georgia, serif;
+}
+.scenePika { height: 24%; right: 12%; bottom: 9%; image-rendering: pixelated; animation: pierEntrance .75s .12s ease-out both }
+#opening[data-beat=chase] .bayView { transform: scale(1.055); transform-origin: 35% 35% }
+#opening[data-beat=chase] .sceneCosmo { right: 59%; animation: pierScamper .7s ease-out both }
+#opening[data-beat=chase] .scenePika { right: 36%; animation: pierScamper .75s ease-out both }
+@keyframes pierEntrance { from { transform: translateX(45%); opacity: 0 } to { transform: none; opacity: 1 } }
+@keyframes pierScamper {
+  0% { transform: translateX(120%) }
+  28% { transform: translate(80%,-12%) rotate(-4deg) }
+  49% { transform: translateX(52%) }
+  75% { transform: translate(20%,-7%) }
+  100% { transform: none }
+}
+.openingDialogue { padding: 12px clamp(13px, 3vw, 24px) 14px; background: #f8eed7 }
+.openingSpeaker { display: flex; align-items: center; gap: 9px; min-height: 34px }
+.openingSpeaker .portrait { width: 32px; height: 32px; border: 1px solid #946f62; border-radius: 5px; object-fit: cover }
+.openingSpeaker b { font: 600 21px/1 GameLabel, sans-serif; color: #684052 }
+#openingWords {
+  min-height: 3.6em;
+  margin: 6px 0 8px;
+  color: #38303b;
+  font: 400 clamp(21px, 3.8vw, 25px)/1.22 NicoHand, sans-serif;
+}
+.openingActions { display: flex; justify-content: space-between; align-items: center; gap: 12px }
+.openingActions button { min-height: 44px; font: 600 18px/1.2 GameLabel, sans-serif }
+#skipOpening { color: #5a4c4c; padding: 4px 8px; border: 0; background: transparent; text-decoration: underline; text-underline-offset: 3px }
+#advanceOpening {
+  padding: 7px 16px;
+  width: auto;
+  min-width: 100px;
+  color: #fff5d8;
+  border: 2px solid #263641;
+  border-radius: 4px;
+  background: #304958;
+  box-shadow: inset 0 1px #67868a;
+}
+#advanceOpening:focus-visible { outline: 2px solid #886831; outline-offset: 2px }
+#advanceOpening::after { content: ''; display: inline-block; margin-left: 12px; border: 5px solid transparent; border-right: 0; border-left: 6px solid #faca7e }
+@media (orientation: landscape) and (max-height: 510px) and (min-width: 540px) {
+  #opening[open] { display: grid; grid-template-columns: 46% 54%; width: min(690px, 94vw) }
+  .openingStage { height: auto; min-height: 200px; border: 0; border-right: 3px solid #433337 }
+  .openingDialogue { display: flex; flex-direction: column; justify-content: space-between; padding: 10px 14px }
+}
+
+/* Juliette stores her scraps in a small banded chest. */
+#nextClue {
+  gap: 12px;
+  min-height: 57px;
+  padding: 6px 11px;
+  border: 1px solid #bc956d;
+  border-left: 4px solid #d8a659;
+  border-radius: 4px;
+  background: #3d3037;
+  box-shadow: inset 0 1px #685052, 0 2px #111e2a;
+}
+#nextClue:hover, #nextClue:focus-visible { background: #4c3941 }
+#nextClue .clueChest { width: 48px; height: auto; flex: none; image-rendering: pixelated }
+#nextClue #noteTag { font: 600 14px/1.2 GameLabel, sans-serif; color: #f0c98c; letter-spacing: normal; text-transform: none }
+#nextClue #foldedTitle { margin-top: 2px; font: 400 21px/1.1 NicoHand, sans-serif; color: #fff0d8 }
+#riddleNote, #rewardScene[data-panel=rewardNote] {
+  width: min(390px, 92vw);
+  max-height: 90dvh;
+  border: 3px solid #523739;
+  border-radius: 9px 9px 5px 5px;
+  background: #714b40;
+  box-shadow: 0 0 0 1px #c39768, 0 9px 36px #080b1890;
+}
+:is(#riddleNote,#rewardNote) #noteSheet { padding: 0 6px 7px; background: #714b40 }
+.chestLid {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  height: 45px;
+  margin: 0 -6px;
+  border-top: 2px solid #b3825a;
+  border-bottom: 4px ridge #c29659;
+  background: repeating-linear-gradient(0deg, #81513e 0 10px, #724535 10px 11px, #915c45 12px 13px);
+}
+.chestLid::before,.chestLid::after {
+  content: '';
+  position: absolute;
+  inset-block: 0;
+  left: 7%;
+  width: 9px;
+  border-inline: 2px solid #8b623f;
+  background: linear-gradient(#edc780, #af7948);
+}
+.chestLid::after { left: auto; right: 16% }
+.chestLid span {
+  padding: 2px 15px 3px;
+  border: 2px ridge #e7c080;
+  border-radius: 3px;
+  background: #e3be82;
+  color: #513b35;
+  font: 600 17px/1 GameLabel, sans-serif;
+}
+.notePaper { padding: 15px clamp(14px, 4vw, 23px) 14px; background: #fcf1d9; box-shadow: inset 0 -2px #d5bd97 }
+#noteSheet .noteSpeaker { min-height: 40px; margin-bottom: 13px; gap: 10px }
+#noteSheet .noteSpeaker .portrait { width: 38px; height: 38px; border-radius: 4px }
+#noteSheet .noteSpeaker b { padding: 0; clip-path: none; background: none; color: #593d48; font: 400 24px/1 NicoHand, sans-serif }
+#noteSheet #noteNumber { font: 600 14px/1.2 GameLabel, sans-serif; text-transform: none; letter-spacing: normal; color: #71574c }
+#noteSheet #noteOrigin { margin: 3px 0 8px; font: 600 23px/1.05 GameLabel, sans-serif; letter-spacing: normal; color: #563d43 }
+#noteSheet #noteWords { margin: 9px 0 16px; line-height: 1.28 }
+#noteSheet #followClue { min-height: 44px; font: 600 18px/1 GameLabel, sans-serif; background: #68464b; color: #ffefd5 }
+:is(#riddleNote,#rewardScene #rewardNote) .close {
+  top: 0; right: 0;
+  height: 44px; width: 44px;
+  border: 0; background: #694637; color: #fff1d2; border-radius: 0;
+}
+#noteSheet #noteStamp { right: 2px; bottom: 0 }
+.trailDock .objective #questCount, .mapfoot #biscuits, .mapfoot #xp, .mapfoot .walkTip {
+  font: 600 14px/1.2 GameLabel, sans-serif; letter-spacing: normal;
+}
+.trailDock .mission #hint:empty { display: none }
+@media (prefers-reduced-motion: reduce) {
+  #opening *, #opening[data-beat=chase] * { animation: none; transition: none }
+}

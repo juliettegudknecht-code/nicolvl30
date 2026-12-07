@@ -6,15 +6,15 @@ A Christmas Eve birthday game from Juliette to Nico. Cosmo has made off with a b
 
 ## Start on the map
 
-Open the folded note under Nico’s progress bar, or tap Juliette to hear the current clue. The nine notes lead through the bay in order. Explore freely between stops. Each first catch adds a numbered trading card to the Dex. Open any collected card again from the Dex.
+A two-panel Christmas Eve scene opens on the pier. Choose **Next** to see where Cosmo goes, or **Skip intro** to start walking. The little treasure chest under Nico’s progress bar holds Juliette’s current handwritten clue. Tap the chest or Juliette on the map to read it. The nine notes lead through the bay in order. Explore freely between stops. Each first catch adds a numbered trading card to the Dex. Open any collected card again from the Dex.
 
 | Action | Phone or tablet | Desktop |
 | --- | --- | --- |
-| Walk | Tap a biscuit path, swipe, or open D-pad below the map | Click a path or use the arrow keys or WASD |
+| Walk | Tap a treat path, swipe, or open D-pad below the map | Click a path or use the arrow keys or WASD |
 | Approach a Pokémon | Tap its map marker or walk to its stop | Click its marker or walk to its stop |
 | Catch | Flick up or tap the throw button when the ring shrinks | Click the throw button |
 | Hear Pikachu | Tap Cosmo or Pikachu | Click either buddy |
-| Reread a clue | Tap Juliette or the folded note | Click either, or focus it and press Enter |
+| Reread a clue | Tap Juliette or her treasure chest | Click either, or focus it and press Enter |
 
 Cosmo keeps moving until he reaches a dead end. Queue a direction before a junction to turn. The optional D-pad opens below the map and leaves the shoreline clear. Pikachu travels beside him. Party and Quests open over the same map. Closing a game returns Nico to the spot he left.
 
@@ -27,7 +27,7 @@ Cosmo keeps moving until he reaches a dead end. Queue a direction before a junct
 4. Frieren, from the first anime they watched together, leaves a staff charm.
 5. Rayquaza circles their beach-date spot at Tiki Hut Lookout.
 6. All three catches unseal Juliette’s handwritten letter.
-7. A biscuit gets Cosmo’s attention. Tap Cosmo or choose **Throw Poké Ball** when the ring around his nose turns gold to catch him and collect his own Normal-type card, **004/004**.
+7. A treat gets Cosmo’s attention. Tap Cosmo or choose **Throw Poké Ball** when the ring around his nose turns gold to catch him and collect his own Normal-type card, **004/004**.
 8. The note on the wrapper leads to Nico’s gold birthday card, which he can save.
 9. Nico picks the next date. He can choose hibachi, write in his own idea, or keep the plan a surprise for Juliette.
 
@@ -43,7 +43,7 @@ The manatee and calf at Mote have an optional sighting in the Dex.
 
 **Xbox-style controller.** Pair the controller to the device running the browser. Use the left stick or D-pad to move, A to interact, B to back out, X for the Dex and Y for the letter. The shoulder buttons cycle through controls. A compatible TV can mirror the phone or computer.
 
-**Soundtrack.** The map requests the Pokémon Theme when it opens. Some browsers require a tap first. The compact Spotify player stays with the map, requests another play when the available audio ends, and accepts Pause from the header. The available track or preview depends on Spotify and needs internet. Pikachu’s short cry plays locally.
+**Soundtrack.** The map requests the Pokémon Theme when it opens. The intro buttons give mobile browsers a tap to start playback. The header’s Theme button can also start it. The compact Spotify player stays with the map, loops when the available audio ends, and accepts Pause from the header. Catching a Pokémon or opening a note leaves the soundtrack playing. The available track or preview depends on Spotify and needs internet. Pikachu’s short cry plays locally.
 
 ## Run the game locally
 
@@ -57,7 +57,7 @@ Open [Birthday Bay locally](http://localhost:8000/). There is no package-install
 
 | Source | What it controls |
 | --- | --- |
-| `trail/index.html`, `trail/trail.css`, `trail/field-cards.css` | Map layout, encounter screens and collectible cards |
+| `trail/index.html`, `trail/trail.css`, `trail/field-cards.css`, `trail/story.css` | Map layout, opening scene, clue chest and collectible cards |
 | `trail/trail.js`, `trail/maze.js` | Ordered clues, Dex, movement and catches |
 | `trail/cameos.js`, `trail/manatees.js` | Anime visitors, charms and aquarium sightings |
 | `cosmo-catch.js`, `run.js` | Cosmo’s Poké Ball encounter, birthday rewards, date choice and fresh runs |

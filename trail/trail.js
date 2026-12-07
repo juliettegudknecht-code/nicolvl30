@@ -79,9 +79,9 @@ const notes=[
   {key:'Naruto',kind:'charm',from:'Under Squirtle’s shell',riddle:'Your favorite show made it all the way onto the pajamas I got you lol. Who’s waiting by the grill in orange?'},
   {key:'Charmander',kind:'catch',from:'Tied to the ramen charm',riddle:'I walked out of our hibachi date without my purse. Who’s still there keeping the grill warm with his tail?'},
   {key:'Frieren',kind:'charm',from:'Beside Charmander’s footprints',riddle:'Our first anime together, remember? Look for the girl with silver hair. If we let her pick the route, we might be here another thousand years lol.'},
-  {key:'Rayquaza',kind:'catch',from:'Folded around Frieren’s staff charm',riddle:'Remember our date at the tiki hut on the beach? Look above the roof. That long green shadow is definitely not a seagull.'},
+  {key:'Rayquaza',kind:'catch',from:'Folded around Frieren’s staff charm',riddle:'Remember our date at the tiki hut on the beach? Whose green tail is hanging off the roof?'},
   {key:'letter',from:'Caught under a green scale',riddle:'All three are here. Somewhere on this map is a little envelope with your name in my handwriting. Who else would put a heart on the flap?'},
-  {key:'cosmo',from:'Slipped inside your letter',riddle:'Four paws, one curly tail, absolutely no poker face. Who stole your birthday pack, and what would he do for a biscuit?'},
+  {key:'cosmo',from:'Slipped inside your letter',riddle:'Nico, check Cosmo’s mouth lol. Is that a bit of gold wrapper? Bet he’d trade it for a treat.'},
   {key:'card',from:'Caught in the gold wrapper',riddle:'Cosmo gave it up! Gold on the outside, your face on the inside. What did I make for your thirtieth?'},
   {key:'date',from:'Tucked behind your card',riddle:'Last level, birthday boy. Same sizzling grill where I left my purse, or somewhere only you have in mind? You get to pick our next date. <3'},
   {key:'done',from:'One last scrap of paper',riddle:'You found everything, Nico. Now come tell me which date you picked and collect the first of those 30 kisses. ♡ Juliette'}
@@ -145,7 +145,9 @@ get('followClue').onclick=followNote;
 function surpriseProgress(){
   const note=currentNote(),count=notes.indexOf(note);
   get('total').textContent=(caught.length+Number(count>=7))+'/4';get('questCount').textContent=count+' / 9';get('questBar').value=count;
-  get('noteTag').textContent=note.key==='done'?'P.S. for Nico':'Note '+(notes.indexOf(note)+1)+' of 9';
+  const noteLabel=note.key==='done'?'P.S.':'Note '+(count+1)+' of 9';
+  get('noteTag').textContent='From Juliette';
+  get('nextClue').setAttribute('aria-label','Open Juliette’s chest. '+noteLabel+'. '+note.from);
   get('foldedTitle').textContent=note.from;
   if(note.key==='done')get('dateNav').textContent='Our date ♡';
 
@@ -157,7 +159,7 @@ function surpriseProgress(){
   const last=notes[count-1];
   const keepsake=last && stops.find(stop=>stop.name===last.key);
   get('place').textContent=last?(keepsake?keepsake.keepsake:last.kind==='charm'?(last.key==='Naruto'?'Ramen charm':'Staff charm'):({letter:'Juliette’s letter',cosmo:'Cosmo’s birthday pack',card:'Nico’s gold card',date:'It’s a date ♡'})[last.key]):'Cosmo & Pikachu';
-  get('hint').textContent=last?(keepsake?'Caught '+keepsake.name+' at '+keepsake.place:last.kind==='charm'?'From '+last.key:'Nico’s birthday collection'):'Tap a biscuit path to walk. Open my little note when you’re ready. ♡';
+  get('hint').textContent=last?(keepsake?'Caught '+keepsake.name+' at '+keepsake.place:last.kind==='charm'?'From '+last.key:''):'Your first clue is in the little chest.';
   document.querySelector('.gift strong').textContent=count>=7?'My card':count>=6?'Find Cosmo':'Sealed pack';
   get('envelope').querySelector('strong').textContent=caught.length===3?'Read my letter':'Sealed letter';
 }
@@ -285,9 +287,14 @@ get('openLog').onclick=()=>{
 document.querySelectorAll('.close').forEach(b=>b.onclick=()=>b.closest('dialog').close());
 let callTimer;
 const pikaHint=get('pikaHint');
-let hintSeen=false;
-try{hintSeen=sessionStorage.getItem('nico-pika-hint')==='yes'}catch{}
-if(!hintSeen){pikaHint.hidden=false;setTimeout(()=>pikaHint.hidden=true,8500);try{sessionStorage.setItem('nico-pika-hint','yes')}catch{}}
+function showBuddyHint(){
+  try{
+    if(sessionStorage.getItem('nico-pika-hint'))return;
+    sessionStorage.setItem('nico-pika-hint','yes');
+  }catch{}
+  pikaHint.hidden=false;
+  setTimeout(()=>pikaHint.hidden=true,8500);
+}
 get('buddy').onclick=()=>{pikaHint.hidden=true;pikaCall(get('pikaLine'));clearTimeout(callTimer);callTimer=setTimeout(()=>get('pikaLine').textContent='',2200)};
 let installPrompt;
 window.addEventListener('beforeinstallprompt',event=>{event.preventDefault();installPrompt=event});
@@ -341,11 +348,34 @@ get('envelope').onclick=async()=>{
 
 window.addEventListener('pageshow',surpriseProgress);
 
-document.addEventListener('DOMContentLoaded',()=>{
-const linkedScene=location.hash.slice(1);
-if(['card','quests','party','dates'].includes(linkedScene)){
-  history.replaceState(null,'',location.pathname+location.search);
-  if(linkedScene==='card')document.querySelector('.gift').click();
-  else openPack(linkedScene);
+function openIntro(){
+  const scene=get('opening');
+  const advance=get('advanceOpening');
+  let seen=false;
+  try{seen=!!sessionStorage.getItem('nico-intro-seen')}catch{}
+  if(seen || notes.indexOf(currentNote())>0){showBuddyHint();return}
+  advance.onclick=()=>{
+    if(scene.dataset.beat==='chase'){scene.close();return}
+    scene.dataset.beat='chase';
+    get('openingWords').textContent='Pikachu went after him lol. Check Cosmo’s collar when you catch up. I tucked your first note in there <3';
+    advance.textContent='Follow Cosmo';
+  };
+  get('skipOpening').onclick=()=>scene.close();
+  scene.addEventListener('close',()=>{
+    try{sessionStorage.setItem('nico-intro-seen','yes')}catch{}
+    get('buddy').focus({preventScroll:true});
+    showBuddyHint();
+  },{once:true});
+  scene.showModal();
 }
+
+document.addEventListener('DOMContentLoaded',()=>{
+  const linkedScene=location.hash.slice(1);
+  if(['card','quests','party','dates'].includes(linkedScene)){
+    history.replaceState(null,'',location.pathname+location.search);
+    if(linkedScene==='card')document.querySelector('.gift').click();
+    else openPack(linkedScene);
+    return;
+  }
+  openIntro();
 });

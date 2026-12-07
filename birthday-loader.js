@@ -17,7 +17,8 @@ function mountBirthdayGame(){
   try{
     const response=await fetch('./birthday-template.txt');
     if(!response.ok)throw Error('Game unavailable');
-    const template=(await response.text()).replaceAll('localStorage','sessionStorage');
+    const template=(await response.text()).replaceAll('localStorage','sessionStorage')
+      .replace('Cosmo caught the biscuit.', 'Cosmo caught the treat.');
     const page=template.replace('id="lock"','id="lock" hidden inert')
       .replace('</style>','</style><link rel="stylesheet" href="./birthday-ui.css">')
       .replace('</html>',()=>'<script>('+mountBirthdayGame.toString()+')();</script></html>');
