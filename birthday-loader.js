@@ -30,7 +30,7 @@ function mountBirthdayGame(){
     const template=(await response.text()).replaceAll('localStorage','sessionStorage')
       .replace('Cosmo caught the biscuit.', 'Cosmo caught the treat.');
     const page=template.replace('id="lock"','id="lock" hidden inert')
-      .replace('</style>','</style><link rel="stylesheet" href="./birthday-ui.css?v=45">')
+      .replace('</style>','</style><link rel="stylesheet" href="./birthday-ui.css?v=46">')
       .replace('</html>',()=>'<script>('+mountBirthdayGame.toString()+')();</script></html>');
     document.open();document.write(page);document.close();
     const pad=document.createElement('script');pad.src='./controller.js?v=25';document.head.append(pad);
