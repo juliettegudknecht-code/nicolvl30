@@ -6,7 +6,7 @@ A Christmas Eve birthday game for Nico, made by Juliette with a little help from
 
 ## Playing the trail
 
-1. Tap a creature on the map to start an encounter. On desktop, you can also choose a stop from **Nearby stops**.
+1. Tap a creature on the map to start an encounter. Move Cosmo and Pikachu with the arrow keys or the on-screen D-pad. Tap them to hear Pikachu.
 2. Flick upward in the encounter or select **Toss a treat** when the ring shrinks. Cosmo helps if your first two throws miss.
 3. Earn 100 XP for each new creature. Open the **Field guide** to see who you’ve found. All three encounters add up to 300 XP.
 
@@ -20,8 +20,8 @@ Choose a starter, enter **Nico** as the trainer name, and use the Rare Candy to 
 
 | Where you play | What to expect |
 | --- | --- |
-| Desktop browser | A large map beside the stop details and route list. Click a creature or use Tab and Enter. |
-| Phone browser | Tap the map and use the encounter controls beneath it in portrait. Wider landscape screens put the controls alongside the map. |
+| Desktop browser | A wide overworld with a docked action menu. Click a creature or use Tab and Enter. |
+| Phone browser | Tap the map and use the encounter controls beneath it in portrait. The map adapts when you rotate the phone. |
 | Installed web app | Open the trail and select **Install game**. On iPhone, open it in Safari and use **Share → Add to Home Screen**. The trail caches its map, creatures, and field guide for offline play after the initial online load. |
 
 The birthday pack has its own offline cache after the first online visit. Its YouTube soundtrack requires a connection. The GitHub Pages edition is the playable preview. The native iPhone and TestFlight release comes after design approval.

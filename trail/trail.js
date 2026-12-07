@@ -25,14 +25,10 @@ function select(i){
   get('pins').querySelectorAll('button').forEach((b,n)=>{
     b.setAttribute('aria-pressed',String(i===n));b.classList.toggle('registered',caught.includes(stops[n].name));
   });
-  document.querySelectorAll('#routeList button').forEach((b,n)=>{
-    b.querySelector('small').textContent=caught.includes(stops[n].name)?'FOUND':'SEARCH';
-    b.setAttribute('aria-pressed',String(i===n));
-  });
-  get('buddy').style.left=(s.x-14)+'%';get('buddy').style.top=(s.y+1)+'%';
-  get('station').textContent='STOP 0'+(i+1)+' OF 03';get('place').textContent=s.place;
+  standAt(s.x-12,s.y+5);
+  get('place').textContent=s.place;
   get('hint').textContent=found?s.name+' is in your field guide. You can visit again.':s.clue;
-  document.querySelector('.mission').dataset.element=s.type.toLowerCase();get('visit').textContent=found?'Visit '+s.name:'Start encounter';
+  document.querySelector('.mission').dataset.element=s.type.toLowerCase();get('visit').textContent=found?'Visit '+s.name:'Encounter ▸';
   get('xp').textContent=caught.length*100+' XP';get('total').textContent=caught.length+'/3';
 }
 stops.forEach((s,i)=>{
@@ -48,7 +44,7 @@ function animate(now){
 get('visit').onclick=()=>{
   const s=stops[active];finished=false;attempts=0;
   get('enc').dataset.element=s.type.toLowerCase();drawCreature(get('critter'),s);get('speciesType').textContent=s.type.toUpperCase()+' · WILD ENCOUNTER';get('species').textContent=s.name;
-  get('result').textContent='Flick a treat up when the ring shrinks.';get('throw').textContent='Toss a treat';
+  get('result').textContent='Flick up to throw.';get('throw').textContent='Toss a treat';
   get('enc').showModal();started=performance.now();animate(started);
 };
 get('throw').onclick=()=>{
@@ -81,10 +77,22 @@ get('openLog').onclick=()=>{
   });get('log').showModal();
 };
 document.querySelectorAll('.close').forEach(b=>b.onclick=()=>b.closest('dialog').close());
-stops.forEach((s,i)=>{
-  const b=document.createElement('button'),num=document.createElement('b'),label=document.createElement('span'),state=document.createElement('small');
-  num.textContent='0'+(i+1);label.textContent=s.place;b.append(num,label,state);b.onclick=()=>select(i);get('routeList').append(b);
+let pos={x:46,y:58};
+function standAt(x,y){pos={x,y};get('buddy').style.left=x+'%';get('buddy').style.top=y+'%'}
+const steps={up:[0,-5],down:[0,5],left:[-5,0],right:[5,0]};
+function walk(dir){
+  const [dx,dy]=steps[dir];const x=Math.min(93,Math.max(7,pos.x+dx)),y=Math.min(91,Math.max(14,pos.y+dy));
+  const near=stops.reduce((best,s,i)=>Math.hypot(s.x-x,s.y-y)<Math.hypot(stops[best].x-x,stops[best].y-y)?i:best,0);
+  if(near!==active)select(near);standAt(x,y);
+}
+document.querySelectorAll('[data-walk]').forEach(b=>b.onclick=()=>walk(b.dataset.walk));
+window.addEventListener('keydown',e=>{
+  if(document.querySelector('dialog[open]'))return;
+  const dir={ArrowUp:'up',ArrowDown:'down',ArrowLeft:'left',ArrowRight:'right'}[e.key];
+  if(dir){e.preventDefault();walk(dir)}
 });
+let callTimer;
+get('buddy').onclick=()=>{pikaCall(get('pikaLine'));clearTimeout(callTimer);callTimer=setTimeout(()=>get('pikaLine').textContent='',2200)};
 let installPrompt;
 window.addEventListener('beforeinstallprompt',event=>{event.preventDefault();installPrompt=event});
 get('installGame').onclick=async()=>{

@@ -11,6 +11,7 @@
     document.open();
     document.write(page);
     document.close();
+    const sound=document.createElement('script');sound.src='./pika.js';document.head.append(sound);
   } catch {
     document.getElementById('loading').textContent = 'The birthday pack could not load. Reconnect and try again.';
   }

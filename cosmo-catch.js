@@ -6,7 +6,7 @@
  const dialog=document.createElement('dialog');
  dialog.id='cosmoEncounter';
  dialog.setAttribute('aria-labelledby','catchTitle');
- dialog.innerHTML='<button type="button" class="leaveCatch" aria-label="Leave encounter">×</button><div class="catchHabitat"><div class="catchAura"></div><img src="./cosmo.webp" alt="Cosmo in his green vest"></div><section><small>BIRTHDAY ENCOUNTER</small><h2 id="catchTitle">Cosmo has your card!</h2><p role="status">Toss a biscuit when the ring turns gold.</p><button type="button" class="tossBiscuit">Toss a biscuit</button></section>';
+ dialog.innerHTML='<button type="button" class="leaveCatch" aria-label="Leave encounter">×</button><div class="catchHabitat"><div class="catchAura"></div><img class="pikaPal leftPal" src="./pika.png" alt="Pikachu"><img class="pikaPal rightPal" src="./pika.png" alt="Pikachu"><img src="./cosmo.webp" alt="Cosmo in his green vest"></div><section><small>BIRTHDAY ENCOUNTER</small><h2 id="catchTitle">Cosmo has your card!</h2><p role="status">Toss a biscuit when the ring turns gold.</p><button type="button" class="tossBiscuit">Toss a biscuit</button></section>';
  document.body.append(dialog);
  const style=document.createElement('link');style.rel='stylesheet';style.href='./cosmo-catch.css';document.head.append(style);
  const back=document.createElement('a');back.href='./trail/';back.textContent='‹ Trail map';back.className='trailReturn';document.querySelector('header').prepend(back);
@@ -30,9 +30,9 @@
    if(progress(performance.now())>target() && tries<5){
      tries++;feedback.textContent=tries===1?'He dodged it! Wait for the gold ring.':'Cosmo is getting closer. Try another biscuit.';return;
    }
-   caught=true;try{localStorage.setItem(storageKey,'yes')}catch{}
+   caught=true;if(window.pikaCall)window.pikaCall();try{localStorage.setItem(storageKey,'yes')}catch{}
    cancelAnimationFrame(frame);aura.classList.add('gold');dialog.classList.add('caught');
-   byId('catchTitle').textContent='Caught Cosmo!';feedback.textContent='One happy pug. One birthday card, just for Nico.';
+   byId('catchTitle').textContent='Caught Cosmo!';feedback.textContent='Piiiiikaaaa! Cosmo dropped your birthday pack.';
    toss.textContent='Open my birthday card';byId('view').textContent='Reveal your Pokémon card';document.querySelector('.tear').textContent='Open your birthday card ▸';
  };
  dialog.querySelector('.leaveCatch').onclick=()=>dialog.close();

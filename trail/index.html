@@ -1,14 +1,14 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#0b1823"><title>Nico Lv. 30 · Birthday Bay</title><link rel="icon" href="../cosmo-192.png"><link rel="apple-touch-icon" href="../cosmo-180.png"><link rel="manifest" href="app.webmanifest"><link rel="stylesheet" href="trail.css"></head>
 <body><main>
-<header><a class="brand" href="./"><span class="compass">✥</span> Nico Lv. 30</a><button id="openLog">Field guide <b id="total">0/3</b></button></header>
+<header><a class="brand" href="./"><i class="trainerBall" aria-hidden="true"></i> Nico Lv. 30</a><button id="openLog">Dex <b id="total">0/3</b></button></header>
 <section class="atlas" aria-label="Birthday Bay illustrated trail map">
-<div class="maphead"><small>FLORIDA COAST　/　DEC 24</small><h1>Birthday Bay</h1></div><span class="north" aria-hidden="true">▲<br>N</span>
-<div class="terrain"><img id="map" src="birthday-bay.webp" alt="" fetchpriority="high"><div id="pins"></div><span id="buddy" aria-hidden="true"><img src="../cosmo-180.png" alt=""></span></div>
+<div class="maphead"><h1>Birthday Bay</h1></div><span class="north" aria-hidden="true">▲<br>N</span>
+<div class="terrain"><img id="map" src="birthday-bay.webp" alt="" fetchpriority="high"><div id="pins"></div><button id="buddy" aria-label="Talk to Pikachu and Cosmo"><img class="mapCosmo" src="../cosmo.webp" alt=""><img class="mapPika" src="../pika.png" alt=""></button><output id="pikaLine" role="status"></output><div id="pad" aria-label="Walk"><button data-walk="up" aria-label="Walk north">▲</button><button data-walk="left" aria-label="Walk west">◀</button><button data-walk="right" aria-label="Walk east">▶</button><button data-walk="down" aria-label="Walk south">▼</button></div></div>
 <div class="mapfoot"><span class="signal">Buddy · Cosmo</span><span id="xp">0 XP</span></div></section>
-<section class="mission"><div><div class="radar" aria-hidden="true"><i></i></div><small id="station"></small><h2 id="place"></h2><p id="hint"></p></div><button class="primary" id="visit"></button></section>
-<section class="route"><h2>Nearby stops</h2><div id="routeList"></div></section><a class="gift" href="../?pack=1"><span>✦</span><strong>Birthday pack</strong><span>Enter →</span></a>
+<section class="mission"><div><h2 id="place"></h2><p id="hint"></p></div><button class="primary" id="visit"></button></section>
+<a class="gift" href="../?pack=1"><strong>Birthday pack</strong><span aria-hidden="true">▸</span></a>
 <footer><button id="installGame">Install game</button></footer></main><dialog id="installInfo"><button class="close" aria-label="Close install help">×</button><section><h2>Install game</h2><p id="howInstall"></p></section></dialog>
 <dialog id="enc"><button class="close" aria-label="Leave encounter">×</button><div class="habitat"><div class="stars" aria-hidden="true"></div><div id="ring"><canvas id="critter" width="22" height="18"></canvas></div></div><section><small id="speciesType"></small><h2 id="species"></h2><p role="status" id="result"></p><button class="primary" id="throw"></button></section></dialog>
-<dialog id="log"><button class="close" aria-label="Close field guide">×</button><section><small>TRAINER NICO</small><h2>Field guide</h2><div id="entries"></div></section></dialog>
-<script src="trail.js"></script></body></html>
+<dialog id="log"><button class="close" aria-label="Close field guide">×</button><section><h2>Field Dex</h2><div id="entries"></div></section></dialog>
+<script src="../pika.js"></script><script src="trail.js"></script></body></html>
