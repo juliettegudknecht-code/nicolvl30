@@ -61,7 +61,10 @@ try {
   const saved=JSON.parse(localStorage.getItem(binderKey)||'[]');
   if(Array.isArray(saved)) saved.forEach(name=>collected.add(name));
 }catch{}
-function cardFile(stop){return 'cards/'+stop.name.toLowerCase()+'.jpg?v=50'}
+const shinyKey='birthday-bay-shiny-binder';
+let shinyCards=new Set();
+try{const names=JSON.parse(localStorage.getItem(shinyKey)||'[]');if(Array.isArray(names))shinyCards=new Set(names)}catch{}
+function cardFile(stop,shiny=false){return 'cards/'+stop.name.toLowerCase()+(shiny?'-shiny':'')+'.jpg?v=53'}
 function renderFieldCard(slot,stop,number){
   collected.add(stop.name);
   try{localStorage.setItem(binderKey,JSON.stringify([...collected]))}catch{}
@@ -78,7 +81,35 @@ function renderFieldCard(slot,stop,number){
     });
   }
   const flip=card.querySelector('.flip'),save=card.querySelector('.savePrint');
-  save.href=art.src;save.download='Birthday-Bay-'+stop.name+'.jpg';
+  const edition=card.querySelector('.editionSwitch'),spark=card.querySelector('.huntSpark');
+  let shiny=false,hits=0;
+  function showEdition(value){
+    shiny=value;
+    art.src=cardFile(stop,shiny);
+    art.alt=stop.name+' • '+stop.type+' • '+stop.place+' • '+(shiny?'shiny rare':'gold birthday card')+' '+number+' of 4';
+    save.href=art.src;save.download='Birthday-Bay-'+stop.name+(shiny?'-Shiny':'')+'.jpg';
+    edition.textContent=shiny?'Show original':shinyCards.has(stop.name)?'✦ Show shiny':'✦ Hunt shiny';
+    card.classList.toggle('shinyEdition',shiny);
+  }
+  showEdition(shinyCards.has(stop.name));
+  const spots=[[24,24],[70,47],[43,36]];
+  function nextSpark(){
+    const [x,y]=spots[(hits+number-1)%spots.length];
+    spark.style.left=x+'%';spark.style.top=y+'%';
+    spark.setAttribute('aria-label','Catch sparkle '+(hits+1)+' of 3');
+    edition.textContent='Tap the sparkle · '+hits+'/3';
+  }
+  edition.onclick=()=>{
+    if(!back.hidden)flip.click();
+    if(shinyCards.has(stop.name)){showEdition(!shiny);return}
+    hits=0;flip.disabled=true;edition.disabled=true;spark.hidden=false;nextSpark();spark.focus({preventScroll:true});
+  };
+  spark.onclick=()=>{
+    if(++hits<3){nextSpark();return}
+    spark.hidden=true;flip.disabled=false;edition.disabled=false;shinyCards.add(stop.name);
+    try{localStorage.setItem(shinyKey,JSON.stringify([...shinyCards]))}catch{}
+    showEdition(true);renderBinder();edition.focus({preventScroll:true});
+  };
   if(navigator.canShare)save.onclick=async event=>{
     event.preventDefault();
     try{
@@ -105,7 +136,7 @@ function renderBinder(){
     const known=collected.has(stop.name),tile=document.createElement(known?'button':'span');
     tile.className='binderTile';
     if(known){
-      const img=new Image();img.src=cardFile(stop);img.alt='';
+      const img=new Image();img.src=cardFile(stop,shinyCards.has(stop.name));img.alt='';
       tile.append(img);tile.setAttribute('aria-label','Open collected '+stop.name+' card');
       tile.onclick=()=>{renderFieldCard(get('binderSlot'),stop,i+1);get('binderView').showModal()};
     }else{tile.textContent='◇';tile.setAttribute('aria-label','Uncollected card '+(i+1))}
@@ -378,6 +409,7 @@ window.addEventListener('beforeinstallprompt',event=>{event.preventDefault();ins
 get('installGame').onclick=async()=>{
   if(installPrompt){await installPrompt.prompt();installPrompt=null;return}
   get('howInstall').textContent=/iPhone|iPad/.test(navigator.userAgent)?'In Safari, open Share, choose Add to Home Screen, then tap Add.':'In Chrome or Edge, open the browser menu and choose the install option. In Safari on Mac, choose File → Add to Dock.';
+  if(/Android/i.test(navigator.userAgent))get('howInstall').textContent='In Chrome, tap the three-dot menu, then Add to home screen or Install app. You can also play here in your browser.';
   get('installInfo').showModal();
 };
 select(active);
@@ -474,11 +506,22 @@ function openIntro(){
 document.addEventListener('DOMContentLoaded',async ()=>{
   const welcome=get('bayWelcome');
   if(welcome){
-    // Show the greeting while the local map decodes. Streaming audio is independent.
+    const enter=get('enterBay');
+    let returning=false;
+    try{returning=!!sessionStorage.getItem('nico-intro-seen')}catch{}
+    if(returning){
+      get('welcomeTitle').textContent='Welcome back, handsome!!';
+      get('welcomeLetter').textContent='Cosmo and I saved your spot! Come find us on the map. I still owe you those birthday kisses hehe';
+    }
     const delay=ms=>new Promise(resolve=>setTimeout(resolve,ms));
+    const readingTime=delay(5200);
     const map=get('map');
     const decoded=map.decode ? map.decode().catch(()=>{}) : Promise.resolve();
-    await Promise.all([delay(950),Promise.race([decoded,delay(4000)])]);
+    await Promise.race([decoded,delay(4000)]);
+    const tapped=new Promise(resolve=>enter.addEventListener('click',resolve,{once:true}));
+    enter.textContent=returning?'Continue adventure':'Start adventure';
+    enter.disabled=false;
+    await Promise.race([readingTime,tapped]);
     welcome.remove();
     document.querySelector("main").inert=false;
   }
@@ -495,9 +538,31 @@ document.addEventListener('DOMContentLoaded',async ()=>{
 const displayMode=matchMedia('(display-mode: standalone)');
 function syncShell(){document.documentElement.classList.toggle('installed',displayMode.matches||navigator.standalone===true)}
 syncShell();displayMode.addEventListener('change',syncShell);
-get('appDock').addEventListener('click',event=>{
+const appDock=get('appDock');
+const dockHome=appDock.parentElement;
+const dockScreens={dex:get('log'),clue:get('riddleNote')};
+function syncDock(){
+  const key=Object.keys(dockScreens).find(key=>dockScreens[key].open);
+  const host=key && document.documentElement.classList.contains('installed')?dockScreens[key]:dockHome;
+  if(appDock.parentElement!==host)host.append(appDock);
+  for(const button of appDock.querySelectorAll('button')){
+    if(button.dataset.tab===(key||'map'))button.setAttribute('aria-current','page');
+    else button.removeAttribute('aria-current');
+  }
+}
+const dockObserver=new MutationObserver(syncDock);
+for(const panel of Object.values(dockScreens))dockObserver.observe(panel,{attributes:true,attributeFilter:['open']});
+displayMode.addEventListener('change',syncDock);
+syncDock();
+appDock.addEventListener('click',event=>{
   const tab=event.target.closest('button')?.dataset.tab;
+  if(!tab || dockScreens[tab]?.open)return;
+  for(const panel of Object.values(dockScreens))if(panel.open)panel.close();
   if(tab==='dex')get('openLog').click();
   if(tab==='clue')get('nextClue').click();
-  if(tab==='map'){get('pins').querySelector('button')?.focus({preventScroll:true});document.querySelector('.atlas').scrollIntoView({block:'nearest'})}
+  if(tab==='map'){
+    get('pins').querySelector('button')?.focus({preventScroll:true});
+    document.querySelector('.atlas').scrollIntoView({block:'nearest'});
+  }
+  syncDock();
 });

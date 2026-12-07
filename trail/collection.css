@@ -12,7 +12,7 @@
 #appDock{display:none}.installed body{overscroll-behavior:none}.installed main>footer{display:none}
 .installed #appDock{position:fixed;z-index:4;inset:auto 0 0;display:flex;justify-content:center;gap:6px;padding:5px max(12px,env(safe-area-inset-right)) max(5px,env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left));background:#213c57;border-top:2px solid #9bb3c7}
 #appDock button{min-width:80px;max-width:150px;flex:1;min-height:44px;border:0;background:transparent;color:#f2f4ed;display:grid;justify-items:center;align-content:center;gap:1px;font:600 14px GameLabel,sans-serif}
-#appDock button:first-child{background:#335574;border-radius:8px}#appDock i{font:22px/1 sans-serif;color:#ffdf8c}
+#appDock button[aria-current="page"]{background:#335574;border-radius:8px}#appDock i{font:22px/1 sans-serif;color:#ffdf8c}
 .installed body{padding-bottom:calc(58px + env(safe-area-inset-bottom))}
 @media(max-width:760px),(max-height:520px){.installed body>main{height:calc(100dvh - 58px - env(safe-area-inset-bottom));padding-bottom:2px}}
 @media(prefers-reduced-motion:no-preference){.foilFace{animation:dealCard .32s ease-out}@keyframes dealCard{from{transform:translateY(7px) rotate(-2deg);opacity:.35}to{transform:none;opacity:1}}}
@@ -27,14 +27,12 @@
 .clueLandscape{height:clamp(44px,10dvh,94px);background-image:url(birthday-bay.webp);background-size:175%;background-position:var(--view,center);border-block:3px ridge #e1b268}
 #noteSheet .notePaper{border-radius:0 0 4px 4px;background:linear-gradient(125deg,#fff8de,#f4e7ca)}
 #noteSheet #followClue{color:#392319;background:#ffc17d;border:1px solid #995d35;border-bottom:3px solid #915331}
-#appDock button:first-child{box-shadow:inset 0 -2px #f3a055}#appDock i{color:#ffb978}
+#appDock button[aria-current="page"]{box-shadow:inset 0 -2px #f3a055}#appDock i{color:#ffb978}
 .binderShelf{border-top:2px solid #e69b59}
 @media(max-height:520px){.clueLandscape{height:32px}}
 @media(prefers-reduced-motion:reduce){.foilFace:after{display:none}}
 
 /* Nico's orange follows the route from the welcome screen to the next clue. */
-#bayWelcome .welcomeInner img{background:#ffb665;border:4px solid #ffab58;outline:1px solid #f8d6a0;outline-offset:4px;box-shadow:0 5px 18px #0d203d80}
-#bayWelcome .welcomeInner h2{color:#ffd9ab}
 #trainerSound{border-color:#c37a37;border-bottom:3px solid #e99346}
 #trainerSound[aria-pressed="true"]{background:#64381d;color:#fff1d9;border-color:#ffb062}
 #nextClue #noteTag{color:#ffc181}
@@ -44,3 +42,34 @@
 .restartGame{margin-top:16px;border-top:1px solid #b69a78;color:#423323}
 .restartGame summary{padding:14px 0;cursor:pointer;font:600 16px GameLabel,sans-serif}
 .restartGame p{margin:0 0 12px}.restartGame button{min-height:44px;border:1px solid #95532b;border-radius:6px;padding:6px 14px;background:#ffbc79;color:#382719;font:600 16px GameLabel,sans-serif}
+
+#bayWelcome{position:fixed;inset:0;z-index:10000;display:grid;overflow:auto;place-items:center;place-items:safe center;padding:clamp(12px,4vw,28px);box-sizing:border-box;background:linear-gradient(145deg,#edc8dbe6,#fbdcc7d6 50%,#e4cbecd9),url(birthday-bay.webp) center/cover;color:#492f46;text-align:center}
+.welcomeInner{position:relative;width:min(100%,440px);box-sizing:border-box;padding:clamp(16px,4vw,30px);border:2px solid #cc94a6;border-radius:22px;background:#fff6ed;box-shadow:inset 0 0 0 5px #fffdf5,0 5px 0 #ce9aab,0 16px 45px #71405e33}
+.welcomePhotos{display:flex;align-items:center;justify-content:center;gap:5px;margin:4px 3px 18px}
+.welcomePhoto,.welcomeAnime{width:44%;box-sizing:border-box;aspect-ratio:1.37;border:4px solid #fffdf7;border-radius:8px;box-shadow:0 2px 5px #67425a42;background-color:#cbe6ed}
+.welcomePhoto{height:auto;object-fit:cover;object-position:50% 33%;transform:rotate(-4deg)}
+.welcomeAnime{background-image:url(../Nico-Lv-30.png);background-position:50% 32%;background-size:112% auto;transform:rotate(4deg)}
+.welcomePhotos span{color:#d06438;font:22px/1 Georgia,serif}
+#bayWelcome h2{color:#503653;margin:0;font:italic 700 clamp(28px,7.7vw,43px)/1.1 CardTitle,Georgia,serif;letter-spacing:-.025em}
+#welcomeLetter,.welcomeSignature{font:400 clamp(21px,5.2vw,27px)/1.18 NicoHand,cursive;color:#5b4057}
+#welcomeLetter{margin:12px auto 8px;max-width:31ch}.welcomeSignature{display:block;color:#8a4530}
+#enterBay{min-height:44px;margin:18px auto 0;padding:6px 22px;border:1px solid #996039;border-radius:20px;background:#ffbf80;box-shadow:0 2px #a36846;color:#4c2a1c;font:600 17px GameLabel,sans-serif}
+#enterBay:disabled{background:#f2dfcd;box-shadow:none}
+#opening .openingDialogue{background:linear-gradient(130deg,#fff5e8,#f7e5ec)}#opening .scenePlace{border-left-color:#ffac63}
+@media(orientation:landscape) and (max-height:500px){.welcomeInner{width:min(95%,730px);display:grid;grid-template-columns:1fr 1.4fr;align-items:center;gap:3px 15px;padding:14px 20px}.welcomePhotos{grid-row:1/5;margin:0}#welcomeLetter{margin:3px}#enterBay{margin:5px auto 0}}
+.editionSwitch{display:block;width:100%;min-height:44px;margin-top:6px;border:1px solid #b57b42;border-radius:8px;background:#ffe2ae;color:#533126;font:600 16px GameLabel,sans-serif}
+.editionSwitch:disabled{color:#50354d}
+.huntSpark{position:absolute;z-index:2;display:grid;place-items:center;transform:translate(-50%,-50%);width:44px;height:44px;border:2px solid #fff6ca;border-radius:50%;box-shadow:0 0 0 2px #784b2c,0 0 16px 6px #ffd691;background:#75426e;color:#ffef9d;font:26px/1 Georgia,serif}
+.shinyEdition .foilFace{box-shadow:0 0 0 2px #ffbd72,0 0 0 3px #ae81b4,0 3px 12px #b39ed4}
+
+.installed dialog #appDock{position:sticky;bottom:0;padding:5px;gap:2px;border-radius:0 0 6px 6px}
+.installed dialog #appDock button{min-width:0}
+#appDock button,.foilTools>*,.editionSwitch,.huntSpark,#enterBay,.encActions button,button.close{touch-action:manipulation}
+#appDock button:active,.editionSwitch:active,.foilTools a:active,#enterBay:active{filter:brightness(.88)}
+#appDock button:focus-visible,.foilTools :focus-visible,.editionSwitch:focus-visible,.huntSpark:focus-visible{outline:3px solid #e08132;outline-offset:-3px}
+#binderView>.close,#enc>.close,#log>.close{min-width:44px;min-height:44px;z-index:3}
+#enc.caught,#binderView,#rewardScene[data-panel=cosmoFieldCard]{overflow-y:auto;overscroll-behavior:contain}
+/* Keep the card's ink when it is shown inside a dark encounter dialog. */
+:is(#enc,#rewardScene,#binderView) .foilBack p{color:#302637;text-shadow:none;opacity:1;line-height:1.32}
+:is(#enc,#rewardScene,#binderView) .foilBack small{color:#664326}
+:is(#enc,#rewardScene,#binderView) .foilBack b{color:#74381e}
