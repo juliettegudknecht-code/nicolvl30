@@ -7,7 +7,7 @@
     const gate = await fetch('./cosmo-catch.js');
     if (!gate.ok) throw new Error('Encounter unavailable');
     const gateSource = await gate.text();
-    const page = template.replace('</style>', '</style><link rel="stylesheet" href="./birthday-ui.css">').replace('</html>', () => '<script>' + gateSource + '</script></html>');
+    const page = template.replace('id="lock"','id="lock" inert').replace('<form id="gate"','<form onsubmit="return false" id="gate"').replace('</style>', '</style><link rel="stylesheet" href="./birthday-ui.css">').replace('</html>', () => '<script>' + gateSource + '</script></html>');
     document.open();
     document.write(page);
     document.close();

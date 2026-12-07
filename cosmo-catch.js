@@ -1,5 +1,6 @@
 (() => {
  const byId=id=>document.getElementById(id);
+ byId('lock').inert=false;
  const storageKey='nico-cosmo-caught';
  let caught=false;
  try{caught=sessionStorage.getItem(storageKey)==='yes'}catch{}
