@@ -953,3 +953,42 @@ body > #log[open] {
   border-radius: 50%;
 }
 .binderShelf h3 span { margin-left: auto }
+
+/* Seven trail pieces meet in the medal just before the number turns. */
+.pieceFlight {position:absolute;inset:0;z-index:3;pointer-events:none}
+.pieceFlight span {position:absolute;top:50%;left:50%;display:none;width:34px;height:34px;margin:-17px;place-items:center;border-radius:50%;border:2px solid #fff2bc;background:#f6bf62;color:#452d37;box-shadow:0 0 10px #ffdc9c}
+.pieceFlight canvas {width:28px;height:24px;image-rendering:pixelated}
+#rewardScene[data-panel=dateReveal] {width:100vw;max-width:none;height:100dvh;max-height:none;margin:0;padding:0;border:0;border-radius:0;overflow:auto;background:linear-gradient(#241831ad,#201629ed),url(habitat-beach.webp) center/cover}
+#dateReveal:not([hidden]) {display:grid;min-height:100%;align-content:safe center;justify-items:center;padding:50px 18px 24px}
+#dateReveal .close {position:fixed;top:max(8px,env(safe-area-inset-top));right:max(8px,env(safe-area-inset-right));width:44px;height:44px;background:#392540;color:white}
+.dateInvitation {width:min(100%,440px);display:grid;justify-items:center}
+.dateSnapshot {position:relative;width:min(64%,215px);padding:6px 6px 0;background:#fff4db;color:#483042;transform:rotate(-6deg);box-shadow:1px 5px 16px #160d20}
+.dateSnapshot img {width:100%;height:clamp(65px,17dvh,155px);display:block;object-fit:cover;object-position:center 38%}
+.dateSnapshot span,.ticketSignature {font:20px NicoHand,cursive}
+.invitationTicket {position:relative;width:100%;padding:20px 22px;text-align:center;border:2px solid #ffd88a;border-radius:8px;background:#fff0cd;color:#472b3c;box-shadow:0 7px 0 #925b38,0 14px 30px #1e1228}
+#dateReveal small {color:#794327;letter-spacing:.12em;font:700 15px GameLabel,sans-serif}
+#dateReveal h2 {margin:8px 0;color:#4e2b45;font:700 clamp(28px,6vw,44px)/1.02 CardTitle,serif}
+#dateReveal p {margin:10px 0;color:#4b3440;font:21px/1.18 NicoHand,cursive}
+.ticketSignature {display:block;margin-bottom:12px;color:#66304b}
+#claimDateTicket {min-height:46px;width:100%;border:1px solid #53203a;border-radius:5px;background:#713951;color:#fff7e2;font:700 20px GameLabel,sans-serif}
+@media(prefers-reduced-motion:no-preference){
+ #trainerMilestone:not([hidden]) .pieceFlight span {display:grid;animation:pieceToMedal .85s both}
+ @keyframes pieceToMedal {0%{transform:translate(var(--x),var(--y)) scale(.75);opacity:0}20%,45%{transform:translate(var(--x),var(--y));opacity:1}100%{transform:scale(.2);opacity:0}}
+ #trainerMilestone:not([hidden]) .newLevel {animation-delay:.55s}
+ #trainerMilestone:not([hidden]) .oldLevel {animation-duration:1.55s}
+ #dateReveal:not([hidden]) .dateSnapshot {animation:photoUnwrap .7s ease-out both}
+ #dateReveal:not([hidden]) .invitationTicket {animation:ticketUnwrap .75s .2s backwards}
+ @keyframes photoUnwrap {from{opacity:0;transform:translateY(32px) rotate(4deg)}}
+ @keyframes ticketUnwrap {from{opacity:0;transform:translateY(38px) rotate(-3deg)}}
+}
+@media(orientation:landscape) and (max-height:520px){
+ .dateInvitation {width:min(92%,710px);grid-template-columns:1fr 2fr;align-items:center}
+ .dateSnapshot {width:90%}.dateSnapshot img{height:25dvh}
+}
+
+@media(prefers-reduced-motion:no-preference){
+ #trainerMilestone:not([hidden]) .milestonePug {animation:cosmoVictoryHop .62s 1.36s both}
+ #trainerMilestone:not([hidden]) .milestoneMedal::after {content:"";position:absolute;inset:-6px;pointer-events:none;border:4px solid #fff1bb;border-radius:inherit;animation:medalRipple .75s 1.37s both}
+ @keyframes medalRipple {0%{transform:scale(.95);opacity:0}15%{opacity:.95}100%{transform:scale(1.65);opacity:0}}
+ @keyframes cosmoVictoryHop {0%,64%,100%{transform:none}32%{transform:translateY(-22%) rotate(-7deg)}82%{transform:translateY(-8%) rotate(3deg)}}
+}

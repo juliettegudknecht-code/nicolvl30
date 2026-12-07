@@ -4,11 +4,57 @@ const aura=chaseDialog.querySelector('.catchAura'),chaseText=chaseDialog.querySe
 let milestoneTimer;
 let chaseFrame=0,chaseStart=0,hasPack=false;
 const reward=get('rewardScene');
+// Short original reward sounds use the same mute preference as the theme.
+let rewardAudio;
+function rewardChime(notes, delay=0){
+  try {
+    if(document.hidden || localStorage.getItem('birthday-bay-music')==='off')return;
+    const Audio=window.AudioContext || window.webkitAudioContext;
+    if(!Audio)return;
+    rewardAudio ||= new Audio();
+    const play=()=>{
+      if(rewardAudio.state!=='running' || document.hidden || !reward.open)return;
+      const start=rewardAudio.currentTime+delay;
+      notes.forEach(([pitch,offset,length])=>{
+        const tone=rewardAudio.createOscillator(), gain=rewardAudio.createGain();
+        const t=start+offset;
+        tone.type='sine';tone.frequency.value=pitch;
+        gain.gain.setValueAtTime(.0001,t);
+        gain.gain.exponentialRampToValueAtTime(.065,t+.012);
+        gain.gain.exponentialRampToValueAtTime(.0001,t+length);
+        tone.connect(gain);gain.connect(rewardAudio.destination);
+        tone.start(t);tone.stop(t+length);
+        tone.onended=()=>{tone.disconnect();gain.disconnect()};
+      });
+    };
+    if(rewardAudio.state==='running')play();
+    else rewardAudio.resume().then(play).catch(()=>{});
+  }catch{}
+}
 function rewardPanel(id){
   for(const panel of reward.children)panel.hidden=panel.id!==id;
   reward.dataset.panel=id;
+  if(id==='trainerMilestone'){
+    const flight=get('trainerMilestone').querySelector('.pieceFlight');
+    flight.replaceChildren();
+    Array.from(get('milestonePieces').children).forEach((piece,i)=>{
+      const token=document.createElement('span'), icon=piece.querySelector('canvas');
+      if(icon){
+        const copy=icon.cloneNode();
+        copy.getContext('2d').drawImage(icon,0,0);
+        token.append(copy);
+      }else token.textContent=piece.textContent;
+      const angle=(i/7)*Math.PI*2;
+      token.style.setProperty('--x',(Math.cos(angle)*125)+'px');
+      token.style.setProperty('--y',(Math.sin(angle)*77)+'px');
+      token.style.animationDelay=(i*.09)+'s';
+      flight.append(token);
+    });
+  }
   if(!reward.open)reward.showModal();
   reward.scrollTop=0;
+  if(id==='trainerMilestone')rewardChime([[392,0,.16],[494,.19,.16],[587,.38,.2],[784,.62,.45],[988,.65,.45]],.58);
+  if(id==='dateReveal')rewardChime([[523,0,.3],[659,.16,.35],[880,.36,.6]],.12);
   const heading=get(id).querySelector('h2');
   if(heading){heading.tabIndex=-1;heading.focus({preventScroll:true})}
 }
@@ -103,11 +149,18 @@ get('dexPlans').onclick=()=>{get('log').close();openDates()};
 function openDates(){
   if(!birthdayOpen()){rewardPanel('birthdaySeal');tickGiftClock();return}
   const picks=birthdayPicks();
+  if(!picks.date && !sessionStorage.getItem('nico-date-ticket-open')){
+    rewardPanel('dateReveal');return;
+  }
   if(picks.date)displayDate(picks.date.kind,picks.date.place,'Our next date is picked!!');
   renderTrip(picks.trip);
   rewardPanel('dateScene');
   syncLastNote();
 }
+get('claimDateTicket').onclick=()=>{
+  sessionStorage.setItem('nico-date-ticket-open','yes');
+  openDates();
+};
 let giftClockTimer;
 function tickGiftClock(){
   clearTimeout(giftClockTimer);
@@ -169,7 +222,13 @@ function chooseDate(choice,message){
   const place=choice==='hibachi'?'Hibachi for two':get('datePlace').value.trim()||'Nico’s surprise date';
   if(!saveBirthdayPick('date',{kind:choice,place}))return;
   sessionStorage.setItem('nico-date',choice);
-  displayDate(choice,place,message);surpriseProgress();syncLastNote();
+  displayDate(choice,place,message);
+  const seal=get('dateTicket').querySelector('.pugSeal');
+  if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
+    seal.animate([{transform:'scale(1.7) rotate(-12deg)',opacity:0},{transform:'scale(.92) rotate(2deg)',opacity:1,offset:.72},{transform:'none'}],{duration:430});
+  }
+  rewardChime([[659,0,.17],[880,.12,.33]]);
+  surpriseProgress();syncLastNote();
 }
 function displayDate(choice,place,message){
   get('dateIdea').hidden=true;
