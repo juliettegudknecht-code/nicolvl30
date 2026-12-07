@@ -77,10 +77,13 @@ function openDexCard(stop,number){
   get('binderView').showModal();
 }
 function cardFile(stop,shiny=false){return 'cards/'+stop.name.toLowerCase()+(shiny?'-shiny':'')+'.jpg?v=53'}
-function renderFieldCard(slot,stop,number){
+function collectCard(stop){
   collected.add(stop.name);
   updateDexCount();
   try{localStorage.setItem(binderKey,JSON.stringify([...collected]))}catch{}
+}
+function renderFieldCard(slot,stop,number){
+  collectCard(stop);
   const card=get('fieldCardTemplate').content.firstElementChild.cloneNode(true);
   const art=card.querySelector('.foilPrint'),back=card.querySelector('.foilBack');
   art.src=cardFile(stop);
@@ -349,6 +352,8 @@ function showCaptureCard(stop,first){
   const index=stops.indexOf(stop);
   finished=true;cancelAnimationFrame(clock);
   get('enc').classList.add('caught');
+  get('throw').removeAttribute('aria-describedby');
+  ignoreClick=false;
   get('enc').setAttribute('aria-label',stop.name+' field card');
   get('encXP').hidden=!first;
   renderFieldCard(get('caughtCard'),stop,index+1);
@@ -366,7 +371,8 @@ function startEncounter(index,dex=false){
   resetThrow();select(index);
   const s=stops[active];finished=false;attempts=0;fromDex=dex;reviewingCard=caught.includes(s.name);
   get('enc').dataset.element=({Water:'tide',Fire:'ember','Dragon / Flying':'sky'})[s.type];drawCreature(get('critter'),s);get('speciesType').textContent='WILD '+s.type.toUpperCase()+' TYPE';get('species').textContent=s.name;
-  get('enc').classList.remove('caught');get('enc').setAttribute('aria-label',s.name+' encounter');get('encXP').hidden=true;get('result').textContent='Tap the Pokémon or flick up when the ring shrinks.';get('throw').textContent='Throw Poké Ball';
+  get('enc').classList.remove('caught');get('enc').setAttribute('aria-label',s.name+' encounter');get('encXP').hidden=true;get('result').textContent=s.place;get('throw').textContent='Throw Poké Ball';
+  get('throw').setAttribute('aria-describedby','throwHint');
   get('enc').showModal();
   if(reviewingCard){showCaptureCard(s,false);return}
   started=performance.now();animate(started);
@@ -375,20 +381,17 @@ function visitStop(index){
   if(!caught.includes(stops[index].name) && currentNote().key!==stops[index].name){showQuestHelp();return}
   document.querySelector('.terrain').dispatchEvent(new CustomEvent('walk-to-encounter',{detail:index}));
 }
-get('throw').onclick=()=>{
-  if(finished){get('enc').close();if(!reviewingCard)showNote();else if(fromDex)get('openLog').click();return}
+function throwBall(flick=false){
+  if(finished || get('throw').disabled)return;
   const s=stops[active];attempts++;
-  const sky=s.name==='Rayquaza';
-  const catchWindow=sky ? 0.30 : 0.42;
-  const maxThrows=sky ? 4 : 3;
-  if(phase(performance.now())>catchWindow && attempts<maxThrows){
+  if(!flick && attempts===1 && phase(performance.now())>0.78){
     get('enc').classList.add('ballMiss');get('throw').disabled=true;
     get('result').textContent=s.name+' dodged it! Try another Poké Ball.';
     throwTimer=setTimeout(resetThrow,450);return;
   }
   finished=true;cancelAnimationFrame(clock);
   const first=!caught.includes(s.name);
-  if(first){caught.push(s.name);try{sessionStorage.setItem('nico-bay-guide',JSON.stringify(caught))}catch{}}
+  if(first){collectCard(s);caught.push(s.name);try{sessionStorage.setItem('nico-bay-guide',JSON.stringify(caught))}catch{}}
   get('enc').classList.add('ballHit');get('throw').disabled=true;
   get('result').textContent='Gotcha, '+s.name+'!';
   select(active);
@@ -396,18 +399,34 @@ get('throw').onclick=()=>{
     resetThrow();showCaptureCard(s,first);get('throw').focus({preventScroll:true});
   },matchMedia('(prefers-reduced-motion: reduce)').matches?300:1050);
 };
-// Keep a flick that starts on the ball targeted to the native throw button.
-get('throw').addEventListener('pointerdown',event=>{
-  if(!finished && event.pointerType==='touch')event.currentTarget.setPointerCapture(event.pointerId);
+const encounter=get('enc'),ballButton=get('throw');
+let press=null,ignoreClick=false;
+ballButton.onclick=event=>{
+  if(event.detail && ignoreClick)return;
+  if(!finished){throwBall();return}
+  if(!encounter.classList.contains('caught'))return;
+  encounter.close();
+  if(!reviewingCard)showNote();else if(fromDex)get('openLog').click();
+};
+encounter.addEventListener('pointerdown',event=>{
+  if(finished || ballButton.disabled || !event.isPrimary || event.button!==0 || event.target.closest('.close'))return;
+  ignoreClick=false;
+  press={id:event.pointerId,x:event.clientX,y:event.clientY,ball:ballButton.contains(event.target)};
+  (press.ball?ballButton:encounter).setPointerCapture(event.pointerId);
 });
-let swipeStart=null;
-const arena=document.querySelector('.habitat');
-arena.addEventListener('pointerdown',event=>{if(finished)return;swipeStart={id:event.pointerId,y:event.clientY};arena.setPointerCapture(event.pointerId)});
-arena.addEventListener('pointerup',event=>{const r=get('ring').getBoundingClientRect();
-  const aimed=event.clientX>=r.left && event.clientX<=r.right && event.clientY>=r.top && event.clientY<=r.bottom;
-  if(swipeStart?.id===event.pointerId && (aimed || swipeStart.y-event.clientY>26) && !finished)get('throw').click();swipeStart=null});
-arena.addEventListener('pointercancel',()=>{swipeStart=null});
-get('enc').addEventListener('close',()=>{cancelAnimationFrame(clock);resetThrow();swipeStart=null});
+encounter.addEventListener('pointerup',event=>{
+  if(press?.id!==event.pointerId)return;
+  const {x,y,ball}=press;press=null;
+  const up=y-event.clientY,side=Math.abs(event.clientX-x);
+  if(up>=16 && up>=side*.45){ignoreClick=true;throwBall(true);return}
+  if(Math.max(Math.abs(up),side)>12){ignoreClick=true;return}
+  if(ball)return;
+  const target=get('ring').getBoundingClientRect(),pad=16;
+  if(event.clientX>=target.left-pad && event.clientX<=target.right+pad &&
+     event.clientY>=target.top-pad && event.clientY<=target.bottom+pad)throwBall();
+});
+encounter.addEventListener('pointercancel',()=>{press=null});
+encounter.addEventListener('close',()=>{cancelAnimationFrame(clock);resetThrow();press=null;ignoreClick=false});
 get('restartGame').onclick=()=>{
   for(const key of Object.keys(sessionStorage)){
     if(key.startsWith('nico-'))sessionStorage.removeItem(key);

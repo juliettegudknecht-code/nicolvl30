@@ -31,7 +31,7 @@ biscuit.onclick=()=>{
   if(!inRange(performance.now()) && tries<5){
     tries++;chaseText.textContent=tries===1?'He dodged it! Wait for the gold ring.':'He’s holding still now. Aim for his nose!';return;
   }
-  hasPack=true;sessionStorage.setItem('nico-cosmo-caught','yes');surpriseProgress();
+  hasPack=true;collectCard(cosmoCard);sessionStorage.setItem('nico-cosmo-caught','yes');surpriseProgress();
   cancelAnimationFrame(chaseFrame);chaseDialog.classList.add('caught');
   get('catchTitle').textContent='Gotcha, Cosmo!';
   chaseText.textContent='My little pug made it into your Dex. Of course it took a treat lol.';

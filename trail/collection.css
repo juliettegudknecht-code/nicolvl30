@@ -387,3 +387,79 @@ main .trailDock{background:#fff0db;border-color:#a76a43;border-top-color:#ce6b2f
 }
 #log .entry > div { min-width: 0; overflow-wrap: anywhere }
 #log h2 { padding-right: 40px }
+
+/* Keep catch instructions legible against every habitat. */
+#enc:not(.caught) .encActions {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  align-items: center;
+}
+#throwHint {
+  margin: 0;
+  padding: 6px 14px;
+  color: #fff9eb;
+  background: #203344;
+  border-radius: 12px;
+  text-align: center;
+  font: 500 14px/1.35 BayRoboto, sans-serif;
+}
+#throwHint strong, #throwHint span { display: block }
+#throwHint strong { color: #ffe1a0; font: 700 18px/1.3 GameLabel, sans-serif }
+#enc.caught #throwHint { display: none }
+#enc:not(.caught) #throw { flex: none; touch-action: none }
+#enc:not(.caught) #ring::before {
+  box-shadow: 0 0 0 2px #223843, inset 0 0 0 1px #223843;
+}
+:where(button, a, input, summary):focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 2px;
+  box-shadow: 0 0 0 7px #33243d;
+}
+@media (max-width: 760px) and (orientation: portrait) {
+  #enc:not(.caught) .wildInfo { background: #203446 }
+  #enc:not(.caught) .encActions { width: min(92%, 360px); gap: 12px }
+  #enc:not(.caught) .habitat::before {
+    display: block;
+    inset: 36% 0 auto;
+    height: 23%;
+    opacity: .86;
+    background: var(--bank);
+    clip-path: polygon(0 67%,8% 60%,17% 64%,28% 42%,37% 56%,45% 48%,58% 67%,72% 44%,85% 59%,94% 52%,100% 55%,100% 100%,0 100%);
+  }
+  #enc[data-element=tide] .habitat::after {
+    background: repeating-linear-gradient(176deg,transparent 0 21px,#fff4c72b 22px,transparent 24px),
+      linear-gradient(#68aca7,#285f69 58%,#203f53);
+  }
+  #enc:not(.caught) #ring {
+    box-shadow: 0 0 0 2px #263e4b, inset 0 0 0 1px #263e4b;
+  }
+  #enc:not(.caught) #throwHint { border: 1px solid #afbfc5; padding: 7px 14px }
+}
+@media (orientation: landscape) and (max-height: 520px) {
+  #enc:not(.caught) .encActions { gap: 4px }
+  #throwHint { font-size: 13px }
+}
+
+html:has(#enc[open]:not(.caught)),
+body:has(#enc[open]:not(.caught)) { overflow: hidden; overscroll-behavior: none }
+#enc:not(.caught) {
+  touch-action: none;
+  overscroll-behavior: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+#enc #throwHint { pointer-events: none }
+@media (max-width:760px) and (orientation:portrait) {
+  #enc:not(.caught) #throw:disabled { opacity: .7 }
+}
+@media (forced-colors: active) {
+  #enc:not(.caught) .encActions #throw {
+    font-size: 16px;
+    border: 2px solid ButtonText;
+    background: ButtonFace;
+    color: ButtonText;
+  }
+  #enc:not(.caught) #ring::before { border-color: Highlight }
+}
