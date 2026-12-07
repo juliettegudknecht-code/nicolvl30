@@ -3,7 +3,7 @@
   try {
     const response = await fetch('./birthday-template.txt');
     if (!response.ok) throw new Error('Pack unavailable');
-    const template = await response.text();
+    const template = (await response.text()).replaceAll('localStorage','sessionStorage');
     const gate = await fetch('./cosmo-catch.js');
     if (!gate.ok) throw new Error('Encounter unavailable');
     const gateSource = await gate.text();

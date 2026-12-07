@@ -10,13 +10,13 @@ A Christmas Eve birthday game for Nico, made by Juliette with a little help from
 2. Flick upward in the encounter or select **Toss a treat** when the ring shrinks. Cosmo helps if your first two throws miss.
 3. Earn 100 XP for each new creature. Open the **Dex** to see who you’ve found. All three encounters add up to 300 XP.
 
-You can explore the stops in any order from the couch. The map uses illustrated locations and requires no GPS permission. Your field guide saves in the current browser on the current device.
+You can explore the stops in any order from the couch. The map uses illustrated locations and requires no GPS permission. The map and pack share progress during one playthrough. A fresh visit or refresh starts a new game, including the starter, Dex, XP, kisses, and card unlock.
 
 Tap Juliette on the map to talk. Each first catch adds a personal memory to the Dex. Choose **Catch Cosmo** to follow him to the birthday pack.
 
 ## The birthday pack
 
-Choose a starter, enter **Nico** as the trainer name, and use the Rare Candy to reach level 30. Cosmo has the card. Open the sealed pack and toss him a biscuit when the ring turns gold. Catch him once to unlock the card on this device. The pack also includes Juliette’s letter, Cosmo’s treat game, a sunset drive, a ramen mission, and a choice for the next date.
+Choose a starter, enter **Nico** as the trainer name, and use the Rare Candy to reach level 30. Cosmo has the card. Open the sealed pack and toss him a biscuit when the ring turns gold. Catch him to unlock the card for this playthrough. The pack also includes Juliette’s letter, Cosmo’s treat game, a sunset drive, a ramen mission, and a choice for the next date.
 
 ## Desktop, mobile, and installed play
 

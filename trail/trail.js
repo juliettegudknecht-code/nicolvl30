@@ -86,7 +86,7 @@ const stops = [
 const get=id=>document.getElementById(id);
 let caught=[];
 try {
-  const saved=JSON.parse(localStorage.getItem('nico-bay-guide') || '[]');
+  const saved=JSON.parse(sessionStorage.getItem('nico-bay-guide') || '[]');
   if(Array.isArray(saved)) caught=stops.filter(s=>(saved.includes(s.name)||saved.includes(s.legacy))).map(s=>s.name);
 } catch {}
 let active=Math.max(0,stops.findIndex(s=>!caught.includes(s.name)));
@@ -134,7 +134,7 @@ get('throw').onclick=()=>{
   }
   finished=true;cancelAnimationFrame(clock);
   const first=!caught.includes(s.name);
-  if(first){caught.push(s.name);try{localStorage.setItem('nico-bay-guide',JSON.stringify(caught))}catch{}}
+  if(first){caught.push(s.name);try{sessionStorage.setItem('nico-bay-guide',JSON.stringify(caught))}catch{}}
   get('result').textContent=first?'Caught '+s.name+'! +100 XP · '+s.keepsake:'Hey, '+s.name+'!';
   get('throw').textContent=caught.length===3?'Return to the bay':'Next trail stop →';select(active);
 };
@@ -200,4 +200,4 @@ async function loadTrainerPortraits(){
   }catch{}
 }
 loadTrainerPortraits();
-try{if(localStorage.getItem('nico-cosmo-caught')==='yes'){document.querySelector('.gift strong').textContent='My card';document.querySelector('.objective').textContent='Caught Cosmo! Birthday card unlocked.'}}catch{}
+try{if(sessionStorage.getItem('nico-cosmo-caught')==='yes'){document.querySelector('.gift strong').textContent='My card';document.querySelector('.objective').textContent='Caught Cosmo! Birthday card unlocked.'}}catch{}

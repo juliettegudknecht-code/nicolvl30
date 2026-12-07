@@ -2,7 +2,7 @@
  const byId=id=>document.getElementById(id);
  const storageKey='nico-cosmo-caught';
  let caught=false;
- try{caught=localStorage.getItem(storageKey)==='yes'}catch{}
+ try{caught=sessionStorage.getItem(storageKey)==='yes'}catch{}
  const dialog=document.createElement('dialog');
  dialog.id='cosmoEncounter';
  dialog.setAttribute('aria-labelledby','catchTitle');
@@ -30,7 +30,7 @@
    if(progress(performance.now())>target() && tries<5){
      tries++;feedback.textContent=tries===1?'He dodged it! Wait for the gold ring.':'Cosmo is getting closer. Try another biscuit.';return;
    }
-   caught=true;if(window.pikaCall)window.pikaCall();try{localStorage.setItem(storageKey,'yes')}catch{}
+   caught=true;if(window.pikaCall)window.pikaCall();try{sessionStorage.setItem(storageKey,'yes')}catch{}
    cancelAnimationFrame(frame);aura.classList.add('gold');dialog.classList.add('caught');
    byId('catchTitle').textContent='Caught Cosmo!';feedback.textContent='Piiiiikaaaa! Cosmo dropped your birthday pack.';
    toss.textContent='Open my birthday card';byId('view').textContent='Reveal your Pokémon card';document.querySelector('.tear').textContent='Open your birthday card ▸';
