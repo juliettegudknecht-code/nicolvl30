@@ -231,13 +231,19 @@ function showCaptureCard(stop,first){
   renderFieldCard(get('caughtCard'),stop,index+1);
   get('throw').textContent=first?'Unfold my clue':fromDex?'Back to Dex':'Back to map';
 }
+let throwTimer;
+function resetThrow(){
+  clearTimeout(throwTimer);
+  get('enc').classList.remove('ballHit','ballMiss');
+  get('throw').disabled=false;
+}
 function startEncounter(index,dex=false){
   if(document.querySelector('dialog[open]'))return;
   if(!caught.includes(stops[index].name) && currentNote().key!==stops[index].name){showQuestHelp();return}
-  select(index);
+  resetThrow();select(index);
   const s=stops[active];finished=false;attempts=0;fromDex=dex;reviewingCard=caught.includes(s.name);
   get('enc').dataset.element=({Water:'tide',Fire:'ember','Dragon / Flying':'sky'})[s.type];drawCreature(get('critter'),s);get('speciesType').textContent='WILD '+s.type.toUpperCase()+' TYPE';get('species').textContent=s.name;
-  get('enc').classList.remove('caught');get('enc').setAttribute('aria-label',s.name+' encounter');get('encXP').hidden=true;get('result').textContent='Flick up or toss when the ring shrinks.';get('throw').textContent='Toss a treat';
+  get('enc').classList.remove('caught');get('enc').setAttribute('aria-label',s.name+' encounter');get('encXP').hidden=true;get('result').textContent='Tap the Pokémon or flick up when the ring shrinks.';get('throw').textContent='Throw Poké Ball';
   get('enc').showModal();
   if(reviewingCard){showCaptureCard(s,false);return}
   started=performance.now();animate(started);
@@ -249,24 +255,32 @@ function visitStop(index){
 get('throw').onclick=()=>{
   if(finished){get('enc').close();if(!reviewingCard)showNote();else if(fromDex)get('openLog').click();return}
   const s=stops[active];attempts++;
-  const treat=document.createElement('i');treat.className='flyingTreat';document.querySelector('.habitat').append(treat);treat.animate([{bottom:'4%',transform:'rotate(-30deg) scale(1.6)'},{bottom:'65%',transform:'rotate(100deg) scale(.95)',offset:.7},{bottom:'49%',transform:'rotate(150deg) scale(.55)'}],{duration:430,easing:'ease-out'}).finished.then(()=>treat.remove());
   const sky=s.name==='Rayquaza';
   const catchWindow=sky ? 0.30 : 0.42;
   const maxThrows=sky ? 4 : 3;
   if(phase(performance.now())>catchWindow && attempts<maxThrows){
-    get('result').textContent=attempts===maxThrows-1?'Cosmo has its attention! Toss one more treat.':'Missed! Toss when the ring shrinks.';return;
+    get('enc').classList.add('ballMiss');get('throw').disabled=true;
+    get('result').textContent=s.name+' dodged it! Try another Poké Ball.';
+    throwTimer=setTimeout(resetThrow,450);return;
   }
   finished=true;cancelAnimationFrame(clock);
   const first=!caught.includes(s.name);
   if(first){caught.push(s.name);try{sessionStorage.setItem('nico-bay-guide',JSON.stringify(caught))}catch{}}
-  showCaptureCard(s,first);select(active);
+  get('enc').classList.add('ballHit');get('throw').disabled=true;
+  get('result').textContent='Gotcha, '+s.name+'!';
+  select(active);
+  throwTimer=setTimeout(()=>{
+    resetThrow();showCaptureCard(s,first);get('throw').focus({preventScroll:true});
+  },matchMedia('(prefers-reduced-motion: reduce)').matches?300:1050);
 };
 let swipeStart=null;
 const arena=document.querySelector('.habitat');
 arena.addEventListener('pointerdown',event=>{if(finished)return;swipeStart={id:event.pointerId,y:event.clientY};arena.setPointerCapture(event.pointerId)});
-arena.addEventListener('pointerup',event=>{if(swipeStart?.id===event.pointerId && swipeStart.y-event.clientY>26 && !finished)get('throw').click();swipeStart=null});
+arena.addEventListener('pointerup',event=>{const r=get('ring').getBoundingClientRect();
+  const aimed=event.clientX>=r.left && event.clientX<=r.right && event.clientY>=r.top && event.clientY<=r.bottom;
+  if(swipeStart?.id===event.pointerId && (aimed || swipeStart.y-event.clientY>26) && !finished)get('throw').click();swipeStart=null});
 arena.addEventListener('pointercancel',()=>{swipeStart=null});
-get('enc').addEventListener('close',()=>cancelAnimationFrame(clock));
+get('enc').addEventListener('close',()=>{cancelAnimationFrame(clock);resetThrow();swipeStart=null});
 get('openLog').onclick=()=>{
   get('entries').replaceChildren();
   stops.forEach((s,i)=>{

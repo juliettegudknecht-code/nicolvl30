@@ -6,13 +6,13 @@ A Christmas Eve birthday game from Juliette to Nico. Cosmo has made off with a b
 
 ## Start on the map
 
-A two-panel Christmas Eve scene opens on the pier. Choose **Next** to see where Cosmo goes, or **Skip intro** to start walking. The little treasure chest under Nico’s progress bar holds Juliette’s current handwritten clue. Tap the chest or Juliette on the map to read it. The nine notes lead through the bay in order. Explore freely between stops. Each first catch adds a numbered trading card to the Dex. Open any collected card again from the Dex.
+A two-panel Christmas Eve scene opens on the pier. Choose **Next** to see where Cosmo goes, or **Skip intro** to start walking. The little treasure chest under Nico’s progress bar holds Juliette’s current handwritten clue. Tap the chest or Juliette on the map to read it. The nine notes lead through the bay in order. Explore freely between stops. The Poké Ball closes around each catch and wobbles before the card appears. Each first catch adds a numbered trading card to the Dex. Open any collected card again from the Dex.
 
 | Action | Phone or tablet | Desktop |
 | --- | --- | --- |
 | Walk | Tap a treat path, swipe, or open D-pad below the map | Click a path or use the arrow keys or WASD |
 | Approach a Pokémon | Tap its map marker or walk to its stop | Click its marker or walk to its stop |
-| Catch | Flick up or tap the throw button when the ring shrinks | Click the throw button |
+| Catch | Tap the Pokémon, flick up or choose **Throw Poké Ball** when the ring shrinks | Click the throw button |
 | Hear Pikachu | Tap Cosmo or Pikachu | Click either buddy |
 | Reread a clue | Tap Juliette or her treasure chest | Click either, or focus it and press Enter |
 
