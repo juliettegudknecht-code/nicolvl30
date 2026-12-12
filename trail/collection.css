@@ -1251,3 +1251,25 @@ main>.trailDock .mapGames button{font-size:12px;letter-spacing:-.12em;overflow-w
 #festPhotoView figure { margin:0 }
 #festPhotoView img { display:block;max-width:100%;height:auto;max-height:76dvh;object-fit:contain;margin:auto }
 #festPhotoView figcaption { text-align:center;font:24px NicoHand,cursive;padding:5px }
+#manateeView { width:min(94vw,540px); max-height:92dvh; overflow:auto; background:#fff4dc;color:#23484a }
+#manateeView section { padding:15px }
+#manateeView h2 { margin:8px 42px 14px 0;color:#17464b }
+.moteWindow { position:relative;border:3px solid #245358;border-radius:36% 36% 6px 6px / 12% 12% 6px 6px; overflow:hidden }
+.moteWindow img { display:block;width:100%;height:auto }
+.moteWindow button { position:absolute;bottom:7%;left:8%;min-height:44px;background:#173d43e8;color:white;border:1px solid #a7f4db;border-radius:22px;padding:6px 12px }
+.moteWindow button+button { left:auto;right:8% }
+.moteWindow button:disabled { color:#d7ffdb;background:#23493f }
+#manateeView #manateeNote { color:#23484a;font:22px/1.2 NicoHand,cursive }
+#rewardScene #wishCake { margin:14px 0;padding:14px;text-align:center;color:#472839;background:linear-gradient(150deg,#fff1d1,#fadae1);border:2px solid #b77578;border-radius:12px }
+#rewardScene #wishCake h3 { margin:0;color:#542d47;font:italic 700 25px CardTitle,sans-serif }
+#rewardScene #wishWords { margin:6px 0;color:#472839;font:20px/1.2 NicoHand,cursive }
+.cakeTop { display:flex;justify-content:center;gap:10px;max-width:248px;margin:20px auto 10px;padding-bottom:13px;border-bottom:9px solid #b36578;border-radius:16%;background:linear-gradient(transparent 55%,#fff5d2 56% 65%,#f2b2aa 66%) }
+.cakeTop button { position:relative;width:44px;height:48px;background:repeating-linear-gradient(135deg,#a54a66 0 7px,#88405b 8px 12px);border:2px solid #71364f;color:white;border-radius:5px;font-size:20px;cursor:pointer }
+.cakeTop button::before { content:'';position:absolute;width:10px;height:16px;bottom:100%;left:calc(50% - 5px);border-radius:75% 20% 65% 40%;background:#ffb736;box-shadow:0 0 7px #fb9640 }
+.cakeTop button:disabled::before { height:4px;width:2px;left:50%;background:#493139;box-shadow:none }
+.giftSong { display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px 12px }
+.giftSong a {color:#633249;font:600 15px GameLabel,sans-serif}
+.giftSong button,#relightCake { min-height:44px;padding:7px 12px;background:#583448;color:#fff5dc;border:1px solid #563044;border-radius:7px }
+#relightCake {margin:4px auto 10px}
+#relightCake[hidden]{display:none}
+@media(prefers-reduced-motion:no-preference){.allOut .cakeTop{animation:cakeCheer .55s ease-out}@keyframes cakeCheer{40%{transform:translateY(-5px) rotate(-2deg)}70%{transform:rotate(2deg)}}}

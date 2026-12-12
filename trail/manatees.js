@@ -15,11 +15,30 @@
  }
  const by=id=>document.getElementById(id), pod=by('manatees'),dialog=by('manateeView');
  const revisit=by('revisitManatees'),action=by('logManatee');
- [...pod.querySelectorAll('canvas'),by('manateePortrait'),by('manateeCalf'),revisit.querySelector('canvas')].forEach(draw);
+ [...pod.querySelectorAll('canvas'),revisit.querySelector('canvas')].forEach(draw);
  let seen=false;
  try{seen=sessionStorage.getItem('nico-manatee')==='seen'}catch{}
  revisit.hidden=!seen;
+ const spots=[...dialog.querySelectorAll('[data-animal]')];
+ const note=by('manateeNote');
+ for(const spot of spots){
+   spot.onclick=()=>{
+     spot.disabled=true;
+     spot.textContent=spot.dataset.animal==='mother'?'Mom spotted ✓':'Calf spotted ✓';
+     note.textContent=spot.dataset.animal==='mother'?'Mom glides past the grass. Look at that big paddle tail!':'A little whiskered nose comes up for air right beside mom.';
+     if(spots.every(button=>button.disabled)){
+       note.textContent+=' Got both! These are your coworkers now hehe ♡';
+       action.disabled=false;
+     }
+   };
+ }
  function openSighting(fromDex){
+   for(const spot of spots){
+     spot.disabled=false;
+     spot.textContent=spot.dataset.animal==='mother'?'Spot mom':'Spot calf';
+   }
+   note.textContent='Look through the aquarium window. Can you spot both manatees?';
+   action.disabled=!seen;
    action.textContent=fromDex?'Back to Field Dex':seen?'Back to the bay':'Log sighting';
    if(!dialog.open)dialog.showModal();
  }

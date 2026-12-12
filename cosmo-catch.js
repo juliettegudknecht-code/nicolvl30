@@ -31,10 +31,40 @@ function rewardChime(notes, delay=0){
     else rewardAudio.resume().then(play).catch(()=>{});
   }catch{}
 }
+const wishCake=get('wishCake'), candles=[...wishCake.querySelectorAll('.cakeTop button')];
+const wishes=[
+  'My wish for you: a whole year of coming home with manatee stories for me.',
+  'Another festival, another cheese board, and you across the table from me. Yes please.',
+  'I hope thirty feels as sweet as you make my days, handsome.'
+];
+candles.forEach((candle,index)=>{
+  candle.onclick=()=>{
+    candle.disabled=true;
+    const finished=candles.every(item=>item.disabled);
+    get('wishWords').textContent=wishes[index]+(finished?' Happy 30th!! Come collect your birthday kisses ♡':'');
+    wishCake.classList.toggle('allOut',finished);
+    get('relightCake').hidden=!finished;
+    if(finished)rewardChime([[523,0,.15],[659,.14,.18],[784,.31,.3]]);
+  };
+});
+get('relightCake').onclick=()=>{
+  for(const candle of candles)candle.disabled=false;
+  wishCake.classList.remove('allOut');
+  get('wishWords').textContent='One more wish? Tap a candle, birthday boy.';
+  get('relightCake').hidden=true;
+  candles[0].focus();
+};
 function rewardPanel(id){
   for(const panel of reward.children)panel.hidden=panel.id!==id;
   reward.dataset.panel=id;
   window.setCosmoMusic?.(id==='cosmoEncounter');
+  const giftHost={birthdaySeal:'.birthdayMessage',dateReveal:'.invitationTicket',dateScene:'section',card:'.card-actions'}[id];
+  if(giftHost){
+    const host=get(id).querySelector(giftHost);
+    if(id==='card')host.before(wishCake);
+    else host.append(wishCake);
+  }
+  window.setGiftMusic?.(Boolean(giftHost));
   if(id==='trainerMilestone'){
     const flight=get('trainerMilestone').querySelector('.pieceFlight');
     flight.replaceChildren();
@@ -59,7 +89,7 @@ function rewardPanel(id){
   const heading=get(id).querySelector('h2');
   if(heading){heading.tabIndex=-1;heading.focus({preventScroll:true})}
 }
-reward.addEventListener('close', () => { if(!reward.open) window.setCosmoMusic?.(false); });
+reward.addEventListener('close', () => { if(!reward.open){window.setCosmoMusic?.(false);window.setGiftMusic?.(false)} });
 function ringSize(now){return (1+Math.cos((now-chaseStart)*Math.PI/1150))/2}
 function inRange(now){return ringSize(now)<=.7}
 function drawChase(now){

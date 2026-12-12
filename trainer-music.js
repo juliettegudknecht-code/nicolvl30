@@ -62,6 +62,7 @@
   window.setCosmoMusic = connectEncounter('cosmoTune','cosmoMusic','Cosmo’s tune');
   window.setFestivalMusic = connectEncounter('festTune','festMusic','Worst Way');
 
+  window.setGiftMusic = connectEncounter('giftTune','giftMusic','Birthday');
   window.comicMusic = {
     Naruto: connectEncounter('narutoTune','narutoMusic','GO!!!'),
     Frieren: connectEncounter('frierenTune','frierenMusic','Yuusha')
