@@ -1244,3 +1244,10 @@ main>.trailDock .mapGames button{font-size:12px;letter-spacing:-.12em;overflow-w
 .comicMusic:not([hidden]) { display:flex; align-items:center; flex-wrap:wrap; gap:6px 12px; margin:0 0 10px }
 .comicMusic button { min-height:44px; padding:5px 12px; border:1px solid #583947; border-radius:6px; background:#493144; color:#fff5df; font:600 16px GameLabel,sans-serif }
 .comicMusic a { color:#5b344c;font:600 15px GameLabel,sans-serif }
+#festSnapshot { display:flex;align-items:center;gap:12px;width:100%;margin-top:16px;padding:7px 12px 7px 7px;text-align:left;border:1px solid #a47d69;border-radius:5px;background:#fff9e9;color:#493043;font:22px/1.15 NicoHand,cursive }
+#festSnapshot img { width:54px;height:66px;object-fit:cover;border:3px solid white;box-shadow:1px 2px 4px #533b4233;transform:rotate(-3deg) }
+#festSnapshot b { margin-left:auto }
+#festPhotoView { padding:8px;max-width:94vw;max-height:94dvh;background:#fff5df;color:#493043 }
+#festPhotoView figure { margin:0 }
+#festPhotoView img { display:block;max-width:100%;height:auto;max-height:76dvh;object-fit:contain;margin:auto }
+#festPhotoView figcaption { text-align:center;font:24px NicoHand,cursive;padding:5px }

@@ -4,6 +4,7 @@
   const dex = document.getElementById('festDex');
   const encore = document.getElementById('festEncore');
   const status = document.getElementById('festStatus');
+  document.getElementById('festSnapshot').onclick = () => document.getElementById('festPhotoView').showModal();
   const pads = document.getElementById('festPads');
   const stage = dialog.querySelector('.festStage');
   const cue = stage.querySelector('span');
