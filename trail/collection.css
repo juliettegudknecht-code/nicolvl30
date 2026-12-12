@@ -1310,3 +1310,9 @@ main>.trailDock .mapGames button{font-size:12px;letter-spacing:-.12em;overflow-w
 .cardPaging { display:flex; align-items:center; justify-content:space-between; gap:8px; margin:10px 0 0 }
 .cardPaging button { min-height:44px; padding:6px 12px; border:1px solid #4c6569; border-radius:6px; background:#29424e; color:#fff5dc; font:600 16px GameLabel,sans-serif }
 .cardPaging span { color:#30434a;font:600 15px GameLabel,sans-serif }
+
+#festival #festStatus { font:600 18px/1.35 GameLabel,sans-serif; color:#45273b }
+#festEncore { width:100%; min-height:46px }
+#festival .festStage[data-move] span { left:8px;top:auto;bottom:8px;padding:3px 8px;background:#33243e;color:white;border-radius:5px;font:600 15px GameLabel,sans-serif;opacity:1;text-shadow:none }
+#festPads button[data-next],#comicChoices button[data-next] { color:#302339;background:#ffe196;border:2px solid #654123;box-shadow:0 2px 0 #654123 }
+#festPads button[data-next]::before,#comicChoices button[data-next]::before { content:"";display:inline-block;margin-right:5px;border-block:5px solid transparent;border-left:7px solid currentColor }

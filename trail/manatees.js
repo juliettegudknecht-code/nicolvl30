@@ -26,6 +26,8 @@
      spot.disabled=true;
      spot.textContent=spot.dataset.animal==='mother'?'Mom spotted ✓':'Calf spotted ✓';
      note.textContent=spot.dataset.animal==='mother'?'Mom glides past the grass. Look at that big paddle tail!':'A little whiskered nose comes up for air right beside mom.';
+     const remaining=spots.find(button=>!button.disabled);
+     if(remaining)note.textContent+=' Next, tap “'+remaining.textContent+'”.';
      if(spots.every(button=>button.disabled)){
        note.textContent+=' Got both! These are your coworkers now hehe ♡';
        if(!seen){
@@ -43,7 +45,7 @@
      spot.disabled=false;
      spot.textContent=spot.dataset.animal==='mother'?'Spot mom':'Spot calf';
    }
-   note.textContent='Look through the aquarium window. Can you spot both manatees?';
+   note.textContent='Tap “Spot mom” and “Spot calf” to log the pair and earn their card.';
    action.disabled=!seen;
    action.textContent=fromDex?'Back to Field Dex':seen?'Back to the bay':'Spot both manatees';
    encounterPrint(by('sightingCard'),'Manatees');

@@ -57,6 +57,13 @@
  function playPath(path){
    panel(1,path.effect);
    let step=0;
+   function markNext(){
+     for(const button of choices.children){
+       const next=button.textContent===path.moves[step];
+       button.toggleAttribute('data-next',next);
+       if(next)button.focus();
+     }
+   }
    by('cameoText').textContent=path.line+' First: '+path.moves[0]+'.';
    buttons([path.moves[2],path.moves[0],path.moves[1]],(move,button)=>{
      if(move!==path.moves[step]){
@@ -65,7 +72,7 @@
      button.disabled=true;step++;
      if(step<path.moves.length){
        by('cameoText').textContent=move+' ✓  Next: '+path.moves[step]+'.';
-       choices.querySelector('button:not(:disabled)').focus();return;
+       markNext();return;
      }
      by('cameoText').textContent=path.end;
      choices.replaceChildren();
@@ -74,7 +81,7 @@
      take.focus();
      encounterPrint(by('comicCard'),who.name,true);
    });
-   choices.firstElementChild.focus();
+   markNext();
  }
  function openComic(cast){
    who=cast;dialog.dataset.guest=cast.name;

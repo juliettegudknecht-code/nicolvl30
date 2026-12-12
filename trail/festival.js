@@ -22,21 +22,28 @@
   try { seen = sessionStorage.getItem('nico-country-fest') === 'seen'; } catch {}
   dex.hidden = !seen;
 
-  function prompt() {
-    status.textContent = 'Echo her moves: ' + phrase.join(' → ') + '. Beat ' + (beat+1) + ' of 3.';
-    cue.textContent = symbols[phrase[beat]];
-    stage.dataset.move = phrase[beat];
+  function prompt(retry=false) {
+    const move=phrase[beat];
+    status.textContent=(retry?'Try again. ':'')+'Move '+(beat+1)+' of 3 · Tap “'+move+'”.';
+    cue.textContent=symbols[move]+' '+move;
+    stage.dataset.move=move;
+    for(const button of pads.children){
+      const next=button.textContent===move;
+      button.toggleAttribute('data-next',next);
+      if(next)button.focus({preventScroll:true});
+    }
   }
   function openFestival() {
     stage.dataset.move = 'Two-step';
     dialog.classList.remove('singing');
     pads.hidden = true;
     encore.hidden = false;
-    encore.textContent = seen ? 'Play another encore' : 'Join the line dance';
-    status.textContent = '';
+    encore.textContent = seen ? 'Dance again' : 'Start the dance';
+    status.textContent = collected.has('Jigglypuff') ? 'Follow three moves to play the dance again.' : 'Match three moves to earn Jigglypuff’s card. Take your time.';
     cue.textContent = '♫';
     encounterPrint(document.getElementById('festivalCard'),'Jigglypuff');
     dialog.showModal();
+    dialog.scrollTop=0;
     window.setFestivalMusic?.(true);
   }
   document.getElementById('festPin').onclick = dex.onclick = openFestival;
@@ -52,13 +59,13 @@
     pads.hidden = false;
     encore.hidden = true;
     prompt();
-    pads.firstElementChild.focus();
+
   };
   pads.onclick = event => {
     const pad = event.target.closest('button');
     if (!pad || pads.hidden) return;
     if (pad.textContent !== phrase[beat]) {
-      status.textContent = 'Try '+phrase[beat]+' with Jigglypuff! '+phrase.join(' → ');
+      prompt(true);
       return;
     }
     beat++;
@@ -72,7 +79,7 @@
     cue.textContent = '♫';
     status.textContent = 'Nice two-step, Nico! Jigglypuff’s card is in your Field Dex.';
     encore.hidden = false;
-    encore.textContent = 'Back from the fest';
+    encore.textContent = document.getElementById('log').open ? 'Back to Field Dex' : 'Back to the map';
     encore.focus();
     encounterPrint(document.getElementById('festivalCard'),'Jigglypuff',true);
   };
