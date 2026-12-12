@@ -1,5 +1,5 @@
 const prefix = 'nicolvl30-birthday-';
-const cacheName = prefix + 'v100';
+const cacheName = prefix + 'v104';
 const home = new URL('./', self.registration.scope).href;
 self.addEventListener('install', event => {
   event.waitUntil(caches.open(cacheName).then(cache =>

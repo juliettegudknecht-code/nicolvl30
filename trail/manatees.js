@@ -29,6 +29,7 @@
      if(spots.every(button=>button.disabled)){
        note.textContent+=' Got both! These are your coworkers now hehe ♡';
        action.disabled=false;
+       encounterPrint(by('sightingCard'),'Manatees',true);
      }
    };
  }
@@ -40,12 +41,12 @@
    note.textContent='Look through the aquarium window. Can you spot both manatees?';
    action.disabled=!seen;
    action.textContent=fromDex?'Back to Field Dex':seen?'Back to the bay':'Log sighting';
+   encounterPrint(by('sightingCard'),'Manatees');
    if(!dialog.open)dialog.showModal();
  }
  pod.onclick=()=>openSighting(false);
  revisit.onclick=()=>openSighting(true);
  action.onclick=()=>{
-   earnEncounterCard('Manatees');
    if(!seen){
      seen=true;revisit.hidden=false;
      try{sessionStorage.setItem('nico-manatee','seen')}catch{}

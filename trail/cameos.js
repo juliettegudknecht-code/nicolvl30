@@ -72,6 +72,7 @@
      take.hidden=false;
      take.textContent=owned.has(who.name)?'Finish comic':'Take '+who.charm.toLowerCase()+' & unfold note';
      take.focus();
+     encounterPrint(by('comicCard'),who.name,true);
    });
    choices.firstElementChild.focus();
  }
@@ -84,6 +85,7 @@
    take.hidden=true;panel(0,'');
    buttons(comic.paths.map(path=>path.name),name=>playPath(comic.paths.find(path=>path.name===name)));
    for(const bar of dialog.querySelectorAll('.comicMusic'))bar.hidden=bar.dataset.theme!==cast.name;
+   encounterPrint(by('comicCard'),cast.name);
    dialog.showModal();dialog.scrollTop=0;
    window.comicMusic?.[cast.name]?.(true);
  }
@@ -92,7 +94,7 @@
    const face=document.createElement('canvas');face.width=face.height=20;portrait(face,cast);btn.append(face);by('cameos').append(btn);
    btn.onclick=()=>{if(!owned.has(cast.name)&&currentNote().key!==cast.name){showQuestHelp();return}openComic(cast)};
  }
- by('takeCharm').onclick=()=>{const first=!owned.has(who.name);owned.add(who.name);earnEncounterCard(who.name);try{sessionStorage.setItem('nico-charms',JSON.stringify([...owned]))}catch{}list();dialog.close();surpriseProgress();if(first)showNote()};
+ by('takeCharm').onclick=()=>{const first=!owned.has(who.name);owned.add(who.name);try{sessionStorage.setItem('nico-charms',JSON.stringify([...owned]))}catch{}list();dialog.close();surpriseProgress();if(first)showNote()};
  dialog.addEventListener('close',()=>{if(!dialog.open)window.comicMusic?.[who.name]?.(false)});
  list();
 })();

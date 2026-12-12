@@ -7,7 +7,7 @@ const duoPairs=[
 ];
 let duoWon=false;
 try{duoWon=localStorage.getItem(duoKey)==='yes'}catch{}
-const shinyCardNote='Look at us, Nico!! I was going to frame our Mote selfie and now we’re a shiny Pokémon card lol. ♡ Juliette';
+const shinyCardNote='Our Mote selfie and the card it turned into.';
 function duoLabel(){return duoWon?'✦ Open our shiny card':'✦ Unlock our shiny card'}
 function updateDuoLabels(){
   get('duoFromReward').textContent=duoLabel();

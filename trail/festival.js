@@ -35,6 +35,7 @@
     encore.textContent = seen ? 'Play another encore' : 'Join the line dance';
     status.textContent = '';
     cue.textContent = '♫';
+    encounterPrint(document.getElementById('festivalCard'),'Jigglypuff');
     dialog.showModal();
     window.setFestivalMusic?.(true);
   }
@@ -62,7 +63,6 @@
     }
     beat++;
     if (beat < phrase.length) { prompt(); return; }
-    earnEncounterCard('Jigglypuff');
     seen = true;
     try { sessionStorage.setItem('nico-country-fest', 'seen'); } catch {}
     dex.hidden = false;
@@ -74,5 +74,6 @@
     encore.hidden = false;
     encore.textContent = 'Back from the fest';
     encore.focus();
+    encounterPrint(document.getElementById('festivalCard'),'Jigglypuff',true);
   };
 })();
