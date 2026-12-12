@@ -34,6 +34,7 @@ function rewardChime(notes, delay=0){
 function rewardPanel(id){
   for(const panel of reward.children)panel.hidden=panel.id!==id;
   reward.dataset.panel=id;
+  window.setCosmoMusic?.(id==='cosmoEncounter');
   if(id==='trainerMilestone'){
     const flight=get('trainerMilestone').querySelector('.pieceFlight');
     flight.replaceChildren();
@@ -58,6 +59,7 @@ function rewardPanel(id){
   const heading=get(id).querySelector('h2');
   if(heading){heading.tabIndex=-1;heading.focus({preventScroll:true})}
 }
+reward.addEventListener('close', () => { if(!reward.open) window.setCosmoMusic?.(false); });
 function ringSize(now){return (1+Math.cos((now-chaseStart)*Math.PI/1150))/2}
 function inRange(now){return ringSize(now)<=.7}
 function drawChase(now){
@@ -96,7 +98,7 @@ function giveTreat(){
 biscuit.onclick=()=>{if(hasPack)openPugCard(false);else giveTreat()};
 let treatPress=null, suppressPointerClick=false;
 chaseDialog.addEventListener('pointerdown',event=>{
-  if(hasPack || !event.isPrimary || event.button!==0 || event.target.closest('.close'))return;
+  if(hasPack || !event.isPrimary || event.button!==0 || event.target.closest('.close,.pugMusic'))return;
   suppressPointerClick=false;
   treatPress={id:event.pointerId,x:event.clientX,y:event.clientY};
   const target=event.target.closest('button') || chaseDialog;

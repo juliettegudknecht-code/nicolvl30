@@ -35,7 +35,7 @@ Nico can save a PNG ticket for two with their date, destination and all four cat
 
 Each Pokémon’s card pictures Nico and Juliette on their date at that stop. Tap **Hunt shiny** and find three sparkles for its alternate illustration. The Dex keeps both editions available to flip or save.
 
-The manatee and calf at Mote have an optional sighting in the Dex.
+The manatee and calf at Mote have an optional sighting in the Dex. Tap Jigglypuff at St. Pete Country Fest and cheer for an encore to save a second sighting.
 
 </details>
 
@@ -47,7 +47,7 @@ The manatee and calf at Mote have an optional sighting in the Dex.
 
 **Xbox-style controller.** Pair the controller to the device running the browser. Use the left stick or D-pad to move, A to interact, B to back out, X for the Dex and Y for the letter. The shoulder buttons cycle through controls. A compatible TV can mirror the phone or computer.
 
-**Soundtrack.** The map requests the Pokémon Theme when it opens. The intro buttons give mobile browsers a tap to start playback. The header’s Theme button can also start it. The compact Spotify player stays with the map, loops when the available audio ends, and accepts Pause from the header. Catching a Pokémon or opening a note leaves the soundtrack playing. The available track or preview depends on Spotify and needs internet. Pikachu’s short cry plays locally.
+**Soundtrack.** The map requests the Pokémon Theme when it opens. The intro buttons give mobile browsers a tap to start playback. The header’s Theme button can also start it. The compact Spotify player stays with the map, loops when the available audio ends, and accepts Pause from the header. Cosmo’s treat encounter switches to an Apple Music preview of Fleetwood Mac’s “Say You Love Me.” The encounter has its own play button for browsers that require a tap, and leaving returns to the map theme when music is enabled. The available track or preview depends on Spotify and needs internet. Pikachu’s short cry plays locally.
 
 ## Run the game locally
 

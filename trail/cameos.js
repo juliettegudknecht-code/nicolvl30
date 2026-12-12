@@ -23,7 +23,7 @@
  for(const cast of casts){
    const btn=document.createElement('button');btn.className='cameoPin';btn.style.left=cast.x+'%';btn.style.top=cast.y+'%';btn.setAttribute('aria-label','Talk to '+cast.name);btn.title=cast.name;btn.dataset.cameo=cast.name;
    const face=document.createElement('canvas');face.width=face.height=20;portrait(face,cast);btn.append(face);by('cameos').append(btn);
-   btn.onclick=()=>{if(!owned.has(cast.name)&&currentNote().key!==cast.name){showQuestHelp();return}who=cast;portrait(by('cameoFace'),cast);by('cameoName').textContent=cast.name;by('cameoText').textContent=cast.line;by('takeCharm').textContent=owned.has(cast.name)?'Back to the trail':'Take '+cast.charm.toLowerCase()+' & unfold note';dialog.showModal()};
+   btn.onclick=()=>{if(!owned.has(cast.name)&&currentNote().key!==cast.name){showQuestHelp();return}who=cast;dialog.dataset.guest=cast.name;portrait(by('charmPreview'),{rows:cast.token});portrait(by('cameoFace'),cast);by('cameoName').textContent=cast.name;by('cameoText').textContent=cast.line;by('takeCharm').textContent=owned.has(cast.name)?'Back to the trail':'Take '+cast.charm.toLowerCase()+' & unfold note';dialog.showModal()};
  }
  by('takeCharm').onclick=()=>{const first=!owned.has(who.name);owned.add(who.name);try{sessionStorage.setItem('nico-charms',JSON.stringify([...owned]))}catch{}list();dialog.close();surpriseProgress();if(first)showNote()};
  list();
