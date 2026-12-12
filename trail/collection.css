@@ -1157,7 +1157,16 @@ main>.trailDock .mapGames button{font-size:12px;letter-spacing:-.12em;overflow-w
 .festStage img { height:64%; margin-bottom:6%; image-rendering:pixelated; filter:drop-shadow(2px 3px #432c49) }
 .festStage span { position:absolute; left:65%; top:24%; font-size:28px; color:#ffdfa2; opacity:.55 }
 .singing .festStage span { opacity:1; text-shadow:18px -10px #eda2ba,-66px 4px #feeab1 }
-#festDex:not([hidden]) { display:block; width:100%; min-height:44px; margin:5px 0; background:#392e46; color:#ffe5ae; border:1px solid #ae875b }
+#charms button.entry, #festDex:not([hidden]) {
+  display:grid; grid-template-columns:38px minmax(0,1fr) auto; gap:8px;
+  align-items:center; width:100%; min-height:48px; padding:5px 2px;
+  text-align:left; background:transparent; color:#244435;
+  border:0; border-bottom:1px solid #839778; border-radius:0; box-shadow:none;
+}
+#charms button.entry .specimen,#festDex img { width:34px;height:34px;object-fit:contain;image-rendering:pixelated }
+#charms button.entry strong,#festDex strong { color:#244435 }
+#charms button.entry::after,#festDex::after { content:'▸';color:#385640 }
+#festDex small { display:block;font:500 13px system-ui,sans-serif;color:#3c5449 }
 #enc:not(.caught) .habitat::after {
   content:""; display:block; position:absolute; inset:0; height:auto; clip-path:none;
   pointer-events:none; background:var(--weather); opacity:.78;
