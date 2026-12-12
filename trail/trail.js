@@ -8,8 +8,11 @@ const stops = [
     "x": 83,
     "y": 24,
     "clue": "Remember our selfie at Mote? Look who’s by the pier.",
-    "note": "We came to Mote for a date, and now you work here with the manatees. I’m so proud of you, Nico. <3",
-    "keepsake": "Our Mote selfie"
+    "note": "we took a selfie here on a date and now you WORK here with the manateeeees?? so proud of you, Nico <3",
+    "keepsake": "Our Mote selfie",
+    "artVersion": 88,
+    "goldArt": "Nico and Juliette take an aquarium selfie with Squirtle.",
+    "shinyArt": "A green-shelled Squirtle sits beside Nico and Juliette as they watch a manatee through the aquarium glass."
   },
   {
     "name": "Charmander",
@@ -19,8 +22,11 @@ const stops = [
     "x": 33,
     "y": 51,
     "clue": "Babe, you know what I forgot at hibachi?",
-    "note": "I left hibachi without my purse lol. I’d still pick the seat next to you every time. <3",
-    "keepsake": "Hibachi date"
+    "note": "i really walked out of hibachi without my purse lol. i’d still go back for the seat next to you <3",
+    "keepsake": "Hibachi date",
+    "artVersion": 88,
+    "goldArt": "An orange Charmander joins Nico and Juliette at the hibachi grill. Juliette’s purse hangs on a chair.",
+    "shinyArt": "A golden Charmander points out Juliette’s purse on a chair as she and Nico turn from the hibachi grill."
   },
   {
     "name": "Rayquaza",
@@ -30,8 +36,11 @@ const stops = [
     "x": 14,
     "y": 66,
     "clue": "Remember our date at the tiki hut on the beach? Look up, Nico.",
-    "note": "Remember our beach date at the tiki hut? I want another one of those with you.",
-    "keepsake": "Our tiki hut date"
+    "note": "can we go back to that tiki hut on the beach? i want another date there with you <3",
+    "keepsake": "Our tiki hut date",
+    "artVersion": 88,
+    "goldArt": "Nico and Juliette watch a green Rayquaza circle over the beach from a tiki hut at sunset.",
+    "shinyArt": "Under the tiki hut’s string lights, Nico and Juliette watch a black Rayquaza fly over the moonlit water."
   }
 ];
 const get=id=>document.getElementById(id);
@@ -58,7 +67,9 @@ function drawCreature(canvas,stop){
 const cosmoCard={
   name:'Cosmo',type:'Normal',place:'Birthday Bay',keepsake:'Nico’s birthday pack',
   note:'He stole your birthday pack and still sniffed out the treats in your pocket lol. That’s our Cosmo ♡',
-  artVersion:87
+  artVersion:87,
+  goldArt:'Cosmo wears his green harness beside Nico and Juliette at the aquarium.',
+  shinyArt:'Cosmo wears his orange harness beside Nico and Juliette at the aquarium.'
 };
 const fieldDexCards=[...stops,cosmoCard];
 const binderKey='birthday-bay-foil-binder';
@@ -81,7 +92,7 @@ function openDexCard(stop,number){
   get('binderView').showModal();
 }
 function cardFile(stop,shiny=false){
-  return 'cards/'+stop.name.toLowerCase()+(shiny?'-shiny':'')+'.jpg?v='+(stop.artVersion||53);
+  return 'cards/'+stop.name.toLowerCase()+(shiny?'-shiny':'')+'.jpg?v='+stop.artVersion;
 }
 function collectCard(stop){
   collected.add(stop.name);
@@ -108,10 +119,8 @@ function renderFieldCard(slot,stop,number){
   function showEdition(value){
     shiny=value;
     art.src=cardFile(stop,shiny);
-    art.alt=stop.name+', '+stop.type+' type at '+stop.place+', '+(shiny?'shiny':'gold')+' card '+number+' of 4';
-    if(stop===cosmoCard){
-      art.alt+='. Cosmo wears his '+(shiny?'orange':'green')+' harness beside Nico and Juliette at the aquarium.';
-    }
+    const description=shiny?stop.shinyArt:stop.goldArt;
+    art.alt=stop.name+', '+stop.type+' type at '+stop.place+', '+(shiny?'shiny':'gold')+' card '+number+' of 4. '+description;
     save.href=art.src;save.download='Birthday-Bay-'+stop.name+(shiny?'-Shiny':'')+'.jpg';
     edition.textContent=shiny?'Show original':shinyCards.has(stop.name)?'✦ Show shiny':'✦ Hunt shiny';
     card.classList.toggle('shinyEdition',shiny);
