@@ -83,7 +83,7 @@ const shinyKey='birthday-bay-shiny-binder';
 let shinyCards=new Set();
 try{const names=JSON.parse(localStorage.getItem(shinyKey)||'[]');if(Array.isArray(names))shinyCards=new Set(names)}catch{}
 const encounterCards={
-  Jigglypuff:{place:'St. Pete Country Fest',note:'hotel cheese board: yes. festival noodles: never again lol.',goldArt:'An illustrated Jigglypuff on the Country Fest stage, with a small portrait of Nico and Juliette.'},
+  Jigglypuff:{place:'St. Pete Country Fest',note:'hotel cheese board: yes. festival noodles: never again lol.',goldArt:'Juliette and Nico smiling together under the festival lights, with Jigglypuff beside them.'},
   Manatees:{place:'Mote Aquarium',note:'you get to call these two your coworkers.',goldArt:'Nico and Juliette watch a mother manatee and her calf.'},
   Naruto:{place:'Lantern Ramen Stand',note:'this is why i got you those pajamas.',goldArt:'Nico and Juliette share ramen with Naruto.'},
   Frieren:{place:'Moonflower Shore',note:'the first anime we watched together.',goldArt:'Frieren lights up the shore beside Nico and Juliette.'}
@@ -148,7 +148,7 @@ function renderFieldCard(slot,stop,number){
   let shiny=false,hits=0,shareFile=null;
   function showEdition(value,reveal=false){
     shiny=value;
-    art.src=guest?'cards/'+stop.name.toLowerCase()+'.jpg?v=104':cardFile(stop,shiny);
+    art.src=guest?'cards/'+stop.name.toLowerCase()+'.jpg?v=105':cardFile(stop,shiny);
     const description=shiny?stop.shinyArt:stop.goldArt;
     art.alt=guest?description:stop.name+', '+stop.type+' type at '+stop.place+', '+(shiny?'shiny':'gold')+' card '+number+' of 4. '+description;
     save.href=art.src;save.download='Birthday-Bay-'+stop.name+(shiny?'-Shiny':'')+'.jpg';
@@ -225,7 +225,7 @@ function renderBinder(){
     grid.append(tile);
   });
   Object.entries(encounterCards).forEach(([name,details],i)=>{
-    const known=collected.has(name),file='cards/'+name.toLowerCase()+'.jpg?v=104';
+    const known=collected.has(name),file='cards/'+name.toLowerCase()+'.jpg?v=105';
     const tile=document.createElement(known?'button':'span');
     tile.className='binderTile';
     if(known){
