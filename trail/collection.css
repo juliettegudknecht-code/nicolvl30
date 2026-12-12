@@ -1273,4 +1273,8 @@ main>.trailDock .mapGames button{font-size:12px;letter-spacing:-.12em;overflow-w
 #relightCake {margin:4px auto 10px}
 #relightCake[hidden]{display:none}
 @media(prefers-reduced-motion:no-preference){.allOut .cakeTop{animation:cakeCheer .55s ease-out}@keyframes cakeCheer{40%{transform:translateY(-5px) rotate(-2deg)}70%{transform:rotate(2deg)}}}
-#binderSlot .guestPrint { display:block;width:auto;height:auto;max-width:100%;max-height:72dvh;margin:0 auto 10px;border-radius:8px }
+@media(pointer:coarse) {
+  #trailPika::after { content:"";position:absolute;inset:-8px }
+  .cameoPin,#talk,#bagToggle { min-width:44px }
+}
+.foilCard .editionSwitch[hidden] { display:none }

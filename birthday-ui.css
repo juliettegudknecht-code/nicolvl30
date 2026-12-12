@@ -31,3 +31,5 @@ body:has(#gift:not([hidden]))>main{padding:4px;margin:0 auto}
  #gift .game-shot,#gift .treat-field{float:left;width:34%;height:100px;margin:3px 12px 6px 0}
  #gift .panel,#gift .vice{display:flow-root}
 }
+
+@media(pointer:coarse){.quest-tabs button{min-height:44px}}

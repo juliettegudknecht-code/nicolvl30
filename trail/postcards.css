@@ -156,3 +156,7 @@
   font:600 18px/1.1 GameLabel,sans-serif;
 }
 #card .rewardNote { font-size:clamp(19px,5vw,24px);line-height:1.1 }
+[data-species=jigglypuff] .postcard { --scene:url('night-out.jpg'); --crop:50% 59% }
+[data-species=manatees] .postcard { --scene:url('mote-family.webp') }
+[data-species=naruto] .postcard { --scene:url('comic-1.webp') }
+[data-species=frieren] .postcard { --scene:url('comic-3.webp') }

@@ -34,10 +34,14 @@
     const control = document.getElementById(buttonId);
     if (!audio || !control) return;
     function sync() {
-      control.textContent = audio.paused ? '♫ Play '+name : 'Ⅱ Pause '+name;
+      control.disabled = !navigator.onLine && audio.paused;
+      control.textContent = control.disabled ? '♫ Music offline' : audio.paused ? '♫ Play '+name : 'Ⅱ Pause '+name;
       control.setAttribute('aria-pressed', String(!audio.paused));
     }
     audio.onplay = audio.onpause = audio.onended = sync;
+    window.addEventListener('online',sync);
+    window.addEventListener('offline',sync);
+    sync();
     control.onclick = () => {
       remember(audio.paused);
       if (wanted) playTune(); else audio.pause();

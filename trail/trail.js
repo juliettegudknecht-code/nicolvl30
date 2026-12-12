@@ -8,7 +8,7 @@ const stops = [
     "x": 83,
     "y": 24,
     "clue": "Remember our selfie at Mote? Look who’s by the pier.",
-    "note": "we took a selfie here on a date and now you WORK here with the manateeeees?? so proud of you, Nico <3",
+    "note": "we came here for a date and now you work here. still want those manatee updates btw.",
     "keepsake": "Our Mote selfie",
     "artVersion": 88,
     "goldArt": "Nico and Juliette take an aquarium selfie with Squirtle.",
@@ -22,7 +22,7 @@ const stops = [
     "x": 33,
     "y": 51,
     "clue": "Babe, you know what I forgot at hibachi?",
-    "note": "i really walked out of hibachi without my purse lol. i’d still go back for the seat next to you <3",
+    "note": "i’d go back for hibachi. remind me to grab my purse this time lol.",
     "keepsake": "Hibachi date",
     "artVersion": 88,
     "goldArt": "An orange Charmander joins Nico and Juliette at the hibachi grill. Juliette’s purse hangs on a chair.",
@@ -36,7 +36,7 @@ const stops = [
     "x": 14,
     "y": 66,
     "clue": "Remember our date at the tiki hut on the beach? Look up, Nico.",
-    "note": "can we go back to that tiki hut on the beach? i want another date there with you <3",
+    "note": "can we go back to that tiki hut? that was such a good beach day.",
     "keepsake": "Our tiki hut date",
     "artVersion": 88,
     "goldArt": "Nico and Juliette watch a green Rayquaza circle over the beach from a tiki hut at sunset.",
@@ -66,7 +66,7 @@ function drawCreature(canvas,stop){
 }
 const cosmoCard={
   name:'Cosmo',type:'Normal',place:'Birthday Bay',keepsake:'Nico’s birthday pack',
-  note:'He stole your birthday pack and still sniffed out the treats in your pocket lol. That’s our Cosmo ♡',
+  note:'of course he gave the pack back as soon as he saw the treat.',
   artVersion:87,
   goldArt:'Cosmo wears his green harness beside Nico and Juliette at the aquarium.',
   shinyArt:'Cosmo wears his orange harness beside Nico and Juliette at the aquarium.'
@@ -83,10 +83,10 @@ const shinyKey='birthday-bay-shiny-binder';
 let shinyCards=new Set();
 try{const names=JSON.parse(localStorage.getItem(shinyKey)||'[]');if(Array.isArray(names))shinyCards=new Set(names)}catch{}
 const encounterCards={
-  Jigglypuff:'Country Two-Step · St. Pete Country Fest',
-  Manatees:'Surface Together · Mote Aquarium',
-  Naruto:'Birthday Bowl · Lantern Ramen Stand',
-  Frieren:'Moonflower Magic · Moonflower Shore'
+  Jigglypuff:{place:'St. Pete Country Fest',note:'cheese board at the hotel was a good call. those noodles made us both sick lmao.',goldArt:'Nico and Juliette with Jigglypuff at the country festival.'},
+  Manatees:{place:'Mote Aquarium',note:'imagine telling us when we took that selfie that you’d end up working here.',goldArt:'Nico and Juliette watch a mother manatee and her calf.'},
+  Naruto:{place:'Lantern Ramen Stand',note:'saw the Naruto pajamas and knew exactly who i was buying them for lol.',goldArt:'Nico and Juliette share ramen with Naruto.'},
+  Frieren:{place:'Moonflower Shore',note:'first anime we watched together. had to put Frieren in here.',goldArt:'Frieren lights up the shore beside Nico and Juliette.'}
 };
 function earnEncounterCard(name){
   try{localStorage.setItem('birthday-bay-card-'+name,'yes')}catch{}
@@ -113,7 +113,8 @@ function collectCard(stop){
   try{localStorage.setItem(binderKey,JSON.stringify([...collected]))}catch{}
 }
 function renderFieldCard(slot,stop,number){
-  collectCard(stop);
+  const guest=Object.hasOwn(encounterCards,stop.name);
+  if(!guest)collectCard(stop);
   const card=get('fieldCardTemplate').content.firstElementChild.cloneNode(true);
   const art=card.querySelector('.foilPrint'),back=card.querySelector('.foilBack');
   card.dataset.species=stop.name.toLowerCase();
@@ -128,17 +129,27 @@ function renderFieldCard(slot,stop,number){
   }
   const flip=card.querySelector('.flip'),save=card.querySelector('.savePrint');
   const edition=card.querySelector('.editionSwitch'),spark=card.querySelector('.huntSpark');
-  let shiny=false,hits=0;
+  let shiny=false,hits=0,shareFile=null;
   function showEdition(value){
     shiny=value;
-    art.src=cardFile(stop,shiny);
+    art.src=guest?'cards/'+stop.name.toLowerCase()+'.jpg?v=100':cardFile(stop,shiny);
     const description=shiny?stop.shinyArt:stop.goldArt;
-    art.alt=stop.name+', '+stop.type+' type at '+stop.place+', '+(shiny?'shiny':'gold')+' card '+number+' of 4. '+description;
+    art.alt=guest?description:stop.name+', '+stop.type+' type at '+stop.place+', '+(shiny?'shiny':'gold')+' card '+number+' of 4. '+description;
     save.href=art.src;save.download='Birthday-Bay-'+stop.name+(shiny?'-Shiny':'')+'.jpg';
+    shareFile=null;
+    if(navigator.canShare){
+      const url=art.src,filename=save.download;
+      fetch(url).then(async response=>{
+        if(!response.ok)return;
+        const file=new File([await response.blob()],filename,{type:'image/jpeg'});
+        if(art.src===url && navigator.canShare({files:[file]}))shareFile=file;
+      }).catch(()=>{});
+    }
     edition.textContent=shiny?'Show original':shinyCards.has(stop.name)?'✦ Show shiny':'✦ Hunt shiny';
     card.classList.toggle('shinyEdition',shiny);
   }
-  showEdition(shinyCards.has(stop.name));
+  edition.hidden=guest;
+  showEdition(!guest && shinyCards.has(stop.name));
   const spots=[[24,24],[70,47],[43,36]];
   function nextSpark(){
     const [x,y]=spots[(hits+number-1)%spots.length];
@@ -158,13 +169,10 @@ function renderFieldCard(slot,stop,number){
     refreshMapEditions();showEdition(true);renderBinder();edition.focus({preventScroll:true});
   };
   if(navigator.canShare)save.onclick=async event=>{
+    if(!shareFile)return;
     event.preventDefault();
-    try{
-      const res=await fetch(art.src);
-      if(!res.ok)throw Error();
-      const file=new File([await res.blob()],save.download,{type:'image/jpeg'});
-      if(navigator.canShare({files:[file]})){await navigator.share({files:[file]});return}
-    }catch(error){if(error.name==='AbortError')return}
+    try{await navigator.share({files:[shareFile]});return}
+    catch(error){if(error.name==='AbortError')return}
     const download=document.createElement('a');download.href=save.href;download.download=save.download;document.body.append(download);download.click();download.remove();
   };
   flip.onclick=()=>{
@@ -197,18 +205,13 @@ function renderBinder(){
     }
     grid.append(tile);
   });
-  Object.entries(encounterCards).forEach(([name,caption],i)=>{
-    const known=collected.has(name),file='cards/'+name.toLowerCase()+'.jpg';
+  Object.entries(encounterCards).forEach(([name,details],i)=>{
+    const known=collected.has(name),file='cards/'+name.toLowerCase()+'.jpg?v=100';
     const tile=document.createElement(known?'button':'span');
     tile.className='binderTile';
     if(known){
       const picture=new Image();picture.src=file;picture.alt=name+' card';tile.append(picture);
-      tile.onclick=()=>{
-        const print=picture.cloneNode(),save=document.createElement('a');
-        print.className='guestPrint';print.alt=name+' — '+caption;
-        save.href=file;save.download=name+'-Birthday-Bay.jpg';save.textContent='Save '+name+' card ↓';save.className='dexCoupleSave';
-        get('binderSlot').replaceChildren(print,save);get('binderView').showModal();
-      };
+      tile.onclick=()=>openDexCard({name,...details},i+5);
     }else{
       tile.classList.add('emptyPocket');tile.textContent=String(i+5).padStart(3,'0');
       tile.setAttribute('aria-label','Undiscovered '+name+' card');
