@@ -1114,14 +1114,6 @@ main>.trailDock .mapGames button{font-size:12px;letter-spacing:-.12em;overflow-w
   #dateScene.hasTicket[data-view=date] #dateTicket {grid-column:1;grid-row:2/6}
   #dateScene.hasTicket[data-view=date] section>:is(h2,#editDate,#dateMsg,#dateNote) {grid-column:2}
   #dateScene.hasTicket section:has(.datePhotos[open]) {display:block}
-}
-
-@media (orientation:portrait) and (max-height:700px) {
-  #birthdaySeal .birthdayBeach {height:clamp(38px,9dvh,62px)}
-  #birthdaySeal:has(#earlyEntry[open]) .birthdayBeach {height:6px}
-  #birthdaySeal .birthdayMessage p {margin:4px 0 6px;font-size:19px}
-}
-@media (orientation:landscape) and (max-height:520px) {
   #dateScene section {padding:6px 12px}
   #dateScene:has(#dateIdea:not([hidden])) .dateChoices {display:none}
   #dateScene.hasTicket[data-view=date] #dateTicket:not(:has(.datePhotos[open])) {grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -1135,4 +1127,11 @@ main>.trailDock .mapGames button{font-size:12px;letter-spacing:-.12em;overflow-w
   #dateScene #tripChoice:not(:empty) {padding:3px 0}
   #birthdaySeal .giftTickets {margin-bottom:4px}
   #birthdaySeal:has(#earlyEntry[open]) .birthdayMessage>p:first-of-type, #birthdaySeal:has(#earlyEntry[open]) .giftTickets {display:none}
+}
+
+@media (orientation:portrait) and (max-height:700px) {
+  #birthdaySeal .birthdayBeach {height:clamp(38px,9dvh,62px)}
+  #birthdaySeal:has(#earlyEntry[open]) .birthdayBeach,
+  #birthdaySeal:has(#earlyEntry[open]) .birthdayMessage>p:first-of-type {display:none}
+  #birthdaySeal .birthdayMessage p {margin:4px 0 6px;font-size:19px}
 }
