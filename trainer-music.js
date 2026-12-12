@@ -25,40 +25,45 @@
     button.setAttribute('aria-pressed', String(active));
   }
 
-  const tune = document.getElementById('cosmoTune');
-  const tuneButton = document.getElementById('cosmoMusic');
-  let atCosmo = false, interruptedTune = false;
+  let tune = null, interruptedTune = false;
   function playTune() {
-    if (wanted && navigator.onLine && !document.hidden) {
-      tune.play().catch(() => { tuneButton.textContent = '♫ Play Cosmo’s tune'; });
-    }
+    if (tune && wanted && navigator.onLine && !document.hidden) tune.play().catch(() => {});
   }
-  if (tune && tuneButton) {
-    tune.onplay = () => { tuneButton.textContent = 'Ⅱ Pause Cosmo’s tune'; };
-    tune.onpause = tune.onended = () => { tuneButton.textContent = '♫ Play Cosmo’s tune'; };
-    tuneButton.onclick = () => {
-      if (tune.paused) { remember(true); playTune(); }
-      else { remember(false); tune.pause(); }
+  function connectEncounter(audioId, buttonId, name) {
+    const audio = document.getElementById(audioId);
+    const control = document.getElementById(buttonId);
+    if (!audio || !control) return;
+    function sync() {
+      control.textContent = audio.paused ? '♫ Play '+name : 'Ⅱ Pause '+name;
+      control.setAttribute('aria-pressed', String(!audio.paused));
+    }
+    audio.onplay = audio.onpause = audio.onended = sync;
+    control.onclick = () => {
+      remember(audio.paused);
+      if (wanted) playTune(); else audio.pause();
     };
-    window.setCosmoMusic = enabled => {
-      if (enabled === atCosmo) return;
-      atCosmo = enabled;
-      if (enabled) {
-        if (controller && ready) controller.pause();
+    return enabled => {
+      if (enabled && tune !== audio) {
+        tune?.pause();
+        tune = audio;
+        if (ready) controller.pause();
         active = false;
         label();
         playTune();
-      } else {
+      } else if (!enabled && tune === audio) {
+        tune = null;
         interruptedTune = false;
-        tune.pause();
-        tune.currentTime = 0;
+        audio.pause();
+        audio.currentTime = 0;
         resume();
       }
     };
   }
+  window.setCosmoMusic = connectEncounter('cosmoTune','cosmoMusic','Cosmo’s tune');
+  window.setFestivalMusic = connectEncounter('festTune','festMusic','Worst Way');
 
   function resume() {
-    if (atCosmo) return;
+    if (tune) return;
     if (ready && wanted && !active && !document.hidden && navigator.onLine) {
       if (started) controller.resume();
       else controller.play();
@@ -66,7 +71,7 @@
   }
 
   function onPlayback({data}) {
-    if (!data || atCosmo) return;
+    if (!data || tune) return;
     const {isPaused, isBuffering, position, duration} = data;
     // Buffering and duplicate end notifications are common during a Spotify preview.
     if (isBuffering) return;
@@ -104,7 +109,7 @@
           resume();
         });
         player.addListener('playback_started', () => {
-          if (atCosmo) { controller.pause(); return; }
+          if (tune) { controller.pause(); return; }
           started = true;
           active = wanted && !document.hidden;
           label();
@@ -141,7 +146,7 @@
     }
   };
   document.addEventListener('visibilitychange', () => {
-    if (atCosmo) {
+    if (tune) {
       if (document.hidden) { interruptedTune = !tune.paused; tune.pause(); }
       else if (interruptedTune) { interruptedTune = false; playTune(); }
       return;

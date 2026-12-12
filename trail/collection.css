@@ -98,7 +98,7 @@
   @keyframes foilTwinkle{from{opacity:.5;transform:scale(.78)}to{opacity:1;transform:scale(1.07)}}
 }
 
-#sightings:has(#revisitManatees[hidden]){display:none}
+#sightings:not(:has(button:not([hidden]))){display:none}
 #dexScreen #sightings{padding:0}
 #revisitManatees{display:flex;align-items:center;gap:9px;min-height:54px;width:100%;padding:6px 3px;border:0;background:transparent;color:#244435;text-align:left;font:600 18px GameLabel,sans-serif}
 #revisitManatees[hidden]{display:none}
@@ -1212,3 +1212,8 @@ main>.trailDock .mapGames button{font-size:12px;letter-spacing:-.12em;overflow-w
 .duoAbilities dt { color:#ffe2a3;font:700 clamp(17px,4.8cqw,24px) GameLabel,sans-serif }
 .duoAbilities dd { margin:2px 0 0;color:#fff7ec;font:clamp(14px,3.8cqw,19px)/1.32 BayRoboto,sans-serif }
 .duoAbilities dd+dt { margin-top:3% }
+.festMusic { display:flex; align-items:center; flex-wrap:wrap; gap:8px 12px; margin:12px 0 }
+.festMusic a { color:#683653; font:600 15px GameLabel,sans-serif }
+.festMusic button,#festPads button { min-height:44px; border:1px solid #956779; border-radius:7px; background:#543347; color:#fff2da; padding:6px 12px }
+#festPads:not([hidden]) { display:grid; grid-template-columns:repeat(3,1fr); gap:6px }
+#festPads button:active { background:#865168 }
