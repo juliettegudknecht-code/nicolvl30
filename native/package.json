@@ -1,0 +1,16 @@
+{
+  "name": "nico-lvl-30-ios",
+  "private": true,
+  "scripts": {
+    "sync": "node copy-game.mjs && cap sync ios"
+  },
+  "dependencies": {
+    "@capacitor/core": "7.4.5",
+    "@capacitor/filesystem": "7.1.9",
+    "@capacitor/ios": "7.4.5",
+    "@capacitor/share": "7.0.4"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "7.4.5"
+  }
+}

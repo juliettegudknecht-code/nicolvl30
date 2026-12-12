@@ -18,7 +18,7 @@
      if(state['nico-manatee']==='seen')localStorage.setItem('birthday-bay-card-Manatees','yes');
      if(state['nico-country-fest']==='seen')localStorage.setItem('birthday-bay-card-Jigglypuff','yes');
    }
-   const installed=matchMedia('(display-mode: standalone)').matches || navigator.standalone===true;
+   const installed=matchMedia('(display-mode: standalone)').matches || navigator.standalone===true || location.protocol==='capacitor:';
    const visit=new URL(location.href);
    const token=visit.searchParams.get('bayRefresh');
    const refreshed=!!token && sessionStorage.getItem('bay-refresh-token')===token;

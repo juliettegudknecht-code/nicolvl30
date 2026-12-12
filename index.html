@@ -8,7 +8,7 @@
 const params=new URLSearchParams(location.search);
 const packRequested=window!==window.parent && params.get('inmap')==='1' && params.get('pack')==='1';
 if(!packRequested){
-  const map=new URL('./trail/',location.href);
+  const map=new URL(location.protocol==='capacitor:'?'./trail/index.html':'./trail/',location.href);
   map.searchParams.set('launch','map-v25');
   const scene=location.hash.slice(1);
   if(['party','quests','dates','card'].includes(scene))map.hash=scene;

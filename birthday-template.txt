@@ -104,7 +104,7 @@ let installEvent;
 const installButton=document.getElementById('install');
 const installHelp=document.getElementById('installHelp');
 function syncInstall(){
-  installButton.hidden=window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone===true;
+  installButton.hidden=window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone===true || location.protocol==='capacitor:';
 }
 syncInstall();
 window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();installEvent=e;});

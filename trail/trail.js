@@ -750,7 +750,7 @@ document.addEventListener('DOMContentLoaded',async ()=>{
 });
 
 const displayMode=matchMedia('(display-mode: standalone)');
-function syncShell(){document.documentElement.classList.toggle('installed',displayMode.matches||navigator.standalone===true)}
+function syncShell(){document.documentElement.classList.toggle('installed',displayMode.matches||navigator.standalone===true || location.protocol==='capacitor:')}
 syncShell();displayMode.addEventListener('change',syncShell);
 const appDock=get('appDock');
 const dockHome=appDock.parentElement;
