@@ -112,6 +112,14 @@ function collectCard(stop){
   updateDexCount();
   try{localStorage.setItem(binderKey,JSON.stringify([...collected]))}catch{}
 }
+function twirlShinyCard(face){
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  face.animate([
+    {transform:'perspective(900px) rotateY(0deg) scale(1)'},
+    {transform:'perspective(900px) rotateY(180deg) scale(.9)'},
+    {transform:'perspective(900px) rotateY(360deg) scale(1)'}
+  ],{duration:850,easing:'ease-in-out'});
+}
 function renderFieldCard(slot,stop,number){
   const guest=Object.hasOwn(encounterCards,stop.name);
   if(!guest)collectCard(stop);
@@ -130,7 +138,7 @@ function renderFieldCard(slot,stop,number){
   const flip=card.querySelector('.flip'),save=card.querySelector('.savePrint');
   const edition=card.querySelector('.editionSwitch'),spark=card.querySelector('.huntSpark');
   let shiny=false,hits=0,shareFile=null;
-  function showEdition(value){
+  function showEdition(value,reveal=false){
     shiny=value;
     art.src=guest?'cards/'+stop.name.toLowerCase()+'.jpg?v=100':cardFile(stop,shiny);
     const description=shiny?stop.shinyArt:stop.goldArt;
@@ -147,6 +155,9 @@ function renderFieldCard(slot,stop,number){
     }
     edition.textContent=shiny?'Show original':shinyCards.has(stop.name)?'✦ Show shiny':'✦ Hunt shiny';
     card.classList.toggle('shinyEdition',shiny);
+    if(shiny && reveal)art.decode().then(()=>{
+      if(shiny && sleeve.isConnected && back.hidden)twirlShinyCard(sleeve);
+    }).catch(()=>{});
   }
   edition.hidden=guest;
   showEdition(!guest && shinyCards.has(stop.name));
@@ -159,14 +170,14 @@ function renderFieldCard(slot,stop,number){
   }
   edition.onclick=()=>{
     if(!back.hidden)flip.click();
-    if(shinyCards.has(stop.name)){showEdition(!shiny);return}
+    if(shinyCards.has(stop.name)){showEdition(!shiny,true);return}
     hits=0;flip.disabled=true;edition.disabled=true;spark.hidden=false;nextSpark();spark.focus({preventScroll:true});
   };
   spark.onclick=()=>{
     if(++hits<3){nextSpark();return}
     spark.hidden=true;flip.disabled=false;edition.disabled=false;shinyCards.add(stop.name);
     try{localStorage.setItem(shinyKey,JSON.stringify([...shinyCards]))}catch{}
-    refreshMapEditions();showEdition(true);renderBinder();edition.focus({preventScroll:true});
+    refreshMapEditions();showEdition(true,true);renderBinder();edition.focus({preventScroll:true});
   };
   if(navigator.canShare)save.onclick=async event=>{
     if(!shareFile)return;

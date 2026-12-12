@@ -50,6 +50,7 @@ function openDuoGame(){
           duoWon=true;try{localStorage.setItem(duoKey,'yes')}catch{}
           board.hidden=true;prize.hidden=false;get('duoTitle').textContent='Our shiny birthday card';
           status.textContent=shinyCardNote;
+          twirlShinyCard(prize.querySelector('.shinySpread'));
           updateDuoLabels();prize.querySelector('a').focus({preventScroll:true});
         }
       }else{
