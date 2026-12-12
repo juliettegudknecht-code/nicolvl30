@@ -237,7 +237,7 @@ function chooseDate(choice,message){
   if(!birthdayPicks().trip)showGiftPage('trip',true);
   const seal=get('dateTicket').querySelector('.pugSeal');
   if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
-    seal.animate([{transform:'scale(1.7) rotate(-12deg)',opacity:0},{transform:'scale(.92) rotate(2deg)',opacity:1,offset:.72},{transform:'none'}],{duration:430});
+    seal.animate([{transform:'translateY(-4px) scale(.92) rotate(-8deg)',opacity:0},{transform:'scale(1.02) rotate(-2deg)',opacity:1,offset:.72},{transform:'rotate(-4deg)'}],{duration:360});
   }
   rewardChime([[659,0,.17],[880,.12,.33]]);
   surpriseProgress();syncLastNote();
