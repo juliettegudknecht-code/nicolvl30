@@ -4,7 +4,16 @@
   const dex = document.getElementById('festDex');
   const encore = document.getElementById('festEncore');
   const status = document.getElementById('festStatus');
-  document.getElementById('festSnapshot').onclick = () => document.getElementById('festPhotoView').showModal();
+  const viewer = document.getElementById('festPhotoView');
+  for (const snapshot of dialog.querySelectorAll('.festSnapshot')) {
+    snapshot.onclick = () => {
+      const image = viewer.querySelector('img');
+      image.src = snapshot.querySelector('img').src;
+      image.alt = snapshot.dataset.alt;
+      viewer.querySelector('figcaption').textContent = snapshot.querySelector('span').textContent;
+      viewer.showModal();
+    };
+  }
   const pads = document.getElementById('festPads');
   const stage = dialog.querySelector('.festStage');
   const cue = stage.querySelector('span');
