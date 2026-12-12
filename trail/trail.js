@@ -55,7 +55,11 @@ function drawCreature(canvas,stop){
   }
   if(sprite.complete)draw();else sprite.addEventListener('load',draw,{once:true});
 }
-const cosmoCard={name:'Cosmo',type:'Normal',place:'Birthday Bay',keepsake:'Nico’s birthday pack'};
+const cosmoCard={
+  name:'Cosmo',type:'Normal',place:'Birthday Bay',keepsake:'Nico’s birthday pack',
+  note:'He stole your birthday pack and still sniffed out the treats in your pocket lol. That’s our Cosmo ♡',
+  artVersion:87
+};
 const fieldDexCards=[...stops,cosmoCard];
 const binderKey='birthday-bay-foil-binder';
 const collected=new Set(caught);
@@ -76,7 +80,9 @@ function openDexCard(stop,number){
   renderFieldCard(get('binderSlot'),stop,number);
   get('binderView').showModal();
 }
-function cardFile(stop,shiny=false){return 'cards/'+stop.name.toLowerCase()+(shiny?'-shiny':'')+'.jpg?v=53'}
+function cardFile(stop,shiny=false){
+  return 'cards/'+stop.name.toLowerCase()+(shiny?'-shiny':'')+'.jpg?v='+(stop.artVersion||53);
+}
 function collectCard(stop){
   collected.add(stop.name);
   updateDexCount();
@@ -88,7 +94,7 @@ function renderFieldCard(slot,stop,number){
   const art=card.querySelector('.foilPrint'),back=card.querySelector('.foilBack');
   card.dataset.species=stop.name.toLowerCase();
   back.querySelector('.postmark span').textContent=stop.place;
-  back.querySelector('p').textContent=stop.note || 'Cosmo got his own Pokémon card before either of us lol. He’ll accept payment in treats.';
+  back.querySelector('p').textContent=stop.note;
   const sleeve=card.querySelector('.foilFace');
   if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
     sleeve.addEventListener('pointermove',event=>{
@@ -103,6 +109,9 @@ function renderFieldCard(slot,stop,number){
     shiny=value;
     art.src=cardFile(stop,shiny);
     art.alt=stop.name+', '+stop.type+' type at '+stop.place+', '+(shiny?'shiny':'gold')+' card '+number+' of 4';
+    if(stop===cosmoCard){
+      art.alt+='. Cosmo wears his '+(shiny?'orange':'green')+' harness beside Nico and Juliette at the aquarium.';
+    }
     save.href=art.src;save.download='Birthday-Bay-'+stop.name+(shiny?'-Shiny':'')+'.jpg';
     edition.textContent=shiny?'Show original':shinyCards.has(stop.name)?'✦ Show shiny':'✦ Hunt shiny';
     card.classList.toggle('shinyEdition',shiny);

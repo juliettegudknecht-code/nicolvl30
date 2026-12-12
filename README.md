@@ -27,7 +27,7 @@ Cosmo keeps moving until he reaches a dead end. Queue a direction before a junct
 4. Frieren, from the first anime they watched together, leaves a staff charm.
 5. Rayquaza circles their beach-date spot at Tiki Hut Lookout.
 6. All three catches unseal Juliette’s handwritten letter.
-7. Tap or flick a treat toward Cosmo and collect his own Normal-type card, **004/004**.
+7. Tap or flick a treat toward Cosmo to collect **004/004**. His card puts the birthday trio together at the aquarium. Find the three sparkles to unlock his shiny edition, then save either print from the Dex.
 8. The note on the wrapper leads to Nico’s gold birthday card, which he can save.
 9. At Lv. 30, the birthday gifts open at midnight on December 24, Florida time. Nico picks hibachi or his own date, then chooses Key West or another trip. He can return to either pick from the ticket.
 

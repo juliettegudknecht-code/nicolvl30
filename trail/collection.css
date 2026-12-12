@@ -926,7 +926,7 @@ body > #log[open] {
   border: 1px solid #ffe2a1;
 }
 .bayCardIcon::before { background: #9c6ca9; transform: translateX(-3px) rotate(-16deg) }
-.bayCardIcon::after { background: #edd6a4 url(cards/cosmo.jpg?v=53) center / cover; transform: translateX(2px) rotate(7deg) }
+.bayCardIcon::after { background: #edd6a4 url(cards/cosmo.jpg?v=87) center / cover; transform: translateX(2px) rotate(7deg) }
 .dateStubIcon {
   display: inline-grid;
   place-items: center;
