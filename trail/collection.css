@@ -1287,3 +1287,19 @@ main>.trailDock .mapGames button{font-size:12px;letter-spacing:-.12em;overflow-w
   .cameoPin,#talk,#bagToggle { min-width:44px }
 }
 .foilCard .editionSwitch[hidden] { display:none }
+
+/* A small inked star sits in the icon margin of each earned charm. */
+#charms button.entry { position:relative }
+#charms button.entry::before {
+  content:""; position:absolute; left:29px; top:8px; width:9px; height:9px;
+  pointer-events:none; background:#84641b;
+  clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%);
+}
+#charms [data-charm=Frieren].entry::before { background:#447775 }
+@media(prefers-reduced-motion:no-preference) {
+  #log[open] #charms .entry::before { animation:charmStar .85s ease-out both }
+  #log[open] #charms .entry:nth-child(2)::before { animation-delay:.16s }
+  #binderView[open] .foilFace { animation:binderGoldEdge .85s ease-out }
+  @keyframes charmStar { from{opacity:.35;scale:.55} 55%{opacity:1;scale:1.2} to{scale:1} }
+  @keyframes binderGoldEdge { 0%,100%{outline:2px solid transparent} 45%{outline:2px solid #f8d37a;outline-offset:1px} }
+}
