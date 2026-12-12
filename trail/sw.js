@@ -1,4 +1,4 @@
-const cacheName = 'nico-bay-trail-v98';
+const cacheName = 'nico-bay-trail-v99';
 const home = new URL('./', self.registration.scope).href;
 function refreshFiles() {
   return caches.open(cacheName).then(cache => cache.addAll([
