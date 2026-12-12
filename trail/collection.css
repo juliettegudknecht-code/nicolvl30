@@ -1192,3 +1192,23 @@ main>.trailDock .mapGames button{font-size:12px;letter-spacing:-.12em;overflow-w
 .welcomeInner .welcomePhoto { border-bottom-width:10px; box-shadow:1px 4px 7px #653d4b50 }
 #paperLetter .moteMemory { transform:rotate(-2deg); box-shadow:1px 3px 8px #673e4b33 }
 #paperLetter #pageLabel { font-variant-numeric:tabular-nums }
+
+#duoGame:has(#duoPrize:not([hidden])) { width:min(95vw,560px) }
+#duoGame:has(#duoPrize:not([hidden])) section { padding:clamp(12px,3vw,20px) }
+.shinySpread {
+  container-type:inline-size; text-align:left; margin:14px auto; padding:4%;
+  color:#fff1d3; border:3px double #ffdfa0; border-radius:12px;
+  background:radial-gradient(ellipse at 82% 10%,#643c68,transparent 60%),linear-gradient(135deg,#183e52,#342b4d 70%,#52324e);
+}
+.shinySpread header,.shinySpread footer { display:flex;align-items:center;justify-content:space-between;gap:8px;padding:0;margin:0;background:none;color:#ffe2a3;font:700 clamp(11px,3cqw,15px) GameLabel,sans-serif;letter-spacing:.07em }
+.shinySpread h3 { margin:1% 0 3%;color:#fff4df;font:italic 700 clamp(24px,8cqw,42px)/1.1 CardTitle,sans-serif }
+.duoPictures { display:grid; grid-template-columns:1fr 1fr; gap:6%;align-items:center;padding:1% 2% 3% }
+.duoSnapshot { background:#fff4db;color:#52334b;margin:0;padding:4% 4% 2%;transform:rotate(-3deg);box-shadow:1px 4px 7px #18172b88 }
+#duoPrize .duoSnapshot img,#duoPrize .coupleFoil img { display:block;width:100%;max-height:none;height:auto }
+#duoPrize .duoSnapshot img { border-radius:0 }
+.duoSnapshot figcaption { text-align:center;font:clamp(16px,5.5cqw,28px)/1.2 NicoHand,cursive }
+#duoPrize .coupleFoil { margin:0;width:100% }
+.duoAbilities { margin:3% 0;padding:4%;border-block:1px solid #a78b83;background:#231d3880 }
+.duoAbilities dt { color:#ffe2a3;font:700 clamp(17px,4.8cqw,24px) GameLabel,sans-serif }
+.duoAbilities dd { margin:2px 0 0;color:#fff7ec;font:clamp(14px,3.8cqw,19px)/1.32 BayRoboto,sans-serif }
+.duoAbilities dd+dt { margin-top:3% }
