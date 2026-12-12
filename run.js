@@ -10,6 +10,14 @@
       JSON.parse(localStorage.getItem('birthday-bay-app-save')||'{}')?.['nico-card-open']==='yes'){
      localStorage.setItem('birthday-bay-couple-card','yes');
    }
+   const past=JSON.parse(localStorage.getItem('birthday-bay-app-save')||'{}')||{};
+   for(const state of [sessionStorage,past]){
+     for(const name of JSON.parse(state['nico-charms']||'[]')){
+       if(['Naruto','Frieren'].includes(name))localStorage.setItem('birthday-bay-card-'+name,'yes');
+     }
+     if(state['nico-manatee']==='seen')localStorage.setItem('birthday-bay-card-Manatees','yes');
+     if(state['nico-country-fest']==='seen')localStorage.setItem('birthday-bay-card-Jigglypuff','yes');
+   }
    const installed=matchMedia('(display-mode: standalone)').matches || navigator.standalone===true;
    const visit=new URL(location.href);
    const token=visit.searchParams.get('bayRefresh');
@@ -58,11 +66,11 @@
 function personalizeBirthdayLetter(letter){
   if(!letter)return;
   const paragraphs=[
-    'Hi angel :) I really did mean to just frame that picture for you. Then I thought about how cute Cosmo would look running around with a little birthday present and, well. Here we are lol.',
+    'Hey Nico, happy birthday. The plan was to frame our Mote picture. Then I got the idea to put Cosmo in a Pokémon game. You know how that went.',
     'Look at your smile in this picture. That’s why I picked it. I loved going to Mote with you, and now you get to go to work there and come home with manatee stories. I hope you know how proud I am of you, Nico.',
     'Remember the cheese board before St. Pete Country Fest? We got a hotel together for our first little outing and here I am still thinking about those noodles hehe. I’d do that whole date with you again.',
-    'I love our nights at the tiki hut, but I’m just as happy sitting with you and hearing how your day went. I’m really glad I get to be your girl. Also I do want another hibachi date. Please ask me where my purse is before we leave 😂',
-    'Happy 30th, handsome. I love you. You pick our next date, angel. And come here because I owe you 30 kisses and I’d like to start now <3'
+    'I love our nights at the tiki hut, but I’m just as happy sitting with you and hearing how your day went. I’d like another hibachi date, too. Please ask me where my purse is before we leave 😂',
+    'Happy 30th, Nico. I’m glad we get to spend it together. Love you, angel. You pick dinner this time.'
   ];
   const heading=letter.querySelector('h2'),signature=letter.querySelector('.signature'),ps=letter.querySelector('small');
   const notes=paragraphs.map(text=>{const p=document.createElement('p');p.textContent=text;return p});

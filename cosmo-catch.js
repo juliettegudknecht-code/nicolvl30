@@ -35,13 +35,13 @@ const wishCake=get('wishCake'), candles=[...wishCake.querySelectorAll('.cakeTop 
 const wishes=[
   'My wish for you: a whole year of coming home with manatee stories for me.',
   'Another festival, another cheese board, and you across the table from me. Yes please.',
-  'I hope thirty feels as sweet as you make my days, handsome.'
+  'Here’s to more beach days at the tiki hut this year.'
 ];
 candles.forEach((candle,index)=>{
   candle.onclick=()=>{
     candle.disabled=true;
     const finished=candles.every(item=>item.disabled);
-    get('wishWords').textContent=wishes[index]+(finished?' Happy 30th!! Come collect your birthday kisses ♡':'');
+    get('wishWords').textContent=wishes[index]+(finished?' Happy 30th, Nico!':'');
     wishCake.classList.toggle('allOut',finished);
     get('relightCake').hidden=!finished;
     if(finished)rewardChime([[523,0,.15],[659,.14,.18],[784,.31,.3]]);
@@ -50,7 +50,7 @@ candles.forEach((candle,index)=>{
 get('relightCake').onclick=()=>{
   for(const candle of candles)candle.disabled=false;
   wishCake.classList.remove('allOut');
-  get('wishWords').textContent='One more wish? Tap a candle, birthday boy.';
+  get('wishWords').textContent='Another round? Pick a candle.';
   get('relightCake').hidden=true;
   candles[0].focus();
 };
@@ -115,7 +115,7 @@ function giveTreat(){
   cancelAnimationFrame(chaseFrame);chaseDialog.classList.add('caught');
   get('catchTitle').textContent='Gotcha, Cosmo!';
   refreshBirthday();
-  chaseText.textContent='Look at that little face, Nico. Cosmo makes me so happy. And yes, he absolutely got the treat lol. ♡';
+  chaseText.textContent='That did it. Cosmo dropped the pack and kept the treat.';
   biscuit.textContent='See Cosmo’s card';
   if(levelUp && atGiftLevel()){
     sessionStorage.setItem('nico-milestone-pending','yes');
@@ -303,7 +303,7 @@ get('dateIdea').onsubmit=event=>{
 get('editDate').onclick=()=>{
   get('dateScene').classList.remove('hasTicket');
   get('dateTicket').hidden=true;get('editDate').hidden=true;get('dateNote').hidden=true;
-  get('dateMsg').textContent='Where should we go?';get('dateTitle').textContent='Your pick, birthday boy.';
+  get('dateMsg').textContent='Where should we go?';get('dateTitle').textContent='Your pick, Nico.';
   get('hibachi').focus();
 };
 get('dateNote').onclick=()=>{showNote()};

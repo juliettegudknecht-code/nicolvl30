@@ -82,10 +82,23 @@ try {
 const shinyKey='birthday-bay-shiny-binder';
 let shinyCards=new Set();
 try{const names=JSON.parse(localStorage.getItem(shinyKey)||'[]');if(Array.isArray(names))shinyCards=new Set(names)}catch{}
+const encounterCards={
+  Jigglypuff:'Country Two-Step · St. Pete Country Fest',
+  Manatees:'Surface Together · Mote Aquarium',
+  Naruto:'Birthday Bowl · Lantern Ramen Stand',
+  Frieren:'Moonflower Magic · Moonflower Shore'
+};
+function earnEncounterCard(name){
+  try{localStorage.setItem('birthday-bay-card-'+name,'yes')}catch{}
+  collected.add(name);updateDexCount();
+}
+for(const name of Object.keys(encounterCards)){
+  try{if(localStorage.getItem('birthday-bay-card-'+name)==='yes')collected.add(name)}catch{}
+}
 function updateDexCount(){
-  const count=fieldDexCards.filter(stop=>collected.has(stop.name)).length;
-  get('total').textContent=count+'/4';
-  get('binderCount').textContent=count+' / 4';
+  const count=[...fieldDexCards.map(stop=>stop.name),...Object.keys(encounterCards)].filter(name=>collected.has(name)).length;
+  get('total').textContent=count+'/8';
+  get('binderCount').textContent=count+' / 8';
 }
 function openDexCard(stop,number){
   renderFieldCard(get('binderSlot'),stop,number);
@@ -184,19 +197,37 @@ function renderBinder(){
     }
     grid.append(tile);
   });
+  Object.entries(encounterCards).forEach(([name,caption],i)=>{
+    const known=collected.has(name),file='cards/'+name.toLowerCase()+'.jpg';
+    const tile=document.createElement(known?'button':'span');
+    tile.className='binderTile';
+    if(known){
+      const picture=new Image();picture.src=file;picture.alt=name+' card';tile.append(picture);
+      tile.onclick=()=>{
+        const print=picture.cloneNode(),save=document.createElement('a');
+        print.className='guestPrint';print.alt=name+' — '+caption;
+        save.href=file;save.download=name+'-Birthday-Bay.jpg';save.textContent='Save '+name+' card ↓';save.className='dexCoupleSave';
+        get('binderSlot').replaceChildren(print,save);get('binderView').showModal();
+      };
+    }else{
+      tile.classList.add('emptyPocket');tile.textContent=String(i+5).padStart(3,'0');
+      tile.setAttribute('aria-label','Undiscovered '+name+' card');
+    }
+    grid.append(tile);
+  });
 }
 // The first unfinished note is the only stop that can advance the birthday trail.
 const notes=[
   {key:'Squirtle',kind:'catch',from:'Tucked into Cosmo’s collar',riddle:'Nico, start at our selfie pier at Mote. Look for a little blue shell by the manatees.'},
   {key:'Naruto',kind:'charm',from:'Under Squirtle’s shell',riddle:'Head to the hibachi grill. See anyone in orange who matches those anime pajamas I got you?'},
-  {key:'Charmander',kind:'catch',from:'Tied to the ramen charm',riddle:'Stay by the grill, handsome. I left my purse there, but somebody else left tiny fiery footprints lol.'},
-  {key:'Frieren',kind:'charm',from:'Beside Charmander’s footprints',riddle:'Look for silver hair on the path. Remember the first anime we watched together? That’s your girl.'},
+  {key:'Charmander',kind:'catch',from:'Tied to the ramen charm',riddle:'Stay by the grill. I left my purse there, but somebody else left tiny fiery footprints lol.'},
+  {key:'Frieren',kind:'charm',from:'Beside Charmander’s footprints',riddle:'Look for silver hair on the path. Remember the first anime we watched together? That’s Frieren.'},
   {key:'Rayquaza',kind:'catch',from:'Folded around Frieren’s staff charm',riddle:'Meet me at our beach-date tiki hut. Look up! That green tail hanging off the roof is your next catch.'},
   {key:'letter',from:'Caught under a green scale',riddle:'You caught all three! Open the envelope marked “For Nico.” You know my handwriting. ♡'},
   {key:'cosmo',from:'Slipped inside your letter',riddle:'Nico, check Cosmo’s mouth lol. Try offering him a treat for that gold wrapper.'},
-  {key:'card',from:'Caught in the gold wrapper',riddle:'Open the gold wrapper, birthday boy. I put someone very handsome on the card inside.'},
+  {key:'card',from:'Caught in the gold wrapper',riddle:'Open the gold wrapper. I made this card from our aquarium photo.'},
   {key:'date',from:'Tucked behind your card',riddle:'Peek behind our card on December 24. You pick our next date AND our trip. Key West maybe?? 🌴'},
-  {key:'done',from:'One last scrap of paper',riddle:'Come tell me where we’re going, Nico. You’ve still got 30 birthday kisses to collect. ♡'}
+  {key:'done',from:'One last scrap of paper',riddle:'Let me know what you picked. I’ll put it on the calendar.'}
 ];
 let charms=new Set();
 try{charms=new Set(JSON.parse(sessionStorage.getItem('nico-charms')||'[]'))}catch{}
@@ -691,8 +722,8 @@ document.addEventListener('DOMContentLoaded',async ()=>{
     let returning=false;
     try{returning=!!sessionStorage.getItem('nico-intro-seen')}catch{}
     if(returning){
-      get('welcomeTitle').textContent='Welcome back, handsome!!';
-      get('welcomeLetter').textContent='Cosmo and I saved your spot! Come find us on the map. I still owe you those birthday kisses hehe';
+      get('welcomeTitle').textContent='Welcome back, Nico!';
+      get('welcomeLetter').textContent='Cosmo’s right where you left him. Open the clue chest if you need a reminder.';
     }
     const delay=ms=>new Promise(resolve=>setTimeout(resolve,ms));
     const map=get('map');

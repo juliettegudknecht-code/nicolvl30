@@ -62,6 +62,7 @@
     }
     beat++;
     if (beat < phrase.length) { prompt(); return; }
+    earnEncounterCard('Jigglypuff');
     seen = true;
     try { sessionStorage.setItem('nico-country-fest', 'seen'); } catch {}
     dex.hidden = false;
@@ -69,7 +70,7 @@
     stage.dataset.move = 'Two-step';
     dialog.classList.add('singing');
     cue.textContent = '♫';
-    status.textContent = 'You nailed the encore, angel!! One last two-step together. Sighting saved to your Field Dex.';
+    status.textContent = 'Nice two-step, Nico! Jigglypuff’s card is in your Field Dex.';
     encore.hidden = false;
     encore.textContent = 'Back from the fest';
     encore.focus();

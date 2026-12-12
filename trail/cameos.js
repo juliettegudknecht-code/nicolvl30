@@ -24,7 +24,7 @@
    Naruto:{
      place:'Birthday Bay · Lantern ramen stand',art:[0,1],
      alt:['Naruto holds out a steaming bowl at a lantern-lit ramen stand.','Naruto lifts a tangle of noodles with his chopsticks.'],
-     intro:'Hey, birthday boy! Nice pajamas. Juliette said you’d show up hungry. What are we making?',
+     intro:'Juliette mentioned the Naruto pajamas. Good choice. What kind of ramen are we making?',
      paths:[
        {name:'Make spicy miso',line:'The broth’s bubbling over! Quick, help me finish the birthday bowl.',moves:['Stir the miso','Lift the noodles','Add chili oil'],effect:'SIZZLE!',end:'Now THAT’S a bowl of ramen! Here, a little one for the road.'},
        {name:'Make shoyu ramen',line:'Two bowls of shoyu coming up! Give me a hand at the counter.',moves:['Pour the broth','Divide the noodles','Top with egg'],effect:'SLURP!',end:'One for you, one for Juliette. And one tiny ramen charm for your bag!'}
@@ -92,7 +92,7 @@
    const face=document.createElement('canvas');face.width=face.height=20;portrait(face,cast);btn.append(face);by('cameos').append(btn);
    btn.onclick=()=>{if(!owned.has(cast.name)&&currentNote().key!==cast.name){showQuestHelp();return}openComic(cast)};
  }
- by('takeCharm').onclick=()=>{const first=!owned.has(who.name);owned.add(who.name);try{sessionStorage.setItem('nico-charms',JSON.stringify([...owned]))}catch{}list();dialog.close();surpriseProgress();if(first)showNote()};
+ by('takeCharm').onclick=()=>{const first=!owned.has(who.name);owned.add(who.name);earnEncounterCard(who.name);try{sessionStorage.setItem('nico-charms',JSON.stringify([...owned]))}catch{}list();dialog.close();surpriseProgress();if(first)showNote()};
  dialog.addEventListener('close',()=>{if(!dialog.open)window.comicMusic?.[who.name]?.(false)});
  list();
 })();

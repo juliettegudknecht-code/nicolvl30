@@ -45,6 +45,7 @@
  pod.onclick=()=>openSighting(false);
  revisit.onclick=()=>openSighting(true);
  action.onclick=()=>{
+   earnEncounterCard('Manatees');
    if(!seen){
      seen=true;revisit.hidden=false;
      try{sessionStorage.setItem('nico-manatee','seen')}catch{}
