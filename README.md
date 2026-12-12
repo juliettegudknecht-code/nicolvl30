@@ -6,7 +6,7 @@ A Christmas Eve birthday game from Juliette to Nico. Cosmo has made off with a b
 
 ## Start on the map
 
-A two-panel Christmas Eve scene opens on the pier. Choose **Next** to see where Cosmo goes, or **Skip intro** to start walking. The little treasure chest under Nico’s progress bar holds Juliette’s current handwritten clue. Tap the chest or Juliette on the map to read it. The nine notes lead through the bay in order. Explore freely between stops. The Poké Ball closes around each catch and wobbles before the card appears. Each first catch adds a numbered trading card to the Dex. Turn a card over for Juliette’s handwritten message. Open any collected card again from the Dex.
+A two-panel Christmas Eve scene opens on the pier. Choose **Next** to see where Cosmo goes, or **Skip intro** to start walking. The little treasure chest holds Juliette’s current handwritten clue. **Mark on map** plants its numbered flag at the next Pokémon or anime stop so Nico can walk there himself. The other button takes him straight there. Tap the chest or Juliette on the map to read it. The nine notes lead through the bay in order. Explore freely between stops. The Poké Ball closes around each catch and wobbles before the card appears. Each first catch adds a numbered trading card to the Dex. Turn a card over for Juliette’s handwritten postcard from that stop. Squirtle’s has their real Mote selfie. Open any collected card again from the Dex.
 
 | Action | Phone or tablet | Desktop |
 | --- | --- | --- |
@@ -27,11 +27,11 @@ Cosmo keeps moving until he reaches a dead end. Queue a direction before a junct
 4. Frieren, from the first anime they watched together, leaves a staff charm.
 5. Rayquaza circles their beach-date spot at Tiki Hut Lookout.
 6. All three catches unseal Juliette’s handwritten letter.
-7. A treat gets Cosmo’s attention. Tap Cosmo or choose **Throw Poké Ball** when the ring around his nose turns gold to catch him and collect his own Normal-type card, **004/004**.
+7. Tap or flick a treat toward Cosmo and collect his own Normal-type card, **004/004**.
 8. The note on the wrapper leads to Nico’s gold birthday card, which he can save.
-9. Nico picks the next date. He can choose hibachi, write in his own idea, or keep the plan a surprise for Juliette.
+9. At Lv. 30, the birthday gifts open at midnight on December 24, Florida time. Nico picks hibachi or his own date, then chooses Key West or another trip. He can return to either pick from the ticket.
 
-Each completed stop punches a star on the date ticket. After choosing a date, Nico can save a PNG ticket for two with all four catches on it.
+Nico can save a PNG ticket for two with their date, destination and all four catches on it.
 
 The manatee and calf at Mote have an optional sighting in the Dex.
 
@@ -41,7 +41,7 @@ The manatee and calf at Mote have an optional sighting in the Dex.
 
 **iPhone or iPad.** Open the game in Safari. Use Share and **Add to Home Screen** to launch it as a web app. On compact screens, **Bag** opens the letter, pack, and minigames. The letter has tap-through pages and the date photos open in their own view. In portrait the controls sit below the map. Wider screens put them beside the bay.
 
-**Desktop or Android.** Use the browser link, or install it through the browser’s app menu when offered. The map, notes, four field cards, birthday card, minigames and Pikachu’s cry are available offline after the first online load finishes caching. Refreshing starts a fresh birthday run. Opening a note or switching games keeps the current run.
+**Desktop or Android.** Use the browser link, or install it through the browser’s app menu when offered. The map, notes, four field cards, birthday card, minigames and Pikachu’s cry are available offline after the first online load finishes caching. An ordinary browser refresh starts a fresh trail and keeps the binder. The installed app resumes the adventure. Opening a note or switching games keeps the current run.
 
 **Xbox-style controller.** Pair the controller to the device running the browser. Use the left stick or D-pad to move, A to interact, B to back out, X for the Dex and Y for the letter. The shoulder buttons cycle through controls. A compatible TV can mirror the phone or computer.
 
@@ -59,7 +59,7 @@ Open [Birthday Bay locally](http://localhost:8000/). There is no package-install
 
 | Source | What it controls |
 | --- | --- |
-| `trail/index.html`, `trail/trail.css`, `trail/field-cards.css`, `trail/story.css` | Map layout, opening scene, clue chest and collectible cards |
+| `trail/index.html`, `trail/trail.css`, `trail/field-cards.css`, `trail/collection.css`, `trail/postcards.css`, `trail/story.css` | Map layout, opening scene, clue chest and collectible cards |
 | `trail/trail.js`, `trail/maze.js` | Ordered clues, Dex, movement and catches |
 | `trail/cameos.js`, `trail/manatees.js` | Anime visitors, charms and aquarium sightings |
 | `cosmo-catch.js`, `run.js` | Cosmo’s Poké Ball encounter, birthday rewards, date choice and fresh runs |

@@ -14,7 +14,7 @@
  let collected=0,at=8,to=null,t=0,dir=null,queued=null,prev=0,anim=0,x=nodes[at][0],y=nodes[at][1];
  const buddy=document.getElementById('buddy'),count=document.getElementById('biscuits'),pika=document.getElementById('trailPika');
  let heading='right';
- let route=null,requestedStop=null;
+ let route=null,requestedStop=null,paused=false;
  const stopNodes=[13,7,3];
  try{
    const saved=JSON.parse(sessionStorage.getItem('nico-biscuits')||'[]');
@@ -32,9 +32,7 @@
  }
  function position(){
    buddy.style.left=x+'%';buddy.style.top=y+'%';
-   const roomRight=terrain.clientWidth*(1-x/100);
-   const companionOffset=roomRight>=80 ? 60 : -60;
-   pika.style.left='calc('+x+'% + '+companionOffset+'px)';
+   pika.style.left='min(calc('+x+'% + 60px), calc(100% - 20px))';
    pika.style.top='calc('+y+'% + 6px)';
    let changed=false;
    for(const c of crumbs)if(!c.eaten&&Math.hypot(c.x-x,c.y-y)<1.65){c.eaten=true;collected++;changed=true}
@@ -49,7 +47,10 @@
  }
  function frame(now){
    anim=0;
-   if(document.hidden||document.querySelector('dialog[open]')){prev=0;return}
+   if(document.hidden||document.querySelector('dialog[open]')){
+     paused=true;prev=0;buddy.classList.remove('walking');return;
+   }
+   paused=false;
    const delta=prev?Math.min((now-prev)/1000,.05):0;prev=now;
    if(to===null&&!depart()){prev=0;buddy.classList.remove('walking');return}
    buddy.classList.add('walking');
@@ -73,6 +74,18 @@
    else queued=input;
    if(!anim)anim=requestAnimationFrame(frame);
  }
+ // Continue the pending lane or destination after the last overlay closes.
+ function resumeWalk(){
+   if(paused&&!anim&&!document.hidden&&!document.querySelector('dialog[open]')){
+     prev=0;anim=requestAnimationFrame(frame);
+   }
+ }
+ document.addEventListener('close',resumeWalk,true);
+ document.addEventListener('visibilitychange',()=>{
+   if(document.hidden&&anim){
+     cancelAnimationFrame(anim);anim=0;prev=0;paused=true;buddy.classList.remove('walking');
+   }else resumeWalk();
+ });
  const keys={ArrowUp:'up',ArrowDown:'down',ArrowLeft:'left',ArrowRight:'right',w:'up',s:'down',a:'left',d:'right'};
  window.addEventListener('keydown',e=>{if(keys[e.key]&&!document.querySelector('dialog[open]')){e.preventDefault();walk(keys[e.key])}});
  const pad=document.getElementById('pad'),padToggle=document.getElementById('padToggle');

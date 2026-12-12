@@ -86,8 +86,8 @@ function renderFieldCard(slot,stop,number){
   collectCard(stop);
   const card=get('fieldCardTemplate').content.firstElementChild.cloneNode(true);
   const art=card.querySelector('.foilPrint'),back=card.querySelector('.foilBack');
-  art.src=cardFile(stop);
-  art.alt=stop.name+' • '+stop.type+' • '+stop.place+' • gold birthday card '+number+' of 4';
+  card.dataset.species=stop.name.toLowerCase();
+  back.querySelector('.postmark span').textContent=stop.place;
   back.querySelector('p').textContent=stop.note || 'Cosmo got his own Pokémon card before either of us lol. He’ll accept payment in treats.';
   const sleeve=card.querySelector('.foilFace');
   if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
@@ -102,7 +102,7 @@ function renderFieldCard(slot,stop,number){
   function showEdition(value){
     shiny=value;
     art.src=cardFile(stop,shiny);
-    art.alt=stop.name+' • '+stop.type+' • '+stop.place+' • '+(shiny?'shiny rare':'gold birthday card')+' '+number+' of 4';
+    art.alt=stop.name+', '+stop.type+' type at '+stop.place+', '+(shiny?'shiny':'gold')+' card '+number+' of 4';
     save.href=art.src;save.download='Birthday-Bay-'+stop.name+(shiny?'-Shiny':'')+'.jpg';
     edition.textContent=shiny?'Show original':shinyCards.has(stop.name)?'✦ Show shiny':'✦ Hunt shiny';
     card.classList.toggle('shinyEdition',shiny);
@@ -113,7 +113,7 @@ function renderFieldCard(slot,stop,number){
     const [x,y]=spots[(hits+number-1)%spots.length];
     spark.style.left=x+'%';spark.style.top=y+'%';
     spark.setAttribute('aria-label','Catch sparkle '+(hits+1)+' of 3');
-    edition.textContent='Tap the sparkle · '+hits+'/3';
+    edition.textContent='Tap the sparkle ('+hits+'/3)';
   }
   edition.onclick=()=>{
     if(!back.hidden)flip.click();
@@ -156,7 +156,14 @@ function renderBinder(){
       const img=new Image();img.src=cardFile(stop,shinyCards.has(stop.name));img.alt='';
       tile.append(img);tile.setAttribute('aria-label','Open collected '+stop.name+' card');
       tile.onclick=()=>openDexCard(stop,i+1);
-    }else{tile.textContent='◇';tile.setAttribute('aria-label','Uncollected card '+(i+1))}
+    }else{
+      tile.classList.add('emptyPocket');
+      const number=document.createElement('span');
+      number.textContent=String(i+1).padStart(3,'0');
+      number.setAttribute('aria-hidden','true');
+      tile.append(number);tile.setAttribute('role','img');
+      tile.setAttribute('aria-label','Empty card pocket '+(i+1)+' of '+fieldDexCards.length);
+    }
     grid.append(tile);
   });
 }
@@ -215,7 +222,7 @@ function paintPieces(row){
       slot.animate([{transform:'scale(.82)'},{transform:'scale(1.10)'},{transform:'none'}],{duration:320});
     }
     slot.classList.toggle('earned',earned);
-    slot.title=piece.name+(earned?' · collected':' · missing');
+    slot.title=piece.name+(earned?', collected':', missing');
     slot.setAttribute('aria-label',slot.title);
   });
 }
@@ -255,19 +262,51 @@ function stampNote(note){
     const pug=document.createElement('img');pug.src='../cosmo.webp';pug.alt='';stamp.append(pug);
   }
 }
+let markedClue=null;
+try{markedClue=sessionStorage.getItem('nico-map-flag')}catch{}
+function clueDestination(note){
+  if(note.kind==='catch')return get('pins').children[stops.findIndex(stop=>stop.name===note.key)];
+  if(note.kind==='charm')return get('cameos').querySelector('[data-cameo="'+note.key+'"]');
+  return null;
+}
+function syncClueFlag(note){
+  const previous=document.querySelector('.clueFlag');
+  const target=markedClue===note.key?clueDestination(note):null;
+  if(previous && previous.parentElement===target)return;
+  if(previous){
+    previous.parentElement.removeAttribute('aria-describedby');
+    previous.remove();
+  }
+  if(!target)return;
+  const flag=document.createElement('i');flag.className='clueFlag';
+  flag.textContent=String(notes.indexOf(note)+1);
+  flag.setAttribute('aria-hidden','true');
+  target.setAttribute('aria-describedby','markedByJuliette');target.append(flag);
+}
+get('markClue').onclick=()=>{
+  const note=currentNote(),target=clueDestination(note);
+  if(!target)return;
+  markedClue=note.key;
+  try{sessionStorage.setItem('nico-map-flag',markedClue)}catch{}
+  syncClueFlag(note);
+  get('markClue').closest('dialog').close();
+  if(get('trailDock').classList.contains('bagOpen'))get('bagToggle').click();
+  target.focus({preventScroll:true});
+};
 function showNote(){
   const note=currentNote();
   const sheet=get('noteSheet'),index=notes.indexOf(note);
   const scenes=['81% 17%','28% 54%','38% 48%','52% 34%','16% 68%','62% 30%','36% 66%','73% 32%','18% 64%','44% 55%'];
   sheet.style.setProperty('--view',scenes[index]);
   get('noteKind').textContent=note.kind==='charm'?'Pokémon Tool':note.kind==='catch'?'Supporter':note.key==='done'?'Special Illustration':'Item';
-  get('noteNumber').textContent=note.key==='done'?'Bonus tip':'Tip '+(index+1)+' of 9';
+  get('noteNumber').textContent=note.key==='done'?'P.S.':'Clue '+(index+1)+' of 9';
   stampNote(note);get('noteOrigin').textContent=note.from;
   get('noteWords').textContent=note.riddle;
   const actions={Squirtle:'Walk to the pier',Naruto:'Talk to Naruto',Charmander:'Visit Hibachi Corner',
     Frieren:'Talk to Frieren',Rayquaza:'Walk to the tiki hut',letter:'Open my letter',
     cosmo:'Find Cosmo',card:'Unwrap my birthday card',date:'Open my gifts',done:'Back to the bay'};
   get('followClue').textContent=actions[note.key];
+  get('markClue').hidden=!clueDestination(note);
   if(get('rewardScene').open){
     get('rewardNote').append(get('noteSheet'));rewardPanel('rewardNote');
   }else{
@@ -293,6 +332,7 @@ get('nextClue').onclick=showNote;
 get('followClue').onclick=followNote;
 function surpriseProgress(){
   const note=currentNote(),count=notes.indexOf(note);
+  syncClueFlag(note);
   get('trainerLevel').textContent=atGiftLevel()?'Lv. 30':'Lv. 29';
   const pieces=levelPieces.filter(hasPiece).length;
   updateDexCount();get('questCount').textContent=pieces+' / '+levelPieces.length;get('questBar').value=pieces;
@@ -303,7 +343,7 @@ function surpriseProgress(){
   const nextPiece=levelPieces.find(piece=>!hasPiece(piece));
   get('pieceHint').textContent=nextPiece?'Next piece: '+nextPiece.name:'All seven pieces collected!';
   const noteLabel=note.key==='done'?'P.S.':'Note '+(count+1)+' of 9';
-  get('noteTag').textContent='Juliette’s trainer tip';
+  get('noteTag').textContent='From Juliette';
   get('nextClue').setAttribute('aria-label','Read Juliette’s trainer tip. '+noteLabel+'. '+note.from);
   get('foldedTitle').textContent=note.from;
   get('dateNav').textContent=note.key==='done'?'Our plans ♡':'Birthday gifts';
@@ -376,7 +416,7 @@ function refreshMapEditions(){
   stops.forEach((stop,index)=>{
     const pin=get('pins').children[index],shiny=shinyCards.has(stop.name);
     pin.classList.toggle('shinyPin',shiny);
-    pin.setAttribute('aria-label',shiny?stop.place+' · Shiny '+stop.name:stop.place);
+    pin.setAttribute('aria-label',shiny?stop.place+', shiny '+stop.name:stop.place);
     const canvas=pin.querySelector('canvas');
     const file=stop.name.toLowerCase()+(shiny?'-shiny':'');
     if(canvas.dataset.sprite!==file)drawCreature(canvas,stop);

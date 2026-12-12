@@ -146,6 +146,14 @@ get('coupleFeature').onclick=()=>{
   get('binderSlot').replaceChildren(image,hunt,save);get('binderView').showModal();
 };
 get('dexPlans').onclick=()=>{get('log').close();openDates()};
+function showGiftPage(page,focus=false){
+  get('dateScene').dataset.view=page;
+  get('datePage').setAttribute('aria-pressed',String(page==='date'));
+  get('tripPage').setAttribute('aria-pressed',String(page==='trip'));
+  if(focus)get(page==='date'?'datePage':'tripPage').focus({preventScroll:true});
+}
+get('datePage').onclick=()=>showGiftPage('date');
+get('tripPage').onclick=()=>showGiftPage('trip');
 function openDates(){
   if(!birthdayOpen()){rewardPanel('birthdaySeal');tickGiftClock();return}
   const picks=birthdayPicks();
@@ -154,6 +162,7 @@ function openDates(){
   }
   if(picks.date)displayDate(picks.date.kind,picks.date.place,'Our next date is picked!!');
   renderTrip(picks.trip);
+  showGiftPage(picks.date && !picks.trip?'trip':'date');
   rewardPanel('dateScene');
   syncLastNote();
 }
@@ -169,7 +178,7 @@ function tickGiftClock(){
   get('giftLevelHint').textContent=atGiftLevel()?'Lv. 30 reached!':'Collect all seven pieces to reach Lv. 30. Cosmo has the last one!';
   get('earlyEntry').hidden=birthdayTimeOpen();
   get('giftCountdown').hidden=birthdayTimeOpen();
-  get('giftClockLabel').textContent=birthdayTimeOpen()?'Birthday seal open · Reach Lv. 30 to claim':'Opens at midnight, Florida time';
+  get('giftClockLabel').textContent=birthdayTimeOpen()?'Reach Lv. 30 to open your gift':'Opens at midnight, Florida time';
   if(birthdayTimeOpen())return;
   const seconds=Math.ceil((birthdayMidnight-Date.now())/1000);
   const days=Math.floor(seconds/86400),hours=Math.floor(seconds/3600)%24;
@@ -192,7 +201,7 @@ get('earlyForm').onsubmit=event=>{
   clearTimeout(giftClockTimer);refreshBirthday();surpriseProgress();
 };
 function refreshBirthday(){
-  get('dexPlans').textContent=!atGiftLevel()?'Birthday gifts · Reach Lv. 30':birthdayOpen()?'Open your date & trip picks 🌴':'Birthday gifts · Opens Dec 24 🌴';
+  get('dexPlans').textContent=!atGiftLevel()?'Reach Lv. 30 for your birthday gifts':birthdayOpen()?'Open your date & trip picks 🌴':'Birthday gifts open Dec 24 🌴';
   if(reward.open && reward.dataset.panel==='birthdaySeal')tickGiftClock();
 }
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)refreshBirthday()});
@@ -205,10 +214,12 @@ function syncLastNote(){get('dateNote').hidden=currentNote().key!=='done'}
 function renderTrip(place){
   get('tripOptions').hidden=!!place;get('tripForm').hidden=true;get('editTrip').hidden=!place;
   get('tripChoice').textContent=place?'✈  Nico & Juliette → '+place:'';
+  get('ticketTrip').hidden=!place;
+  get('ticketTrip').textContent=place?'Trip for two to '+place:'';
 }
 function chooseTrip(place){
   if(!place || !saveBirthdayPick('trip',place))return;
-  renderTrip(place);surpriseProgress();syncLastNote();
+  renderTrip(place);surpriseProgress();syncLastNote();showGiftPage('date',true);
 }
 get('keyWest').onclick=()=>chooseTrip('Key West');
 get('otherTrip').onclick=()=>{get('tripForm').hidden=false;get('tripPlace').focus()};
@@ -223,6 +234,7 @@ function chooseDate(choice,message){
   if(!saveBirthdayPick('date',{kind:choice,place}))return;
   sessionStorage.setItem('nico-date',choice);
   displayDate(choice,place,message);
+  if(!birthdayPicks().trip)showGiftPage('trip',true);
   const seal=get('dateTicket').querySelector('.pugSeal');
   if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
     seal.animate([{transform:'scale(1.7) rotate(-12deg)',opacity:0},{transform:'scale(.92) rotate(2deg)',opacity:1,offset:.72},{transform:'none'}],{duration:430});
