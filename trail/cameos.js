@@ -83,7 +83,9 @@
    by('cameoText').textContent=comic.intro;
    take.hidden=true;panel(0,'');
    buttons(comic.paths.map(path=>path.name),name=>playPath(comic.paths.find(path=>path.name===name)));
+   for(const bar of dialog.querySelectorAll('.comicMusic'))bar.hidden=bar.dataset.theme!==cast.name;
    dialog.showModal();dialog.scrollTop=0;
+   window.comicMusic?.[cast.name]?.(true);
  }
  for(const cast of casts){
    const btn=document.createElement('button');btn.className='cameoPin';btn.style.left=cast.x+'%';btn.style.top=cast.y+'%';btn.setAttribute('aria-label','Talk to '+cast.name);btn.title=cast.name;btn.dataset.cameo=cast.name;
@@ -91,5 +93,6 @@
    btn.onclick=()=>{if(!owned.has(cast.name)&&currentNote().key!==cast.name){showQuestHelp();return}openComic(cast)};
  }
  by('takeCharm').onclick=()=>{const first=!owned.has(who.name);owned.add(who.name);try{sessionStorage.setItem('nico-charms',JSON.stringify([...owned]))}catch{}list();dialog.close();surpriseProgress();if(first)showNote()};
+ dialog.addEventListener('close',()=>{if(!dialog.open)window.comicMusic?.[who.name]?.(false)});
  list();
 })();

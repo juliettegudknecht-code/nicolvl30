@@ -1241,3 +1241,6 @@ main>.trailDock .mapGames button{font-size:12px;letter-spacing:-.12em;overflow-w
  @keyframes countryStomp { 45%{ transform:translateY(-14%) rotate(-7deg) } 68%{ transform:scale(1.09,.91) } }
  @keyframes countrySpin { 15%{ transform:rotate(-8deg) } 85%,100%{ transform:rotateY(360deg) } }
 }
+.comicMusic:not([hidden]) { display:flex; align-items:center; flex-wrap:wrap; gap:6px 12px; margin:0 0 10px }
+.comicMusic button { min-height:44px; padding:5px 12px; border:1px solid #583947; border-radius:6px; background:#493144; color:#fff5df; font:600 16px GameLabel,sans-serif }
+.comicMusic a { color:#5b344c;font:600 15px GameLabel,sans-serif }
