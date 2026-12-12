@@ -93,7 +93,7 @@ function encounterPrint(button,name,earned=false){
   if(earned)earnEncounterCard(name);
   button.hidden=!collected.has(name);
   button.textContent='View '+name+' card';
-  button.onclick=()=>openDexCard({name,...encounterCards[name]},Object.keys(encounterCards).indexOf(name)+5);
+  button.onclick=()=>openDexCard({name,...encounterCards[name]},Object.keys(encounterCards).indexOf(name)+5,false);
   if(first){button.focus();button.click()}
 }
 function earnEncounterCard(name){
@@ -108,9 +108,36 @@ function updateDexCount(){
   get('total').textContent=count+'/8';
   get('binderCount').textContent=count+' / 8';
 }
-function openDexCard(stop,number){
-  renderFieldCard(get('binderSlot'),stop,number);
-  get('binderView').showModal();
+function openDexCard(stop,number,fromDex=true){
+  const dialog=get('binderView'),slot=get('binderSlot');
+  const cards=[...fieldDexCards,...Object.entries(encounterCards).map(([name,details])=>({name,...details}))];
+  const owned=cards.filter(card=>collected.has(card.name));
+  const close=dialog.querySelector('.close');
+  close.setAttribute('aria-label',fromDex?'Back to Field Dex':'Back to encounter');
+  function display(card,index){
+    renderFieldCard(slot,card,index);
+    dialog.setAttribute('aria-label',card.name+' card');
+  }
+  display(stop,number);
+  if(fromDex && owned.length>1){
+    const nav=document.createElement('nav');
+    nav.className='cardPaging';nav.setAttribute('aria-label','Browse collected cards');
+    let current=owned.findIndex(card=>card.name===stop.name);
+    const position=document.createElement('span');position.setAttribute('role','status');
+    const showPosition=()=>{position.textContent=(current+1)+' / '+owned.length};
+    for(const [label,step] of [['‹ Previous',-1],['Next ›',1]]){
+      const button=document.createElement('button');button.type='button';button.textContent=label;
+      button.onclick=()=>{
+        current=(current+step+owned.length)%owned.length;
+        const next=owned[current];display(next,cards.indexOf(next)+1);
+        slot.append(nav);showPosition();button.focus({preventScroll:true});
+      };
+      if(step===1)nav.append(position);
+      nav.append(button);
+    }
+    showPosition();slot.append(nav);
+  }
+  dialog.showModal();dialog.scrollTop=0;
 }
 function cardFile(stop,shiny=false){
   return 'cards/'+stop.name.toLowerCase()+(shiny?'-shiny':'')+'.jpg?v='+stop.artVersion;
@@ -150,7 +177,7 @@ function renderFieldCard(slot,stop,number){
     shiny=value;
     art.src=guest?'cards/'+stop.name.toLowerCase()+'.jpg?v=105':cardFile(stop,shiny);
     const description=shiny?stop.shinyArt:stop.goldArt;
-    art.alt=guest?description:stop.name+', '+stop.type+' type at '+stop.place+', '+(shiny?'shiny':'gold')+' card '+number+' of 4. '+description;
+    art.alt=guest?description:stop.name+', '+stop.type+' type at '+stop.place+', '+(shiny?'shiny':'gold')+' card. '+description;
     save.href=art.src;save.download='Birthday-Bay-'+stop.name+(shiny?'-Shiny':'')+'.jpg';
     shareFile=null;
     if(navigator.canShare){
@@ -220,7 +247,7 @@ function renderBinder(){
       number.textContent=String(i+1).padStart(3,'0');
       number.setAttribute('aria-hidden','true');
       tile.append(number);tile.setAttribute('role','img');
-      tile.setAttribute('aria-label','Empty card pocket '+(i+1)+' of '+fieldDexCards.length);
+      tile.setAttribute('aria-label','Empty card pocket '+(i+1)+' of '+(fieldDexCards.length+Object.keys(encounterCards).length));
     }
     grid.append(tile);
   });

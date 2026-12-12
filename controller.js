@@ -34,7 +34,7 @@
    if(!pad){connected=false;lastButtons=[];lastDir=null;return}
    const pressed=pad.buttons.map(b=>b.pressed);
    if(!connected){connected=true;document.documentElement.classList.add('with-controller');lastButtons=pressed;return}
-   const dlg=document.querySelector('dialog[open]');
+   const dlg=document.activeElement?.closest('dialog[open]') || document.querySelector('dialog[open]');
    if(dlg?.id==='packScene'){lastButtons=pressed;lastDir=null;return}
    const dx=Number(pressed[15])-Number(pressed[14])||pad.axes[0]||0,dy=Number(pressed[13])-Number(pressed[12])||pad.axes[1]||0;
    const dir=Math.max(Math.abs(dx),Math.abs(dy))<.5?null:Math.abs(dx)>Math.abs(dy)?(dx>0?'right':'left'):(dy>0?'down':'up');

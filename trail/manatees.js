@@ -28,6 +28,11 @@
      note.textContent=spot.dataset.animal==='mother'?'Mom glides past the grass. Look at that big paddle tail!':'A little whiskered nose comes up for air right beside mom.';
      if(spots.every(button=>button.disabled)){
        note.textContent+=' Got both! These are your coworkers now hehe ♡';
+       if(!seen){
+         seen=true;revisit.hidden=false;
+         try{sessionStorage.setItem('nico-manatee','seen')}catch{}
+         action.textContent='Back to the bay';
+       }
        action.disabled=false;
        encounterPrint(by('sightingCard'),'Manatees',true);
      }
@@ -40,17 +45,11 @@
    }
    note.textContent='Look through the aquarium window. Can you spot both manatees?';
    action.disabled=!seen;
-   action.textContent=fromDex?'Back to Field Dex':seen?'Back to the bay':'Log sighting';
+   action.textContent=fromDex?'Back to Field Dex':seen?'Back to the bay':'Spot both manatees';
    encounterPrint(by('sightingCard'),'Manatees');
    if(!dialog.open)dialog.showModal();
  }
  pod.onclick=()=>openSighting(false);
  revisit.onclick=()=>openSighting(true);
- action.onclick=()=>{
-   if(!seen){
-     seen=true;revisit.hidden=false;
-     try{sessionStorage.setItem('nico-manatee','seen')}catch{}
-   }
-   dialog.close();
- };
+ action.onclick=()=>dialog.close();
 })();

@@ -1306,3 +1306,7 @@ main>.trailDock .mapGames button{font-size:12px;letter-spacing:-.12em;overflow-w
 
 .encounterPrint:not([hidden]) { display:block; width:100%; margin:10px 0; padding:10px; min-height:44px;
   border:2px solid #946b32; border-radius:6px; background:#ffe5a5; color:#352839; font:700 18px GameLabel,sans-serif }
+
+.cardPaging { display:flex; align-items:center; justify-content:space-between; gap:8px; margin:10px 0 0 }
+.cardPaging button { min-height:44px; padding:6px 12px; border:1px solid #4c6569; border-radius:6px; background:#29424e; color:#fff5dc; font:600 16px GameLabel,sans-serif }
+.cardPaging span { color:#30434a;font:600 15px GameLabel,sans-serif }

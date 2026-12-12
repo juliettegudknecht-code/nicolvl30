@@ -175,6 +175,8 @@ get('coupleFeature').onclick=()=>{
   const image=new Image();image.src='../Nico-Lv-30.png';image.alt='Nico and Juliette’s gold birthday card';image.className='dexCoupleArt';
   const save=document.createElement('a');save.href=image.src;save.download='Nico-Lv-30.png';save.textContent='Save our card ↓';save.className='dexCoupleSave';
   const hunt=document.createElement('button');hunt.type='button';hunt.className='duoLaunch';hunt.textContent=duoLabel();hunt.onclick=openDuoGame;
+  get('binderView').setAttribute('aria-label','Nico and Juliette card');
+  get('binderView').querySelector('.close').setAttribute('aria-label','Back to Field Dex');
   get('binderSlot').replaceChildren(image,hunt,save);get('binderView').showModal();
 };
 get('dexPlans').onclick=()=>{get('log').close();openDates()};

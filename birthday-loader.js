@@ -33,7 +33,7 @@ function mountBirthdayGame(){
       .replace('</style>','</style><link rel="stylesheet" href="./birthday-ui.css?v=100">')
       .replace('</html>',()=>'<script>('+mountBirthdayGame.toString()+')();</script></html>');
     document.open();document.write(page);document.close();
-    const pad=document.createElement('script');pad.src='./controller.js?v=25';document.head.append(pad);
+    const pad=document.createElement('script');pad.src='./controller.js?v=106';document.head.append(pad);
   }catch{
     const loading=document.getElementById('loading');if(loading)loading.textContent='Reconnect to open this game.';
   }
