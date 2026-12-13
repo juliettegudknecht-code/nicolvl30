@@ -1339,3 +1339,35 @@ main>.trailDock .mapGames button{font-size:12px;letter-spacing:-.12em;overflow-w
   width:clamp(64px,24%,96px); height:auto; pointer-events:none;
   filter:drop-shadow(1px 0 #fff5de) drop-shadow(-1px 0 #fff5de) drop-shadow(0 2px 2px #57394470);
 }
+
+
+/* Birthday postcard and its optional Safari setup sheet. */
+.welcomeInner {
+  border-top: 5px solid #976146;
+  background: radial-gradient(ellipse at top right,#ffdfad55,transparent 58%),#fff6e4;
+}
+.welcomeActions { width: min(100%,300px); margin: 14px auto 0; display: grid; gap: 4px }
+.welcomeActions #enterBay { grid-area: auto; width: 100%; min-height: 48px; margin: 0; border-radius: 9px; font-size: 20px }
+#welcomeInstall {
+  min-height: 44px; padding: 6px; background: transparent; border: 0; color: #55394e;
+  font: 600 17px/1.2 GameLabel,sans-serif; text-decoration: underline; text-underline-offset: 3px;
+}
+.installed #welcomeInstall { display: none }
+#refreshBay { font-size: 15px; text-decoration: none }
+#refreshStatus:empty { display: none }
+#installInfo {
+  box-sizing: border-box; width: min(92vw,420px); max-height: 86dvh; overflow-y: auto;
+  padding: 0; border: 2px solid #744c4f; border-radius: 16px; background: #fff6e4; color: #412d38;
+}
+#installInfo::backdrop { background: #25172cc2 }
+#installInfo section { padding: clamp(16px,5vw,28px) }
+#installInfo .installIcon { display: block; border-radius: 14px }
+#installInfo h2 { margin: 12px 0 6px; color: #50334b; font: 700 29px/1.1 CardTitle,Georgia,serif }
+#installInfo :is(p,ol) { color: #413240; font: 17px/1.4 GameLabel,sans-serif; margin: 8px 0 14px }
+#installInfo ol { padding-left: 1.5em }
+#installInfo li { padding-left: 3px; margin-bottom: 8px }
+#installInfo li::marker { font-weight: bold; color: #804626 }
+#dismissInstall { width: 100%; min-height: 44px; background: #61375f; color: #fff6e4 }
+@media (orientation:landscape) and (max-height:500px) {
+  .welcomeActions { grid-column: 2; grid-row: 5 / 7; margin: 4px auto; gap: 0 }
+}

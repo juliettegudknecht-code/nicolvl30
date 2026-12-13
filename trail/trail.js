@@ -685,11 +685,23 @@ get('buddy').onclick=()=>{
 };
 let installPrompt;
 window.addEventListener('beforeinstallprompt',event=>{event.preventDefault();installPrompt=event});
+function showInstallHelp(safari){
+  get('safariSteps').hidden=!safari;
+  get('howInstall').hidden=safari;
+  if(!safari){
+    get('howInstall').textContent=/Android/i.test(navigator.userAgent)
+      ?'In Chrome, open the three-dot menu and tap Add to home screen or Install app.'
+      :'In Safari on Mac, choose File → Add to Dock. In Chrome or Edge, open the browser menu and choose the install option.';
+  }
+  get('installInfo').showModal();
+}
+get('welcomeInstall').onclick=()=>showInstallHelp(true);
+get('dismissInstall').onclick=()=>get('installInfo').close();
 get('installGame').onclick=async()=>{
   if(installPrompt){await installPrompt.prompt();installPrompt=null;return}
-  get('howInstall').textContent=/iPhone|iPad/.test(navigator.userAgent)?'In Safari, open Share, choose Add to Home Screen, then tap Add.':'In Chrome or Edge, open the browser menu and choose the install option. In Safari on Mac, choose File → Add to Dock.';
-  if(/Android/i.test(navigator.userAgent))get('howInstall').textContent='In Chrome, tap the three-dot menu, then Add to home screen or Install app. You can also play here in your browser.';
-  get('installInfo').showModal();
+  const appleMobile=/iPhone|iPad|iPod/.test(navigator.userAgent) ||
+    (navigator.platform==='MacIntel' && navigator.maxTouchPoints>1);
+  showInstallHelp(appleMobile);
 };
 select(active);
 if('serviceWorker' in navigator && location.protocol==='https:'){
@@ -799,7 +811,7 @@ document.addEventListener('DOMContentLoaded',async ()=>{
     const decoded=map.decode ? map.decode().catch(()=>{}) : Promise.resolve();
     await Promise.race([decoded,delay(4000)]);
     const tapped=new Promise(resolve=>enter.addEventListener('click',resolve,{once:true}));
-    enter.textContent=returning?'Continue adventure':'Unwrap my gift';
+    enter.textContent=returning?'Continue adventure':'Start with Cosmo →';
     enter.disabled=false;
     await tapped;
     welcome.remove();
