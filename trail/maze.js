@@ -87,7 +87,7 @@
    }else resumeWalk();
  });
  const keys={ArrowUp:'up',ArrowDown:'down',ArrowLeft:'left',ArrowRight:'right',w:'up',s:'down',a:'left',d:'right'};
- window.addEventListener('keydown',e=>{if(keys[e.key]&&!document.querySelector('dialog[open]')){e.preventDefault();walk(keys[e.key])}});
+ window.addEventListener('keydown',e=>{if(keys[e.key]&&!terrain.closest('[inert]')&&!document.querySelector('dialog[open]')){e.preventDefault();walk(keys[e.key])}});
  const pad=document.getElementById('pad'),padToggle=document.getElementById('padToggle');
  padToggle.onclick=()=>{pad.hidden=!pad.hidden;padToggle.setAttribute('aria-expanded',String(!pad.hidden))};
  document.querySelectorAll('[data-walk]').forEach(b=>b.onclick=()=>walk(b.dataset.walk));

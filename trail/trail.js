@@ -711,23 +711,11 @@ if('serviceWorker' in navigator && location.protocol==='https:'){
 
 get('trailPika').onclick=()=>speakOnMap(playPika,'Pikachu: Pika!');
 get('talk').onclick=showNote;
-async function loadKeepsakes(){
+async function loadPortraits(){
   try{
     const response=await fetch('../birthday-template.txt');
     if(!response.ok)return;
     const template=document.createElement('template');template.innerHTML=await response.text();
-    const original=template.content.querySelector('#birthdayLetter');
-    if(original){
-      personalizeBirthdayLetter(original);
-      const copy=document.createDocumentFragment();
-      for(const child of original.children){
-        const part=document.createElement(child.tagName);
-        part.textContent=child.classList.contains('signature')?'Juliette':child.textContent;
-        if(child.classList.contains('signature'))part.className='signature';
-        copy.append(part);
-      }
-      get('letterBody').replaceChildren(copy);
-    }
     for(const name of ['Nico','Juliette']){
       const source=template.content.querySelector('img.crewface[alt="'+name+'"]')?.getAttribute('src');
       if(source?.startsWith('data:image/webp;base64,')){
@@ -736,12 +724,11 @@ async function loadKeepsakes(){
     }
   }catch{}
 }
-const keepsakes=loadKeepsakes();
+loadPortraits();
 let letterPage=0;
 function displayLetterPage(){
   const body=get('letterBody');
   const paragraphs=[...body.querySelectorAll('p:not(.signature)')];
-  if(!paragraphs.length)return;
   const last=letterPage===paragraphs.length-1;
   get('paperLetter').scrollTop=0;
   for(const child of body.children){
@@ -753,6 +740,10 @@ function displayLetterPage(){
   get('nextLetter').hidden=last;
   get('pageLabel').textContent=(letterPage+1)+' / '+paragraphs.length;
   get('letterChase').hidden=!last;
+  if(last && !hasPiece({key:'letter'})){
+    try{sessionStorage.setItem('nico-read-letter','yes')}catch{}
+    surpriseProgress();
+  }
 }
 get('prevLetter').onclick=()=>{letterPage--;displayLetterPage()};
 get('nextLetter').onclick=()=>{letterPage++;displayLetterPage()};
@@ -762,12 +753,9 @@ get('bagToggle').onclick=()=>{
   get('bagToggle').textContent=expanded?'Close bag':'Bag';
 };
 
-get('envelope').onclick=async()=>{
+get('envelope').onclick=()=>{
   if(caught.length!==3){showQuestHelp();return}
-  const letter=get('paperLetter');
-  letter.showModal();letter.scrollTop=0;try{sessionStorage.setItem('nico-read-letter','yes')}catch{}surpriseProgress();
-  await keepsakes;
-  if(!get('letterBody').children.length){await loadKeepsakes();if(!get('letterBody').children.length)get('letterBody').textContent='Reconnect to open your letter.'}
+  get('paperLetter').showModal();
   letterPage=0;displayLetterPage();
 };
 
@@ -815,7 +803,8 @@ document.addEventListener('DOMContentLoaded',async ()=>{
     enter.disabled=false;
     await tapped;
     welcome.remove();
-    document.querySelector("main").inert=false;
+    document.querySelector('main').inert=false;
+    get('appDock').inert=false;
   }
   const linkedScene=location.hash.slice(1);
   if(['card','quests','party','dates'].includes(linkedScene)){

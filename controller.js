@@ -13,6 +13,12 @@
    options[(i+direction+options.length)%options.length].focus();browsing=true;
  }
  function runButton(index,dlg){
+   const welcome=by('bayWelcome');
+   if(welcome&&!dlg){
+     if(index===4||index===5)focusStep(welcome,index===5?1:-1);
+     if(index===0)(welcome.contains(document.activeElement)?document.activeElement:by('enterBay')).click();
+     return;
+   }
    if(index===1){if(dlg&&!onMap&&['card','cosmoEncounter'].includes(dlg.id))parent.postMessage('nico-return-map',location.origin);else if(dlg)dlg.close();else if(!onMap){if(parent!==window)parent.postMessage('nico-return-map',location.origin);else location.assign('./trail/')}browsing=false;return}
    if(index===4||index===5){focusStep(dlg||document,index===5?1:-1);return}
    if(onMap&&!dlg){
@@ -39,7 +45,8 @@
    const dx=Number(pressed[15])-Number(pressed[14])||pad.axes[0]||0,dy=Number(pressed[13])-Number(pressed[12])||pad.axes[1]||0;
    const dir=Math.max(Math.abs(dx),Math.abs(dy))<.5?null:Math.abs(dx)>Math.abs(dy)?(dx>0?'right':'left'):(dy>0?'down':'up');
    if(dir&&dir!==lastDir){
-     if(onMap&&!dlg){browsing=false;document.querySelector('[data-walk="'+dir+'"]')?.click()}
+     if(by('bayWelcome')&&!dlg)focusStep(by('bayWelcome'),dir==='down'||dir==='right'?1:-1);
+     else if(onMap&&!dlg){browsing=false;document.querySelector('[data-walk="'+dir+'"]')?.click()}
      else if(dlg?.id==='paperLetter'&&(dir==='up'||dir==='down'))dlg.scrollBy(0,dir==='down'?160:-160);
      else focusStep(dlg||document,dir==='down'||dir==='right'?1:-1);
    }
