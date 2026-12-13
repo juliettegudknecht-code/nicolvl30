@@ -1333,3 +1333,9 @@ main>.trailDock .mapGames button{font-size:12px;letter-spacing:-.12em;overflow-w
   }
 }
 @media(prefers-reduced-motion:reduce) { .bayGlints::before { opacity:.5 } }
+
+.welcomePhotos .welcomeCosmo {
+  position:absolute; z-index:2; left:50%; bottom:-7px; transform:translateX(-50%);
+  width:clamp(64px,24%,96px); height:auto; pointer-events:none;
+  filter:drop-shadow(1px 0 #fff5de) drop-shadow(-1px 0 #fff5de) drop-shadow(0 2px 2px #57394470);
+}
