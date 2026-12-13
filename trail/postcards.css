@@ -31,6 +31,7 @@
   background-position:var(--crop);
   background-size:cover;
 }
+[data-species=pikachu] .postcard { --scene:url('mote-selfie.jpg'); --ink:#835226 }
 [data-species=cosmo] .postcardView { background-size: auto 90%,cover; background-position:50% 92%,50% 50% }
 .postcardLetter { margin:clamp(5px,2.5cqw,10px) 2px }
 :is(#enc,#rewardScene,#binderView) .postcardLetter small {
@@ -204,4 +205,11 @@
   background: #ffb071;
   color: #482840;
   font: 700 20px/1 system-ui,sans-serif;
+}
+
+#trailPika small {
+  width: max-content;
+  position: relative;
+  left: 50%;
+  transform: translateX(-50%);
 }

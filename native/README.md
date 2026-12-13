@@ -1,6 +1,6 @@
 # Nico lvl 30 for iPhone
 
-The iPhone demo bundles Birthday Bay inside a Capacitor WebView. The map, encounters, photos, letters and eight collectible cards are included at install time. Music previews and Spotify require a connection. The iOS share sheet exports cards and tickets.
+The iPhone demo bundles Birthday Bay inside a Capacitor WebView. The map, encounters, photos, letters and nine collectible cards are included at install time. Music previews and Spotify require a connection. The iOS share sheet exports cards and tickets.
 
 From this directory, install Node 22 or later and run `npm ci` followed by `npm run sync`. Open `ios/App/App.xcodeproj` in Xcode and select the App scheme. The prepared Xcode ZIP already contains the synced game and local Swift package dependencies.
 

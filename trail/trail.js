@@ -86,22 +86,24 @@ const encounterCards={
   Jigglypuff:{place:'St. Pete Country Fest',note:'hotel cheese board: yes. festival noodles: never again lol.',goldArt:'Juliette and Nico smiling together under the festival lights, with Jigglypuff beside them.'},
   Manatees:{place:'Mote Aquarium',note:'you get to call these two your coworkers.',goldArt:'Nico and Juliette watch a mother manatee and her calf.'},
   Naruto:{place:'Lantern Ramen Stand',note:'this is why i got you those pajamas.',goldArt:'Nico and Juliette share ramen with Naruto.'},
-  Frieren:{place:'Moonflower Shore',note:'the first anime we watched together.',goldArt:'Frieren lights up the shore beside Nico and Juliette.'}
+  Frieren:{place:'Moonflower Shore',note:'the first anime we watched together.',goldArt:'Frieren lights up the shore beside Nico and Juliette.'},
+  Pikachu:{place:'Birthday Bay',note:'pretty sure he saw the camera before we did lol.',goldArt:'Pikachu joins Nico and Juliette in their aquarium selfie.'}
 };
 function encounterPrint(button,name,earned=false,continueButton){
   const first=earned && !collected.has(name);
   if(earned)earnEncounterCard(name);
   button.hidden=!collected.has(name);
   button.textContent='View '+name+' card';
-  button.onclick=()=>{
-    openDexCard({name,...encounterCards[name]},Object.keys(encounterCards).indexOf(name)+5,false);
-    const dialog=get('binderView'),next=document.createElement('button');
-    next.type='button';next.className='primary encounterContinue';
-    next.textContent=continueButton?continueButton.textContent:'Back to encounter';
-    next.onclick=()=>{dialog.close();if(continueButton)continueButton.click()};
-    get('binderSlot').append(next);
-  };
+  button.onclick=()=>openEncounterCard(name,continueButton?.textContent||'Back to encounter',continueButton);
   if(first){button.focus();button.click()}
+}
+function openEncounterCard(name,backLabel,continueButton){
+  const number=fieldDexCards.length+Object.keys(encounterCards).indexOf(name)+1;
+  openDexCard({name,...encounterCards[name]},number,false);
+  const dialog=get('binderView'),back=document.createElement('button');
+  back.type='button';back.className='primary encounterContinue';back.textContent=backLabel;
+  back.onclick=()=>{dialog.close();continueButton?.click()};
+  get('binderSlot').append(back);
 }
 function earnEncounterCard(name){
   try{localStorage.setItem('birthday-bay-card-'+name,'yes')}catch{}
@@ -111,9 +113,10 @@ for(const name of Object.keys(encounterCards)){
   try{if(localStorage.getItem('birthday-bay-card-'+name)==='yes')collected.add(name)}catch{}
 }
 function updateDexCount(){
-  const count=[...fieldDexCards.map(stop=>stop.name),...Object.keys(encounterCards)].filter(name=>collected.has(name)).length;
-  get('total').textContent=count+'/8';
-  get('binderCount').textContent=count+' / 8';
+  const names=[...fieldDexCards.map(stop=>stop.name),...Object.keys(encounterCards)];
+  const count=names.filter(name=>collected.has(name)).length;
+  get('total').textContent=count+'/'+names.length;
+  get('binderCount').textContent=count+' / '+names.length;
 }
 function openDexCard(stop,number,fromDex=true){
   const dialog=get('binderView'),slot=get('binderSlot');
@@ -709,7 +712,12 @@ if('serviceWorker' in navigator && location.protocol==='https:'){
   navigator.serviceWorker.register('./sw.js',{scope:'./'}).catch(()=>{});
 }
 
-get('trailPika').onclick=()=>speakOnMap(playPika,'Pikachu: Pika!');
+get('trailPika').onclick=()=>{
+  speakOnMap(playPika,'Pikachu: Pika!');
+  earnEncounterCard('Pikachu');
+  openEncounterCard('Pikachu','Back to map');
+  get('binderView').querySelector('.close').setAttribute('aria-label','Back to map');
+};
 get('talk').onclick=showNote;
 async function loadPortraits(){
   try{
