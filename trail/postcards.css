@@ -93,12 +93,25 @@
   font:600 12px/1 GameLabel,sans-serif;
   font-variant-numeric:tabular-nums;
 }
+/* Keep the close control outside the print, including when browser bars shrink the viewport. */
+#binderView { padding: 10px 14px 12px }
+#binderView > .close {
+  position: static;
+  display: block;
+  margin: 0 0 10px auto;
+}
+@media (orientation:portrait) {
+  #binderSlot .foilCard {
+    width: min(100%,330px,max(210px,calc((90dvh - 192px) / 1.4)));
+  }
+}
 @media(max-width:540px) {
   #log #binderGrid { grid-template-columns:repeat(4,minmax(0,1fr)); gap:5px }
 }
 @media(orientation:landscape) and (max-height:540px) and (min-width:540px) {
   #binderView,#enc.caught,#rewardScene[data-panel=cosmoFieldCard] { width:min(540px,94vw) }
-  #binderView { padding:10px 52px 10px 12px }
+  #binderView { padding:10px 68px 10px 12px }
+  #binderView > .close { position:absolute;top:10px;right:10px;margin:0 }
   #caughtCard,#pugCardSlot { padding:10px 52px 4px 12px }
   :is(#binderSlot,#caughtCard,#pugCardSlot) .foilCard {
     width:100%;
@@ -170,8 +183,6 @@
 [data-species=frieren] .postcard { --scene:url('comic-3.webp') }
 
 #binderSlot .encounterContinue {
-  position: sticky;
-  bottom: 0;
   width: 100%;
   min-height: 46px;
   margin-top: 8px;
