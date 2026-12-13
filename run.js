@@ -70,7 +70,7 @@ function personalizeBirthdayLetter(letter){
     'I love your smile in this one. We went to Mote for a date and now you actually work there. I’m proud of you, angel.',
     'I still think about that cheese board at the hotel before Country Fest. Our first little trip together and we both got sick from the noodles lmao.',
     'Can we do hibachi again soon? Just ask me if I have my purse when we leave.',
-    'Happy 30th. I love you. Dinner’s your pick.'
+    'Happy 30th, Nico. Dinner’s your pick.'
   ];
   const heading=letter.querySelector('h2'),signature=letter.querySelector('.signature'),ps=letter.querySelector('small');
   const notes=paragraphs.map(text=>{const p=document.createElement('p');p.textContent=text;return p});
