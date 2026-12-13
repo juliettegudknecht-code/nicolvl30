@@ -79,7 +79,7 @@
      take.hidden=false;
      take.textContent=owned.has(who.name)?'Finish comic':'Take '+who.charm.toLowerCase()+' & unfold note';
      take.focus();
-     encounterPrint(by('comicCard'),who.name,true);
+     encounterPrint(by('comicCard'),who.name,true,take);
    });
    markNext();
  }

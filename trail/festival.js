@@ -81,6 +81,6 @@
     encore.hidden = false;
     encore.textContent = document.getElementById('log').open ? 'Back to Field Dex' : 'Back to the map';
     encore.focus();
-    encounterPrint(document.getElementById('festivalCard'),'Jigglypuff',true);
+    encounterPrint(document.getElementById('festivalCard'),'Jigglypuff',true,encore);
   };
 })();

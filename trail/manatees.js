@@ -36,7 +36,7 @@
          action.textContent='Back to the bay';
        }
        action.disabled=false;
-       encounterPrint(by('sightingCard'),'Manatees',true);
+       encounterPrint(by('sightingCard'),'Manatees',true,action);
      }
    };
  }

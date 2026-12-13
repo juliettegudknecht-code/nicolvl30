@@ -88,12 +88,19 @@ const encounterCards={
   Naruto:{place:'Lantern Ramen Stand',note:'this is why i got you those pajamas.',goldArt:'Nico and Juliette share ramen with Naruto.'},
   Frieren:{place:'Moonflower Shore',note:'the first anime we watched together.',goldArt:'Frieren lights up the shore beside Nico and Juliette.'}
 };
-function encounterPrint(button,name,earned=false){
+function encounterPrint(button,name,earned=false,continueButton){
   const first=earned && !collected.has(name);
   if(earned)earnEncounterCard(name);
   button.hidden=!collected.has(name);
   button.textContent='View '+name+' card';
-  button.onclick=()=>openDexCard({name,...encounterCards[name]},Object.keys(encounterCards).indexOf(name)+5,false);
+  button.onclick=()=>{
+    openDexCard({name,...encounterCards[name]},Object.keys(encounterCards).indexOf(name)+5,false);
+    const dialog=get('binderView'),next=document.createElement('button');
+    next.type='button';next.className='primary encounterContinue';
+    next.textContent=continueButton?continueButton.textContent:'Back to encounter';
+    next.onclick=()=>{dialog.close();if(continueButton)continueButton.click()};
+    get('binderSlot').append(next);
+  };
   if(first){button.focus();button.click()}
 }
 function earnEncounterCard(name){
@@ -391,6 +398,20 @@ get('markClue').onclick=()=>{
   if(get('trailDock').classList.contains('bagOpen'))get('bagToggle').click();
   target.focus({preventScroll:true});
 };
+const stepActions={
+  Squirtle:'Catch Squirtle at Mote',Naruto:'Meet Naruto',Charmander:'Catch Charmander at hibachi',
+  Frieren:'Meet Frieren',Rayquaza:'Catch Rayquaza at the tiki hut',letter:'Read your letter',
+  cosmo:'Give Cosmo a treat',card:'Open your birthday card',done:'View your date ticket'
+};
+function stepAction(note){
+  if(note.key!=='date')return stepActions[note.key];
+  if(!birthdayTimeOpen())return 'Check your birthday gift';
+  return birthdayPicks().date?'Pick your trip':'Pick your date';
+}
+function continueTrail(){
+  if(currentNote().key==='done'){openDates();return}
+  followNote();
+}
 function showNote(){
   const note=currentNote();
   const sheet=get('noteSheet'),index=notes.indexOf(note);
@@ -400,10 +421,7 @@ function showNote(){
   get('noteNumber').textContent=note.key==='done'?'P.S.':'Clue '+(index+1)+' of 9';
   stampNote(note);get('noteOrigin').textContent=note.from;
   get('noteWords').textContent=note.riddle;
-  const actions={Squirtle:'Walk to the pier',Naruto:'Talk to Naruto',Charmander:'Visit Hibachi Corner',
-    Frieren:'Talk to Frieren',Rayquaza:'Walk to the tiki hut',letter:'Open my letter',
-    cosmo:'Find Cosmo',card:'Unwrap my birthday card',date:'Open my gifts',done:'Back to the bay'};
-  get('followClue').textContent=actions[note.key];
+  get('followClue').textContent=note.key==='done'?'Back to the bay':stepAction(note)+' →';
   get('markClue').hidden=!clueDestination(note);
   if(get('rewardScene').open){
     get('rewardNote').append(get('noteSheet'));rewardPanel('rewardNote');
@@ -426,7 +444,7 @@ function followNote(){
   else if(note.key==='date')openDates();
   else if(note.key==='done' && get('rewardScene').open)get('rewardScene').close();
 }
-get('nextClue').onclick=showNote;
+get('nextClue').onclick=continueTrail;
 get('followClue').onclick=followNote;
 function surpriseProgress(){
   const note=currentNote(),count=notes.indexOf(note);
@@ -440,10 +458,10 @@ function surpriseProgress(){
   if(atGiftLevel())paintPieces(get('milestonePieces'));
   const nextPiece=levelPieces.find(piece=>!hasPiece(piece));
   get('pieceHint').textContent=nextPiece?'Next piece: '+nextPiece.name:'All seven pieces collected!';
-  const noteLabel=note.key==='done'?'P.S.':'Note '+(count+1)+' of 9';
-  get('noteTag').textContent='From Juliette';
-  get('nextClue').setAttribute('aria-label','Read Juliette’s trainer tip. '+noteLabel+'. '+note.from);
-  get('foldedTitle').textContent=note.from;
+  const stepLabel=note.key==='done'?'Trail complete':'Next · Step '+(count+1)+' of 9';
+  get('noteTag').textContent=stepLabel;
+  get('foldedTitle').textContent=stepAction(note);
+  get('nextClue').setAttribute('aria-label',stepLabel+'. '+stepAction(note));
   get('dateNav').textContent=note.key==='done'?'Our plans ♡':'Birthday gifts';
 
   const phases=[['Trail',5],['Letter',6],['Cosmo',7],['Card',8],['Date',9]];
@@ -454,15 +472,17 @@ function surpriseProgress(){
   const last=notes[count-1];
   const keepsake=last && stops.find(stop=>stop.name===last.key);
   get('place').textContent=last?(keepsake?keepsake.keepsake:last.kind==='charm'?(last.key==='Naruto'?'Ramen charm':'Staff charm'):({letter:'Juliette’s letter',cosmo:'Cosmo’s birthday pack',card:'Nico’s gold card',date:'It’s a date ♡'})[last.key]):'Cosmo & Pikachu';
-  get('hint').textContent=last?(keepsake?'Caught '+keepsake.name+' at '+keepsake.place:last.kind==='charm'?'From '+last.key:''):'Your first clue is in the little chest.';
+  get('hint').textContent=last?(keepsake?'Caught '+keepsake.name+' at '+keepsake.place:last.kind==='charm'?'From '+last.key:''):'Tap Juliette to read your clue.';
   document.querySelector('.gift strong').textContent=count>=7?'My card':count>=6?'Find Cosmo':'Sealed pack';
   get('envelope').querySelector('strong').textContent=caught.length===3?'Read my letter':'Sealed letter';
 }
 function showQuestHelp(){
-  get('questHelpText').textContent='There’s another stop first, Nico. The little note you’re carrying will get you there. ♡';
+  const note=currentNote();
+  get('questHelpText').textContent=note.riddle;
+  get('findNext').textContent=stepAction(note)+' →';
   get('questHelp').showModal();
 }
-get('findNext').onclick=()=>{get('questHelp').close();showNote()};
+get('findNext').onclick=()=>{get('questHelp').close();continueTrail()};
 const packScene=get('packScene'),packHost=get('packHost');
 function openPack(screen){
   if(screen==='dates'){openDates();return}
@@ -539,7 +559,7 @@ function showCaptureCard(stop,first){
   get('enc').setAttribute('aria-label',stop.name+' field card');
   get('encXP').hidden=!first;
   renderFieldCard(get('caughtCard'),stop,index+1);
-  get('throw').textContent=first?'Unfold my clue':fromDex?'Back to Dex':'Back to map';
+  get('throw').textContent=first?'Next clue →':fromDex?'Back to Dex':'Back to map';
 }
 let throwTimer;
 function resetThrow(){
@@ -758,7 +778,7 @@ function openIntro(){
   scene.addEventListener('close',()=>{
     try{sessionStorage.setItem('nico-intro-seen','yes')}catch{}
     if(scene.returnValue==='follow'){showNote();return}
-    get('buddy').focus({preventScroll:true});
+    get('nextClue').focus({preventScroll:true});
     showBuddyHint();
   },{once:true});
   scene.showModal();
@@ -772,7 +792,7 @@ document.addEventListener('DOMContentLoaded',async ()=>{
     try{returning=!!sessionStorage.getItem('nico-intro-seen')}catch{}
     if(returning){
       get('welcomeTitle').textContent='Welcome back, Nico!';
-      get('welcomeLetter').textContent='Cosmo’s right where you left him. Open the clue chest if you need a reminder.';
+      get('welcomeLetter').textContent='Cosmo’s right where you left him. Tap Next to pick up where you left off.';
     }
     const delay=ms=>new Promise(resolve=>setTimeout(resolve,ms));
     const map=get('map');
@@ -819,7 +839,7 @@ appDock.addEventListener('click',event=>{
   if(!tab || dockScreens[tab]?.open)return;
   for(const panel of Object.values(dockScreens))if(panel.open)panel.close();
   if(tab==='dex')get('openLog').click();
-  if(tab==='clue')get('nextClue').click();
+  if(tab==='clue')showNote();
   if(tab==='map'){
     get('pins').querySelector('button')?.focus({preventScroll:true});
     document.querySelector('.atlas').scrollIntoView({block:'nearest'});

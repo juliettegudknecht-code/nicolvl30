@@ -156,7 +156,7 @@ get('milestoneNext').onclick=()=>{
 function openPugCard(dex){
   if(sessionStorage.getItem('nico-cosmo-caught')!=='yes')return;
   renderFieldCard(get('pugCardSlot'),cosmoCard,4);rewardPanel('cosmoFieldCard');
-  const next=get('pugNext');next.textContent=dex?'Back to Dex':'Unfold my clue';
+  const next=get('pugNext');next.textContent=dex?'Back to Dex':'Next clue →';
   next.onclick=()=>{if(dex){reward.close();get('openLog').click()}else showNote()};
 }
 chaseDialog.querySelector('.cosmoTarget').onclick=giveTreat;

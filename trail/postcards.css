@@ -160,3 +160,18 @@
 [data-species=manatees] .postcard { --scene:url('mote-family.webp') }
 [data-species=naruto] .postcard { --scene:url('comic-1.webp') }
 [data-species=frieren] .postcard { --scene:url('comic-3.webp') }
+
+#binderSlot .encounterContinue {
+  position: sticky;
+  bottom: 0;
+  width: 100%;
+  min-height: 46px;
+  margin-top: 8px;
+  padding: 8px 12px;
+  border: 2px solid #33465a;
+  border-radius: 7px;
+  background: #b4edd7;
+  color: #193e37;
+  font: 700 19px/1.2 GameLabel,sans-serif;
+}
+#nextClue .stepArrow { margin-left: auto; color: #ffdf9e; font-size: 24px }
