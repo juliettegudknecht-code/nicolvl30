@@ -1316,3 +1316,20 @@ main>.trailDock .mapGames button{font-size:12px;letter-spacing:-.12em;overflow-w
 #festival .festStage[data-move] span { left:8px;top:auto;bottom:8px;padding:3px 8px;background:#33243e;color:white;border-radius:5px;font:600 15px GameLabel,sans-serif;opacity:1;text-shadow:none }
 #festPads button[data-next],#comicChoices button[data-next] { color:#302339;background:#ffe196;border:2px solid #654123;box-shadow:0 2px 0 #654123 }
 #festPads button[data-next]::before,#comicChoices button[data-next]::before { content:"";display:inline-block;margin-right:5px;border-block:5px solid transparent;border-left:7px solid currentColor }
+
+.bayGlints { position:absolute; inset:0; pointer-events:none }
+.bayGlints::before,.bayGlints::after {
+  content:""; position:absolute; width:9px; height:11px; left:89%; top:47%;
+  background:radial-gradient(circle,#fff9cd 12%,#ffda72 48%,#dca646);
+  clip-path:polygon(50% 0,62% 38%,100% 50%,62% 60%,50% 100%,38% 60%,0 50%,38% 38%); opacity:0;
+}
+.bayGlints::after { width:7px; height:9px; left:12%; top:79% }
+@media(prefers-reduced-motion:no-preference) {
+  .bayGlints::before { animation:bayGoldGlint 16s 3s infinite }
+  .bayGlints::after { animation:bayGoldGlint 16s 11s infinite }
+  @keyframes bayGoldGlint {
+    0%,8%,100% { opacity:0; transform:scale(.55) }
+    3% { opacity:.95; transform:scale(1) }
+  }
+}
+@media(prefers-reduced-motion:reduce) { .bayGlints::before { opacity:.5 } }
