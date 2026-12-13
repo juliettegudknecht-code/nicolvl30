@@ -33,7 +33,7 @@ Cosmo keeps moving until he reaches a dead end. Queue a direction before a junct
 
 Nico can save a PNG ticket for two with their date, destination and all four catches on it.
 
-Each Pokémon’s card pictures Nico and Juliette on their date at that stop. Tap **Hunt shiny** and find three sparkles for its alternate illustration. The Dex keeps both editions available to flip or save.
+Each Pokémon’s card pictures Nico and Juliette on their date at that stop. Tap **Hunt shiny** and find three sparkles for its alternate illustration. Both editions can be flipped or saved during that run. Starting a new adventure resets the shiny hunts, including the couple’s matching game. Collected cards stay in the Dex.
 
 The manatee and calf at Mote have an optional sighting in the Dex. Tap Jigglypuff at St. Pete Country Fest and cheer for an encore to save a second sighting.
 

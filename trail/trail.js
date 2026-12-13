@@ -79,9 +79,9 @@ try {
   if(Array.isArray(saved)) saved.forEach(name=>collected.add(name));
   if(sessionStorage.getItem('nico-cosmo-caught')==='yes' || localStorage.getItem('birthday-bay-couple-card')==='yes')collected.add('Cosmo');
 }catch{}
-const shinyKey='birthday-bay-shiny-binder';
+const shinyKey='nico-shiny-binder';
 let shinyCards=new Set();
-try{const names=JSON.parse(localStorage.getItem(shinyKey)||'[]');if(Array.isArray(names))shinyCards=new Set(names)}catch{}
+try{const names=JSON.parse(sessionStorage.getItem(shinyKey)||'[]');if(Array.isArray(names))shinyCards=new Set(names)}catch{}
 const encounterCards={
   Jigglypuff:{place:'St. Pete Country Fest',note:'hotel cheese board: yes. festival noodles: never again lol.',goldArt:'Juliette and Nico smiling together under the festival lights, with Jigglypuff beside them.'},
   Manatees:{place:'Mote Aquarium',note:'you get to call these two your coworkers.',goldArt:'Nico and Juliette watch a mother manatee and her calf.'},
@@ -218,7 +218,7 @@ function renderFieldCard(slot,stop,number){
   spark.onclick=()=>{
     if(++hits<3){nextSpark();return}
     spark.hidden=true;flip.disabled=false;edition.disabled=false;shinyCards.add(stop.name);
-    try{localStorage.setItem(shinyKey,JSON.stringify([...shinyCards]))}catch{}
+    try{sessionStorage.setItem(shinyKey,JSON.stringify([...shinyCards]))}catch{}
     refreshMapEditions();showEdition(true,true);renderBinder();edition.focus({preventScroll:true});
   };
   if(navigator.canShare)save.onclick=async event=>{

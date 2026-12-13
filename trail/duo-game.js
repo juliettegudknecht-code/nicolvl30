@@ -1,12 +1,12 @@
-// The couple's foil is a permanent keepsake, earned separately from the trail catches.
-const duoKey='birthday-bay-shiny-duo';
+// Match the pairs once per adventure to unlock the couple’s shiny edition.
+const duoKey='nico-shiny-duo';
 const duoPairs=[
   {name:'Our aquarium selfie',src:'mote-selfie.jpg'},
   {name:'Cosmo',src:'../cosmo.webp'},
   {name:'Pikachu',src:'../pika.png'}
 ];
 let duoWon=false;
-try{duoWon=localStorage.getItem(duoKey)==='yes'}catch{}
+try{duoWon=sessionStorage.getItem(duoKey)==='yes'}catch{}
 const shinyCardNote='Our Mote selfie and the card it turned into.';
 function duoLabel(){return duoWon?'✦ Open our shiny card':'✦ Unlock our shiny card'}
 function updateDuoLabels(){
@@ -47,7 +47,7 @@ function openDuoGame(){
         tile.disabled=other.tile.disabled=true;matches++;
         status.textContent=pair.name+'! '+matches+' of 3 pairs found.';
         if(matches===3){
-          duoWon=true;try{localStorage.setItem(duoKey,'yes')}catch{}
+          duoWon=true;try{sessionStorage.setItem(duoKey,'yes')}catch{}
           board.hidden=true;prize.hidden=false;get('duoTitle').textContent='Our shiny birthday card';
           status.textContent=shinyCardNote;
           twirlShinyCard(prize.querySelector('.shinySpread'));
