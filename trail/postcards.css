@@ -57,7 +57,15 @@
   color:var(--ink);
   font:600 clamp(10px,4.3cqw,14px)/1.15 GameLabel,sans-serif;
 }
-.postmark time { white-space:nowrap; font-variant-numeric:tabular-nums }
+.postmark time {
+  padding: 1px 4px;
+  border: 1px solid #c47845;
+  border-radius: 3px;
+  background: #ffebd4;
+  color: #85421f;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
 .binderTile.emptyPocket {
   position:relative;
   display:grid;
@@ -174,4 +182,15 @@
   color: #193e37;
   font: 700 19px/1.2 GameLabel,sans-serif;
 }
-#nextClue .stepArrow { margin-left: auto; color: #ffdf9e; font-size: 24px }
+#nextClue .stepArrow {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 26px;
+  height: 26px;
+  margin-left: auto;
+  border-radius: 50%;
+  background: #ffb071;
+  color: #482840;
+  font: 700 20px/1 system-ui,sans-serif;
+}
