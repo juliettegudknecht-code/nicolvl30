@@ -66,11 +66,11 @@
 function personalizeBirthdayLetter(letter){
   if(!letter)return;
   const paragraphs=[
-    'Hey Nico, happy birthday. The plan was to frame our Mote picture. Then I got the idea to put Cosmo in a Pokémon game. You know how that went.',
-    'Look at your smile in this picture. That’s why I picked it. I loved going to Mote with you, and now you get to go to work there and come home with manatee stories. I hope you know how proud I am of you, Nico.',
-    'Remember the cheese board before St. Pete Country Fest? Our first little hotel stay together. I’d go back to the festival with you. We’re skipping the noodles this time though lol.',
-    'I love our nights at the tiki hut, but I’m just as happy sitting with you and hearing how your day went. I’d like another hibachi date, too. Please ask me where my purse is before we leave 😂',
-    'Happy 30th, Nico. I’m glad we get to spend it together. Love you, angel. You pick dinner this time.'
+    'Hey Nico, I was going to frame our Mote selfie for your birthday. Somewhere along the way Cosmo got involved lol.',
+    'I love your smile in this one. We went to Mote for a date and now you actually work there. I’m proud of you, angel.',
+    'I still think about that cheese board at the hotel before Country Fest. Our first little trip together and we both got sick from the noodles lmao.',
+    'Can we do hibachi again soon? Just ask me if I have my purse when we leave.',
+    'Happy 30th. I love you. Dinner’s your pick.'
   ];
   const heading=letter.querySelector('h2'),signature=letter.querySelector('.signature'),ps=letter.querySelector('small');
   const notes=paragraphs.map(text=>{const p=document.createElement('p');p.textContent=text;return p});

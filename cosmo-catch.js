@@ -33,9 +33,9 @@ function rewardChime(notes, delay=0){
 }
 const wishCake=get('wishCake'), candles=[...wishCake.querySelectorAll('.cakeTop button')];
 const wishes=[
-  'My wish for you: a whole year of coming home with manatee stories for me.',
-  'Another festival, another cheese board, and you across the table from me. Yes please.',
-  'Here’s to more beach days at the tiki hut this year.'
+  'I hope you get to see the calf at work today.',
+  'Next time we go to Country Fest, let’s get the cheese board again.',
+  'I hope we get a day off together for the beach soon.'
 ];
 candles.forEach((candle,index)=>{
   candle.onclick=()=>{
