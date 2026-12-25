@@ -169,21 +169,32 @@
    const midi=happy[popped++%happy.length][0];
    play('pop'+midi,[[midi,1]],.5);
  }
- // Quiet the map's music while a chiptune plays, then hand it back.
- function hush(seconds){
+ // Apple Music previews for the cake's jukebox. They stream, so they need a connection.
+ const previews='https://audio-ssl.itunes.apple.com/itunes-assets/';
+ const jukebox=[
+   ['Birthday · The Beatles','AudioPreview221/v4/cc/40/76/cc4076a1-9000-808c-7079-d17a9a615ea9/mzaf_3399960243570605978.plus.aac.p.m4a'],
+   ['Happy Birthday · Stevie Wonder','AudioPreview221/v4/c7/ec/49/c7ec49c2-928f-ca06-a3b8-d88ed558db1e/mzaf_7219514641896647669.plus.aac.p.m4a'],
+   ['Celebration · Kool & The Gang','AudioPreview221/v4/08/a2/0b/08a20b4a-ec07-2efc-f000-bd23db36672c/mzaf_3503892147503876458.plus.aac.p.m4a'],
+   ['Birthday · Katy Perry','AudioPreview211/v4/92/2b/22/922b22d8-df31-1cff-d673-1a64f5b4cad8/mzaf_1483153304731986959.plus.aac.p.m4a'],
+   ['I Gotta Feeling · Black Eyed Peas','AudioPreview221/v4/88/5e/6a/885e6adb-f307-d849-a3e0-47280088b5a4/mzaf_12588254824919596992.plus.aac.p.m4a'],
+   ['Party In the U.S.A. · Miley Cyrus','AudioPreview211/v4/76/9e/79/769e79f5-3fbe-a416-4109-e57acaf7ebb7/mzaf_1472369971298162165.plus.aac.p.m4a']
+ ];
+ // The map's own music steps aside while a party song plays, then comes back.
+ let held=null,watch=0;
+ function quiet(){
    const theme=document.getElementById('trainerSound'),katy=document.getElementById('giftTune');
-   const katyOn=katy && !katy.paused,themeOn=!katyOn && theme?.getAttribute('aria-pressed')==='true';
-   if(katyOn)katy.pause();
-   if(themeOn)theme.click();
-   setTimeout(()=>{
-     if(katyOn)katy.play().catch(()=>{});
-     if(themeOn && theme.getAttribute('aria-pressed')!=='true')theme.click();
-   },seconds*1000);
+   if(katy && !katy.paused){katy.pause();held='katy'}
+   const mute=()=>{if(theme?.getAttribute('aria-pressed')==='true'){theme.click();held ||= 'theme'}};
+   mute();
+   // A first tap can also start the map theme a moment later.
+   clearInterval(watch);watch=setInterval(mute,400);
  }
- function playSong([name,notes,beat]){
-   const seconds=play(name,notes,beat);
-   hush(seconds+.4);
-   return seconds;
+ function restore(){
+   clearInterval(watch);
+   const theme=document.getElementById('trainerSound');
+   if(held==='katy'){if(!document.querySelector('dialog[open] #giftMusic'))window.setGiftMusic?.(false)}
+   else if(held==='theme' && theme.getAttribute('aria-pressed')!=='true')theme.click();
+   held=null;
  }
 
  const goal=3;
@@ -268,15 +279,36 @@
    button.type='button';button.id='partyButton';button.textContent='🎂';
    button.setAttribute('aria-label','Play a birthday song');
    label.id='partySong';label.setAttribute('role','status');label.hidden=true;
-   let turn=0;
+   let turn=0,player=null;
+   function finish(){
+     if(!player)return;
+     player.onended=player.onerror=null;player.pause();player=null;
+     label.hidden=true;button.classList.remove('playing');
+     restore();
+   }
+   // Each tap plays the next song. A tap while one is playing skips ahead.
    button.onclick=event=>{
      event.stopPropagation();
-     const song=songs[turn++%songs.length];
+     const resume=held;
+     finish();
+     held=resume;
      throwConfetti(150,cannons);
-     button.disabled=true;label.textContent='♫ '+song[0];label.hidden=false;
      // Without balloons, the party button is the way to the harness.
      if(calm)unlockHarness();
-     setTimeout(()=>{button.disabled=false;label.hidden=true},playSong(song)*1000+400);
+     let name,source;
+     if(navigator.onLine){
+       const song=jukebox[turn++%jukebox.length];
+       name=song[0];source=previews+song[1];
+     }else{
+       // Offline, the cake falls back to its built-in chiptunes.
+       const song=songs[turn++%songs.length];
+       name=song[0];source=clip(...song).url;
+     }
+     player=new Audio(source);
+     player.onended=player.onerror=finish;
+     quiet();
+     player.play().catch(()=>{});
+     label.textContent='♫ '+name;label.hidden=false;button.classList.add('playing');
    };
    terrain.append(label,button);
  }
@@ -363,13 +395,13 @@
 .west .partyHat.onMap{left:auto;right:calc(35% - 7px)}
 .walking .partyHat.onMap{animation:trot .22s steps(2,end) infinite}
 #partyButton{position:absolute;z-index:6;right:8px;bottom:8px;width:44px;height:44px;padding:0;border:2px solid #fff;border-radius:50%;background:linear-gradient(135deg,#ff4fb0,#b44dff,#22b8f0);box-shadow:0 3px 0 #2d1838,0 0 12px #ffd91a99;font-size:22px;line-height:1;animation:cakeBob 2.2s ease-in-out infinite}
-#partySong{position:absolute;z-index:6;right:60px;bottom:16px;padding:4px 10px;border-radius:14px;background:#2d1838e6;color:#fff;font:600 13px GameLabel,sans-serif;white-space:nowrap;pointer-events:none}
+#partySong{position:absolute;z-index:6;right:60px;bottom:16px;max-width:calc(100% - 76px);box-sizing:border-box;overflow:hidden;text-overflow:ellipsis;padding:4px 10px;border-radius:14px;background:#2d1838e6;color:#fff;font:600 13px GameLabel,sans-serif;white-space:nowrap;pointer-events:none}
 #partySong[hidden]{display:none}
 @keyframes cakeBob{50%{translate:0 -3px;rotate:6deg}}
 .partyNote{z-index:9000;animation:hintPop .6s cubic-bezier(.3,1.6,.5,1) both,hintBob 2.4s ease-in-out .7s infinite}
 #trainerLevel.partyLevel{border-color:transparent;background:linear-gradient(#ffe9a8,#ffe9a8) padding-box,linear-gradient(90deg,#ff3b3b,#ff8a1f,#ffd91a,#3ed35f,#22b8f0,#b44dff,#ff3b3b) 0 0/200% 100% border-box;animation:partySweep 3s linear infinite}
 .partySky i.gold{width:46px;height:56px;--c:#f2b632;display:grid;place-items:center;color:#7a4b00;font:italic 700 30px CardTitle,Georgia,serif;text-shadow:0 1px 0 #ffe9a8}
-#partyButton:disabled{opacity:.8;animation:none}
+#partyButton.playing{animation-duration:.5s}
 @media (prefers-reduced-motion:reduce){#bayWelcome.party,#bayWelcome.party h2,#partyButton,#trainerLevel.partyLevel,.partyNote{animation:none}.harnessReveal *,.harnessReveal div:before{animation-duration:.01s;animation-delay:0s}}`;
    document.head.append(paint);
    welcome.classList.add('party');
