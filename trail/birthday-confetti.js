@@ -18,6 +18,10 @@
    new MutationObserver(wearHarness).observe(document.body,{subtree:true,childList:true,attributes:true,attributeFilter:['src']});
  }
  if(harness)document.addEventListener('DOMContentLoaded',keepHarness);
+ // "Reload the game" puts the green vest back so the harness can be earned again.
+ document.getElementById('refreshBay')?.addEventListener('click',()=>{
+   try{localStorage.removeItem(harnessKey)}catch{}
+ });
 
  const start=Date.parse('2026-12-24T00:00:00-05:00');
  const forced=new URLSearchParams(location.search).has('confetti');
@@ -55,6 +59,7 @@
    else{frame=0;canvas.remove();canvas=null}
  }
  // Each piece starts from the position and speed that make(n) returns.
+ let lift=true;
  function throwConfetti(count,make){
    if(calm)return;
    if(!canvas){
@@ -62,10 +67,11 @@
      canvas.setAttribute('aria-hidden','true');
      canvas.style.cssText='position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;border:0;padding:0;background:none;z-index:10001;pointer-events:none';
      ctx=canvas.getContext('2d');
-     document.body.append(canvas);size();
+     document.body.append(canvas);size();lift=true;
    }
    // The top layer keeps the confetti in front of the opening scene's dialog.
-   if(canvas.showPopover){
+   if(lift && canvas.showPopover){
+     lift=false;
      canvas.popover='manual';
      try{if(canvas.matches(':popover-open'))canvas.hidePopover();canvas.showPopover()}catch{}
    }
@@ -90,13 +96,35 @@
    });
  }
  addEventListener('resize',()=>{if(canvas)size()});
+ // Confetti keeps drifting down the whole visit, and every scene that opens gets its own burst.
+ if(!calm){
+   setInterval(()=>{
+     if(!document.hidden)throwConfetti(3,()=>({x:Math.random()*innerWidth,y:-15,vx:0,vy:60+Math.random()*120}));
+   },450);
+   document.addEventListener('DOMContentLoaded',()=>{
+     new MutationObserver(changes=>{
+       if(!changes.some(change=>change.target.open))return;
+       // A newly opened dialog sits above the confetti until the canvas is raised again.
+       lift=true;
+       setTimeout(()=>throwConfetti(110,cannons),60);
+     }).observe(document.body,{subtree:true,attributes:true,attributeFilter:['open']});
+   });
+ }
 
  // Little chiptune songs. They are made in the browser, so they also play offline.
  const happy=[[67,.75],[67,.25],[69,1],[67,1],[72,1],[71,2],[67,.75],[67,.25],[69,1],[67,1],[74,1],[72,2],
    [67,.75],[67,.25],[79,1],[76,1],[72,1],[71,1],[69,2],[77,.75],[77,.25],[76,1],[72,1],[74,1],[72,3]];
  const jolly=[[67,1],[76,2],[76,1],[76,1],[74,1],[76,1],[77,3],[76,2],[76,1],[74,2],[74,1],[74,1],[72,1],[74,1],[76,3],[72,2],[74,1],
    [76,2],[76,1],[76,1],[74,1],[76,1],[77,3],[81,2],[81,1],[79,1],[81,1],[79,1],[77,2],[74,1],[72,5]];
- const songs=[['Happy Birthday',happy,.4],['Jolly Good Fellow',jolly,.2]];
+ // A zero is a rest.
+ const saints=[[72,1],[76,1],[77,1],[79,4],[0,1],[72,1],[76,1],[77,1],[79,4],[0,1],[72,1],[76,1],[77,1],[79,2],[76,2],[72,2],[76,2],[74,4],
+   [76,2],[76,1],[74,1],[72,3],[72,1],[76,2],[79,2],[79,1],[77,3],[76,1],[77,1],[79,2],[76,2],[72,2],[74,2],[72,4]];
+ const galop=[[72,4],[74,1],[77,1],[76,1],[74,1],[79,2],[79,2],[79,1],[81,1],[76,1],[77,1],[74,2],[74,2],
+   [74,1],[77,1],[76,1],[74,1],[72,1],[84,1],[83,1],[81,1],[79,1],[77,1],[76,1],[74,1]];
+ const cancan=[...galop,...galop,[72,4]];
+ const joy=[[76,1],[76,1],[77,1],[79,1],[79,1],[77,1],[76,1],[74,1],[72,1],[72,1],[74,1],[76,1],[76,1.5],[74,.5],[74,2],
+   [76,1],[76,1],[77,1],[79,1],[79,1],[77,1],[76,1],[74,1],[72,1],[72,1],[74,1],[76,1],[74,1.5],[72,.5],[72,2]];
+ const songs=[['Happy Birthday',happy,.4],['Jolly Good Fellow',jolly,.2],['When the Saints',saints,.2],['Can-Can',cancan,.14],['Ode to Joy',joy,.3]];
  // Each tune is rendered to a small WAV and played as ordinary audio.
  // Safari plays that from a tap even when the iPhone's silent switch is on.
  const rate=22050,clips=new Map();
@@ -109,6 +137,7 @@
    for(const [midi,beats] of notes){
      const length=beats*beat*.92,from=Math.floor(at*rate),count=Math.floor((length+.12)*rate);
      const pitch=440*2**((midi-69)/12);
+     if(!midi){at+=beats*beat;continue}
      for(let n=0;n<count;n++){
        const t=n/rate,fade=Math.min(t/.012,1)*Math.exp(-5.5*t/length);
        const square=Math.sin(2*Math.PI*pitch*t)>=0?1:-1;
@@ -199,8 +228,14 @@
      const balloon=document.createElement('i');
      balloon.style.left=3+n*14+Math.random()*5+'%';
      balloon.style.setProperty('--c',colors[n%colors.length]);
-     balloon.style.animationDuration=10+Math.random()*7+'s';
-     balloon.style.animationDelay=-Math.random()*12+'s';
+     // Two gold balloons spell out the big number.
+     if(n===2 || n===3){
+       balloon.className='gold';balloon.textContent=n===2?'3':'0';
+       balloon.style.left=n===2?'35%':'49%';
+       balloon.style.setProperty('--c','#f2b632');
+     }
+     balloon.style.animationDuration=(balloon.className?13:10+Math.random()*7)+'s';
+     balloon.style.animationDelay=-(balloon.className?3:Math.random()*12)+'s';
      balloon.addEventListener('animationiteration',()=>balloon.classList.remove('popped'));
      sky.append(balloon);
    }
@@ -221,25 +256,65 @@
          else hint.textContent='🎈 '+(goal-popped)+' more to unlock Cosmo’s rainbow harness!';
        }
      }
-     else puff(x,y,9);
+     else puff(x,y,16);
    });
  }
+ const busy=()=>document.hidden || !!document.querySelector('dialog[open],.harnessReveal') || document.querySelector('main').inert;
+ // The cake sits on the water in the map's corner, so it never crowds the bar under the map.
  function partyButton(){
-   const foot=document.querySelector('.mapfoot');
-   if(!foot)return;
-   const button=document.createElement('button');
-   button.type='button';button.id='partyButton';button.textContent='🎂 Party';
+   const terrain=document.querySelector('.terrain');
+   if(!terrain)return;
+   const button=document.createElement('button'),label=document.createElement('span');
+   button.type='button';button.id='partyButton';button.textContent='🎂';
    button.setAttribute('aria-label','Play a birthday song');
+   label.id='partySong';label.setAttribute('role','status');label.hidden=true;
    let turn=0;
-   button.onclick=()=>{
+   button.onclick=event=>{
+     event.stopPropagation();
      const song=songs[turn++%songs.length];
      throwConfetti(150,cannons);
-     button.disabled=true;button.textContent='♫ '+song[0];
+     button.disabled=true;label.textContent='♫ '+song[0];label.hidden=false;
      // Without balloons, the party button is the way to the harness.
      if(calm)unlockHarness();
-     setTimeout(()=>{button.disabled=false;button.textContent='🎂 Party'},playSong(song)*1000+400);
+     setTimeout(()=>{button.disabled=false;label.hidden=true},playSong(song)*1000+400);
    };
-   foot.append(button);
+   terrain.append(label,button);
+ }
+ // Cosmo and Pikachu throw a little confetti of their own when tapped.
+ function partyBuddies(){
+   for(const id of ['buddy','trailPika']){
+     document.getElementById(id)?.addEventListener('click',event=>{
+       const box=event.currentTarget.getBoundingClientRect();
+       puff(box.left+box.width/2,box.top+box.height*.3,34);
+     });
+   }
+ }
+ // Now and then a burst of confetti goes off over the water, like fireworks for the bay.
+ function fireworks(){
+   if(calm)return;
+   const terrain=document.querySelector('.terrain');
+   (function next(){
+     setTimeout(()=>{
+       const box=terrain.getBoundingClientRect();
+       if(!busy() && box.bottom>80 && box.top<innerHeight-80){
+         puff(box.left+box.width*(.1+Math.random()*.85),box.top+box.height*(.08+Math.random()*.3),44);
+       }
+       next();
+     },4000+Math.random()*5000);
+   })();
+ }
+ // Once Nico is on the map, a note counts his days so far.
+ function dayCount(){
+   const days=Math.floor((Date.now()-Date.parse('1996-12-24T00:00:00-05:00'))/864e5)+1;
+   const wait=setInterval(()=>{
+     if(busy())return;
+     clearInterval(wait);
+     const note=document.createElement('p');
+     note.className='partyHint partyNote';note.setAttribute('role','status');
+     note.textContent='🎂 Day '+days.toLocaleString('en-US')+' of being Nico. Welcome to Lv. 30!';
+     document.body.append(note);
+     setTimeout(()=>note.remove(),7000);
+   },1200);
  }
 
  // Runs after the map's own welcome copy is set.
@@ -287,9 +362,15 @@
 .partyHat.onPika{left:12%;top:-22%;scale:.8;rotate:-8deg}
 .west .partyHat.onMap{left:auto;right:calc(35% - 7px)}
 .walking .partyHat.onMap{animation:trot .22s steps(2,end) infinite}
-#partyButton{min-height:32px;padding:3px 10px;border:1px solid #ffd91a;border-radius:16px;background:linear-gradient(90deg,#ff4fb0,#b44dff,#22b8f0);color:#fff;font:600 13px GameLabel,sans-serif;text-shadow:0 1px 1px #0006;white-space:nowrap}
-#partyButton:disabled{opacity:.85}
-@media (prefers-reduced-motion:reduce){#bayWelcome.party,#bayWelcome.party h2{animation:none}.harnessReveal *,.harnessReveal div:before{animation-duration:.01s;animation-delay:0s}}`;
+#partyButton{position:absolute;z-index:6;right:8px;bottom:8px;width:44px;height:44px;padding:0;border:2px solid #fff;border-radius:50%;background:linear-gradient(135deg,#ff4fb0,#b44dff,#22b8f0);box-shadow:0 3px 0 #2d1838,0 0 12px #ffd91a99;font-size:22px;line-height:1;animation:cakeBob 2.2s ease-in-out infinite}
+#partySong{position:absolute;z-index:6;right:60px;bottom:16px;padding:4px 10px;border-radius:14px;background:#2d1838e6;color:#fff;font:600 13px GameLabel,sans-serif;white-space:nowrap;pointer-events:none}
+#partySong[hidden]{display:none}
+@keyframes cakeBob{50%{translate:0 -3px;rotate:6deg}}
+.partyNote{z-index:9000;animation:hintPop .6s cubic-bezier(.3,1.6,.5,1) both,hintBob 2.4s ease-in-out .7s infinite}
+#trainerLevel.partyLevel{border-color:transparent;background:linear-gradient(#ffe9a8,#ffe9a8) padding-box,linear-gradient(90deg,#ff3b3b,#ff8a1f,#ffd91a,#3ed35f,#22b8f0,#b44dff,#ff3b3b) 0 0/200% 100% border-box;animation:partySweep 3s linear infinite}
+.partySky i.gold{width:46px;height:56px;--c:#f2b632;display:grid;place-items:center;color:#7a4b00;font:italic 700 30px CardTitle,Georgia,serif;text-shadow:0 1px 0 #ffe9a8}
+#partyButton:disabled{opacity:.8;animation:none}
+@media (prefers-reduced-motion:reduce){#bayWelcome.party,#bayWelcome.party h2,#partyButton,#trainerLevel.partyLevel,.partyNote{animation:none}.harnessReveal *,.harnessReveal div:before{animation-duration:.01s;animation-delay:0s}}`;
    document.head.append(paint);
    welcome.classList.add('party');
    const popper=document.createElement('span');popper.textContent=' 🎉';title.append(popper);
@@ -303,7 +384,8 @@
    seat();pug.addEventListener('load',seat);addEventListener('resize',seat);
    partyHat(document.getElementById('buddy'),'onMap');
    partyHat(document.getElementById('trailPika'),'onPika');
-   partyButton();
+   partyButton();partyBuddies();
+   document.getElementById('trainerLevel')?.classList.add('partyLevel');
    if(!calm){
      // A popup over the welcome screen says how to earn the harness.
      hint=document.createElement('p');
@@ -312,11 +394,12 @@
      welcome.append(hint);
      balloons();
    }
-   throwConfetti(170,rain);
+   throwConfetti(260,rain);
  });
 
  document.getElementById('enterBay').addEventListener('click',()=>{
-   setTimeout(()=>throwConfetti(220,cannons));
+   setTimeout(()=>throwConfetti(320,cannons));
+   fireworks();dayCount();
    const song=document.getElementById('giftTune');
    if(!song || !window.setGiftMusic)return;
    // The tap lets Safari start the song. The map theme comes back when it ends.
