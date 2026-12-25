@@ -1,4 +1,4 @@
-// On Nico's birthday the welcome screen throws confetti and the first tap starts Katy Perry's "Birthday".
+// On Nico's birthday the welcome screen throws a rainbow party and the first tap starts Katy Perry's "Birthday".
 (() => {
  const start=Date.parse('2026-12-24T00:00:00-05:00');
  const forced=new URLSearchParams(location.search).has('confetti');
@@ -8,6 +8,8 @@
  if(!welcome)return;
  const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
  const colors=['#ff3b3b','#ff8a1f','#ffd91a','#3ed35f','#22b8f0','#5b6cff','#b44dff','#ff4fb0'];
+ const pick=list=>list[Math.floor(Math.random()*list.length)];
+
  let canvas,ctx,bits=[],frame=0,last=0;
  function size(){
    const ratio=Math.min(devicePixelRatio||1,2);
@@ -33,7 +35,8 @@
    if(bits.length)frame=requestAnimationFrame(tick);
    else{frame=0;canvas.remove();canvas=null}
  }
- function throwConfetti(count,pop){
+ // Each piece starts from the position and speed that make(n) returns.
+ function throwConfetti(count,make){
    if(calm)return;
    if(!canvas){
      canvas=document.createElement('canvas');
@@ -48,22 +51,116 @@
      try{if(canvas.matches(':popover-open'))canvas.hidePopover();canvas.showPopover()}catch{}
    }
    for(let n=0;n<count;n++){
-     const side=n%2?1:-1;
-     bits.push(pop?{
-       x:innerWidth/2+side*innerWidth*.42,y:innerHeight*.72,
-       vx:-side*(120+Math.random()*innerWidth*.9),vy:-(420+Math.random()*620)
-     }:{
-       x:Math.random()*innerWidth,y:-20-Math.random()*innerHeight*.9,vx:0,vy:60+Math.random()*120
-     });
-     Object.assign(bits.at(-1),{
+     bits.push({
+       ...make(n),
        fall:130+Math.random()*150,w:7+Math.random()*7,h:4+Math.random()*5,round:Math.random()<.22,
-       spin:Math.random()*7,turn:(Math.random()-.5)*9,sway:Math.random()*7,
-       color:colors[Math.floor(Math.random()*colors.length)]
+       spin:Math.random()*7,turn:(Math.random()-.5)*9,sway:Math.random()*7,color:pick(colors)
      });
    }
    if(!frame){last=performance.now();frame=requestAnimationFrame(tick)}
  }
+ const rain=()=>({x:Math.random()*innerWidth,y:-20-Math.random()*innerHeight*.9,vx:0,vy:60+Math.random()*120});
+ const cannons=n=>{
+   const side=n%2?1:-1;
+   return {x:innerWidth/2+side*innerWidth*.42,y:innerHeight*.72,vx:-side*(120+Math.random()*innerWidth*.9),vy:-(420+Math.random()*620)};
+ };
+ function puff(x,y,count){
+   throwConfetti(count,()=>{
+     const angle=Math.random()*7,speed=90+Math.random()*330;
+     return {x,y,vx:Math.cos(angle)*speed,vy:Math.sin(angle)*speed-160};
+   });
+ }
  addEventListener('resize',()=>{if(canvas)size()});
+
+ // Little chiptune songs. They are made in the browser, so they also play offline.
+ const happy=[[67,.75],[67,.25],[69,1],[67,1],[72,1],[71,2],[67,.75],[67,.25],[69,1],[67,1],[74,1],[72,2],
+   [67,.75],[67,.25],[79,1],[76,1],[72,1],[71,1],[69,2],[77,.75],[77,.25],[76,1],[72,1],[74,1],[72,3]];
+ const jolly=[[67,1],[76,2],[76,1],[76,1],[74,1],[76,1],[77,3],[76,2],[76,1],[74,2],[74,1],[74,1],[72,1],[74,1],[76,3],[72,2],[74,1],
+   [76,2],[76,1],[76,1],[74,1],[76,1],[77,3],[81,2],[81,1],[79,1],[81,1],[79,1],[77,2],[74,1],[72,5]];
+ const songs=[['Happy Birthday',happy,.4],['Jolly Good Fellow',jolly,.2]];
+ let audio;
+ function tone(midi,at,length,volume){
+   const Audio=window.AudioContext || window.webkitAudioContext;
+   if(!Audio)return;
+   audio ||= new Audio();
+   if(audio.state==='suspended')audio.resume();
+   const t=audio.currentTime+.03+at;
+   for(const [type,octave,level] of [['square',0,volume],['triangle',-12,volume*1.6]]){
+     const wave=audio.createOscillator(),gain=audio.createGain();
+     wave.type=type;wave.frequency.value=440*2**((midi+octave-69)/12);
+     gain.gain.setValueAtTime(0,t);
+     gain.gain.linearRampToValueAtTime(level,t+.015);
+     gain.gain.exponentialRampToValueAtTime(.0008,t+length);
+     wave.connect(gain).connect(audio.destination);
+     wave.start(t);wave.stop(t+length+.03);
+   }
+ }
+ let popped=0;
+ function popNote(){tone(happy[popped++%happy.length][0],0,.5,.07)}
+ // Quiet the map's music while a chiptune plays, then hand it back.
+ function hush(seconds){
+   const theme=document.getElementById('trainerSound'),katy=document.getElementById('giftTune');
+   const katyOn=katy && !katy.paused,themeOn=!katyOn && theme?.getAttribute('aria-pressed')==='true';
+   if(katyOn)katy.pause();
+   if(themeOn)theme.click();
+   setTimeout(()=>{
+     if(katyOn)katy.play().catch(()=>{});
+     if(themeOn && theme.getAttribute('aria-pressed')!=='true')theme.click();
+   },seconds*1000);
+ }
+ function playSong([,notes,beat]){
+   let at=0;
+   for(const [midi,beats] of notes){tone(midi,at,beats*beat*.92,.055);at+=beats*beat}
+   hush(at+.4);
+   return at;
+ }
+
+ function partyHat(host,className){
+   const hat=document.createElement('i');
+   hat.className='partyHat '+className;hat.setAttribute('aria-hidden','true');
+   host.append(hat);
+ }
+ function balloons(){
+   const sky=document.createElement('div');
+   sky.className='partySky';sky.setAttribute('aria-hidden','true');
+   for(let n=0;n<7;n++){
+     const balloon=document.createElement('i');
+     balloon.style.left=3+n*14+Math.random()*5+'%';
+     balloon.style.setProperty('--c',colors[n%colors.length]);
+     balloon.style.animationDuration=10+Math.random()*7+'s';
+     balloon.style.animationDelay=-Math.random()*12+'s';
+     balloon.addEventListener('animationiteration',()=>balloon.classList.remove('popped'));
+     sky.append(balloon);
+   }
+   welcome.append(sky);
+   // Balloons never cover the buttons. A tap near one pops it and plays the next note.
+   welcome.addEventListener('pointerdown',event=>{
+     if(event.target.closest('button,a'))return;
+     const {clientX:x,clientY:y}=event;
+     const hit=[...sky.children].find(balloon=>{
+       if(balloon.classList.contains('popped'))return false;
+       const box=balloon.getBoundingClientRect();
+       return x>box.left-10 && x<box.right+10 && y>box.top-10 && y<box.bottom+10;
+     });
+     if(hit){hit.classList.add('popped');puff(x,y,26);popNote()}
+     else puff(x,y,9);
+   });
+ }
+ function partyButton(){
+   const foot=document.querySelector('.mapfoot');
+   if(!foot)return;
+   const button=document.createElement('button');
+   button.type='button';button.id='partyButton';button.textContent='🎂 Party';
+   button.setAttribute('aria-label','Play a birthday song');
+   let turn=0;
+   button.onclick=()=>{
+     const song=songs[turn++%songs.length];
+     throwConfetti(150,cannons);
+     button.disabled=true;button.textContent='♫ '+song[0];
+     setTimeout(()=>{button.disabled=false;button.textContent='🎂 Party'},playSong(song)*1000+400);
+   };
+   foot.append(button);
+ }
 
  // Runs after the map's own welcome copy is set.
  document.addEventListener('DOMContentLoaded',()=>{
@@ -81,15 +178,42 @@
 #bayWelcome.party h2 span{-webkit-text-fill-color:initial;color:initial}
 @keyframes partyWash{to{background-position:-150% 0,center}}
 @keyframes partySweep{to{background-position:-200% 0}}
+.partyHint{display:block;margin-top:6px;color:#7a5570;font:600 14px GameLabel,sans-serif}
+.partySky{position:fixed;inset:0;z-index:1;overflow:hidden;pointer-events:none}
+.partySky i{position:absolute;bottom:-100px;width:40px;height:50px;border-radius:50% 50% 47% 47%;background:radial-gradient(circle at 32% 27%,#fffc 0 9%,transparent 30%),var(--c);box-shadow:inset -4px -5px 8px #0002;opacity:.93;animation:balloonRise linear infinite}
+.partySky i:before{content:'';position:absolute;left:50%;top:98%;margin-left:-4px;border:4px solid transparent;border-top:0;border-bottom:6px solid var(--c)}
+.partySky i:after{content:'';position:absolute;left:50%;top:calc(100% + 5px);width:1px;height:40px;background:#5b405399}
+.partySky i.popped{visibility:hidden}
+@keyframes balloonRise{25%{margin-left:9px}50%{margin-left:-7px}75%{margin-left:6px}to{transform:translateY(calc(-100vh - 220px))}}
+.partyHat{position:absolute;z-index:3;width:0;height:0;border:solid transparent;border-width:0 7px 17px;border-bottom-color:#ff4fb0;pointer-events:none;filter:drop-shadow(0 1px 0 #fff8) drop-shadow(0 1px 1px #0005)}
+.partyHat:before{content:'';position:absolute;left:-4px;top:-5px;width:8px;height:8px;border-radius:50%;background:#ffd91a}
+.partyHat:after{content:'';position:absolute;left:-5px;top:9px;width:10px;height:3px;background:#22b8f0;transform:skewY(-12deg)}
+.partyHat.onWelcome{left:var(--hatX,45%);top:var(--hatY,30%);scale:1.5;rotate:-14deg}
+.partyHat.onMap{left:26%;top:-9%;z-index:30;rotate:-14deg}
+.partyHat.onPika{left:12%;top:-22%;scale:.8;rotate:-8deg}
+.west .partyHat.onMap{left:auto;right:30%;rotate:14deg}
+.walking .partyHat.onMap{animation:trot .22s steps(2,end) infinite}
+#partyButton{min-height:32px;padding:3px 10px;border:1px solid #ffd91a;border-radius:16px;background:linear-gradient(90deg,#ff4fb0,#b44dff,#22b8f0);color:#fff;font:600 13px GameLabel,sans-serif;text-shadow:0 1px 1px #0006;white-space:nowrap}
+#partyButton:disabled{opacity:.85}
 @media (prefers-reduced-motion:reduce){#bayWelcome.party,#bayWelcome.party h2{animation:none}}`;
    document.head.append(paint);
    welcome.classList.add('party');
    const popper=document.createElement('span');popper.textContent=' 🎉';title.append(popper);
-   throwConfetti(170,false);
+   partyHat(welcome.querySelector('.welcomePhotos'),'onWelcome');
+   partyHat(document.getElementById('buddy'),'onMap');
+   partyHat(document.getElementById('trailPika'),'onPika');
+   partyButton();
+   if(!calm){
+     const hint=document.createElement('small');
+     hint.className='partyHint';hint.textContent='Psst… pop the balloons 🎈';
+     welcome.querySelector('.welcomeSignature').after(hint);
+     balloons();
+   }
+   throwConfetti(170,rain);
  });
 
  document.getElementById('enterBay').addEventListener('click',()=>{
-   setTimeout(()=>throwConfetti(220,true));
+   setTimeout(()=>throwConfetti(220,cannons));
    const song=document.getElementById('giftTune');
    if(!song || !window.setGiftMusic)return;
    // The tap lets Safari start the song. The map theme comes back when it ends.
