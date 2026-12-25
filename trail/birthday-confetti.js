@@ -94,6 +94,8 @@
    if(!song || !window.setGiftMusic)return;
    // The tap lets Safari start the song. The map theme comes back when it ends.
    window.setGiftMusic(true);
+   // Play it straight from the tap too, so it starts even when the map music was switched off.
+   if(song.paused)song.play().catch(()=>{});
    song.addEventListener('ended',()=>{
      if(!document.querySelector('dialog[open] #giftMusic'))window.setGiftMusic(false);
    },{once:true});
