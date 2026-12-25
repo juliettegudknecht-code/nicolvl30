@@ -1,5 +1,23 @@
 // On Nico's birthday the welcome screen throws a rainbow party and the first tap starts Katy Perry's "Birthday".
 (() => {
+ // Cosmo's rainbow harness is a keepsake: once unlocked he wears it on every visit.
+ const harnessKey='birthday-bay-rainbow-harness';
+ const rainbowArt=new URL('cosmo-rainbow.webp',document.currentScript.src).href;
+ let harness=false;
+ try{harness=localStorage.getItem(harnessKey)==='yes'}catch{}
+ function wearHarness(){
+   for(const art of document.querySelectorAll('.mapCosmo,.welcomeCosmo')){
+     if(art.getAttribute('src')==='../cosmo.webp')art.src=rainbowArt;
+   }
+ }
+ function keepHarness(){
+   wearHarness();
+   // The map swaps Cosmo's picture when his shiny card changes. Shiny Cosmo keeps his own look.
+   const pug=document.querySelector('.mapCosmo');
+   if(pug)new MutationObserver(wearHarness).observe(pug,{attributes:true,attributeFilter:['src']});
+ }
+ if(harness)document.addEventListener('DOMContentLoaded',keepHarness);
+
  const start=Date.parse('2026-12-24T00:00:00-05:00');
  const forced=new URLSearchParams(location.search).has('confetti');
  // Florida time, with a few late-night hours so the party doesn't stop at midnight.
@@ -78,25 +96,49 @@
  const jolly=[[67,1],[76,2],[76,1],[76,1],[74,1],[76,1],[77,3],[76,2],[76,1],[74,2],[74,1],[74,1],[72,1],[74,1],[76,3],[72,2],[74,1],
    [76,2],[76,1],[76,1],[74,1],[76,1],[77,3],[81,2],[81,1],[79,1],[81,1],[79,1],[77,2],[74,1],[72,5]];
  const songs=[['Happy Birthday',happy,.4],['Jolly Good Fellow',jolly,.2]];
- let audio;
- function tone(midi,at,length,volume){
-   const Audio=window.AudioContext || window.webkitAudioContext;
-   if(!Audio)return;
-   audio ||= new Audio();
-   if(audio.state==='suspended')audio.resume();
-   const t=audio.currentTime+.03+at;
-   for(const [type,octave,level] of [['square',0,volume],['triangle',-12,volume*1.6]]){
-     const wave=audio.createOscillator(),gain=audio.createGain();
-     wave.type=type;wave.frequency.value=440*2**((midi+octave-69)/12);
-     gain.gain.setValueAtTime(0,t);
-     gain.gain.linearRampToValueAtTime(level,t+.015);
-     gain.gain.exponentialRampToValueAtTime(.0008,t+length);
-     wave.connect(gain).connect(audio.destination);
-     wave.start(t);wave.stop(t+length+.03);
+ // Each tune is rendered to a small WAV and played as ordinary audio.
+ // Safari plays that from a tap even when the iPhone's silent switch is on.
+ const rate=22050,clips=new Map();
+ function clip(name,notes,beat){
+   if(clips.has(name))return clips.get(name);
+   let seconds=0;
+   for(const [,beats] of notes)seconds+=beats*beat;
+   const pcm=new Float32Array(Math.ceil((seconds+.5)*rate));
+   let at=0;
+   for(const [midi,beats] of notes){
+     const length=beats*beat*.92,from=Math.floor(at*rate),count=Math.floor((length+.12)*rate);
+     const pitch=440*2**((midi-69)/12);
+     for(let n=0;n<count;n++){
+       const t=n/rate,fade=Math.min(t/.012,1)*Math.exp(-5.5*t/length);
+       const square=Math.sin(2*Math.PI*pitch*t)>=0?1:-1;
+       const triangle=4*Math.abs((pitch/2*t)%1-.5)-1;
+       pcm[from+n]+=(square*.13+triangle*.24)*fade;
+     }
+     at+=beats*beat;
    }
+   const wav=new DataView(new ArrayBuffer(44+pcm.length*2));
+   const text=(offset,word)=>[...word].forEach((letter,n)=>wav.setUint8(offset+n,letter.charCodeAt(0)));
+   text(0,'RIFF');wav.setUint32(4,36+pcm.length*2,true);text(8,'WAVEfmt ');
+   wav.setUint32(16,16,true);wav.setUint16(20,1,true);wav.setUint16(22,1,true);
+   wav.setUint32(24,rate,true);wav.setUint32(28,rate*2,true);wav.setUint16(32,2,true);wav.setUint16(34,16,true);
+   text(36,'data');wav.setUint32(40,pcm.length*2,true);
+   pcm.forEach((level,n)=>wav.setInt16(44+n*2,Math.max(-1,Math.min(1,level))*32767,true));
+   const made={url:URL.createObjectURL(new Blob([wav],{type:'audio/wav'})),seconds};
+   clips.set(name,made);
+   return made;
+ }
+ function play(name,notes,beat){
+   try{
+     const made=clip(name,notes,beat),player=new Audio(made.url);
+     player.play().catch(()=>{});
+     return made.seconds;
+   }catch{return 0}
  }
  let popped=0;
- function popNote(){tone(happy[popped++%happy.length][0],0,.5,.07)}
+ function popNote(){
+   const midi=happy[popped++%happy.length][0];
+   play('pop'+midi,[[midi,1]],.5);
+ }
  // Quiet the map's music while a chiptune plays, then hand it back.
  function hush(seconds){
    const theme=document.getElementById('trainerSound'),katy=document.getElementById('giftTune');
@@ -108,17 +150,28 @@
      if(themeOn && theme.getAttribute('aria-pressed')!=='true')theme.click();
    },seconds*1000);
  }
- function playSong([,notes,beat]){
-   let at=0;
-   for(const [midi,beats] of notes){tone(midi,at,beats*beat*.92,.055);at+=beats*beat}
-   hush(at+.4);
-   return at;
+ function playSong([name,notes,beat]){
+   const seconds=play(name,notes,beat);
+   hush(seconds+.4);
+   return seconds;
  }
 
+ const goal=7;
+ let hint;
+ function unlockHarness(){
+   if(harness)return;
+   harness=true;
+   try{localStorage.setItem(harnessKey,'yes')}catch{}
+   keepHarness();
+   if(hint)hint.textContent='🌈 You unlocked Cosmo’s rainbow harness!';
+   throwConfetti(200,cannons);
+   play('fanfare',[[60,2.5],[72,.7],[76,.7],[79,.7],[84,4]],.18);
+ }
  function partyHat(host,className){
    const hat=document.createElement('i');
    hat.className='partyHat '+className;hat.setAttribute('aria-hidden','true');
    host.append(hat);
+   return hat;
  }
  function balloons(){
    const sky=document.createElement('div');
@@ -134,7 +187,7 @@
    }
    welcome.append(sky);
    // Balloons never cover the buttons. A tap near one pops it and plays the next note.
-   welcome.addEventListener('pointerdown',event=>{
+   welcome.addEventListener('click',event=>{
      if(event.target.closest('button,a'))return;
      const {clientX:x,clientY:y}=event;
      const hit=[...sky.children].find(balloon=>{
@@ -142,7 +195,13 @@
        const box=balloon.getBoundingClientRect();
        return x>box.left-10 && x<box.right+10 && y>box.top-10 && y<box.bottom+10;
      });
-     if(hit){hit.classList.add('popped');puff(x,y,26);popNote()}
+     if(hit){
+       hit.classList.add('popped');puff(x,y,26);popNote();
+       if(!harness){
+         if(popped>=goal)unlockHarness();
+         else hint.textContent='Pop '+(goal-popped)+' more for a surprise 🎈';
+       }
+     }
      else puff(x,y,9);
    });
  }
@@ -157,6 +216,8 @@
      const song=songs[turn++%songs.length];
      throwConfetti(150,cannons);
      button.disabled=true;button.textContent='♫ '+song[0];
+     // Without balloons, the party button is the way to the harness.
+     if(calm)unlockHarness();
      setTimeout(()=>{button.disabled=false;button.textContent='🎂 Party'},playSong(song)*1000+400);
    };
    foot.append(button);
@@ -188,10 +249,10 @@
 .partyHat{position:absolute;z-index:3;width:0;height:0;border:solid transparent;border-width:0 7px 17px;border-bottom-color:#ff4fb0;pointer-events:none;filter:drop-shadow(0 1px 0 #fff8) drop-shadow(0 1px 1px #0005)}
 .partyHat:before{content:'';position:absolute;left:-4px;top:-5px;width:8px;height:8px;border-radius:50%;background:#ffd91a}
 .partyHat:after{content:'';position:absolute;left:-5px;top:9px;width:10px;height:3px;background:#22b8f0;transform:skewY(-12deg)}
-.partyHat.onWelcome{left:var(--hatX,45%);top:var(--hatY,30%);scale:1.5;rotate:-14deg}
-.partyHat.onMap{left:26%;top:-9%;z-index:30;rotate:-14deg}
+.partyHat.onWelcome{scale:1.5;transform-origin:50% 100%}
+.partyHat.onMap{left:calc(35% - 7px);top:calc(5% - 13px);z-index:30}
 .partyHat.onPika{left:12%;top:-22%;scale:.8;rotate:-8deg}
-.west .partyHat.onMap{left:auto;right:30%;rotate:14deg}
+.west .partyHat.onMap{left:auto;right:calc(35% - 7px)}
 .walking .partyHat.onMap{animation:trot .22s steps(2,end) infinite}
 #partyButton{min-height:32px;padding:3px 10px;border:1px solid #ffd91a;border-radius:16px;background:linear-gradient(90deg,#ff4fb0,#b44dff,#22b8f0);color:#fff;font:600 13px GameLabel,sans-serif;text-shadow:0 1px 1px #0006;white-space:nowrap}
 #partyButton:disabled{opacity:.85}
@@ -199,13 +260,21 @@
    document.head.append(paint);
    welcome.classList.add('party');
    const popper=document.createElement('span');popper.textContent=' 🎉';title.append(popper);
-   partyHat(welcome.querySelector('.welcomePhotos'),'onWelcome');
+   // Sit the hat upright on the top of Cosmo's head, wherever his photo lands.
+   const pug=welcome.querySelector('.welcomeCosmo'),topper=partyHat(pug.parentNode,'onWelcome');
+   const seat=()=>{
+     const box=pug.getBoundingClientRect(),frame=pug.parentNode.getBoundingClientRect();
+     topper.style.left=box.left-frame.left+box.width*.35-7+'px';
+     topper.style.top=box.top-frame.top+box.height*.05-15+'px';
+   };
+   seat();pug.addEventListener('load',seat);addEventListener('resize',seat);
    partyHat(document.getElementById('buddy'),'onMap');
    partyHat(document.getElementById('trailPika'),'onPika');
    partyButton();
    if(!calm){
-     const hint=document.createElement('small');
-     hint.className='partyHint';hint.textContent='Psst… pop the balloons 🎈';
+     hint=document.createElement('small');
+     hint.className='partyHint';hint.setAttribute('role','status');
+     hint.textContent=harness?'Psst… pop the balloons 🎈':'Psst… pop '+goal+' balloons for a surprise 🎈';
      welcome.querySelector('.welcomeSignature').after(hint);
      balloons();
    }
