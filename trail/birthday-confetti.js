@@ -5,16 +5,17 @@
  const rainbowArt=new URL('cosmo-rainbow.webp',document.currentScript.src).href;
  let harness=false;
  try{harness=localStorage.getItem(harnessKey)==='yes'}catch{}
+ const plainArt=document.currentScript.src.replace(/trail\/[^/]*$/,'cosmo.webp');
  function wearHarness(){
-   for(const art of document.querySelectorAll('.mapCosmo,.welcomeCosmo')){
-     if(art.getAttribute('src')==='../cosmo.webp')art.src=rainbowArt;
+   // Every picture of Cosmo in his green vest: welcome, intro, map, catch scene and ticket.
+   for(const art of document.querySelectorAll('img')){
+     if(art.getAttribute('src')==='../cosmo.webp' && !art.closest('.harnessReveal'))art.src=rainbowArt;
    }
  }
  function keepHarness(){
    wearHarness();
-   // The map swaps Cosmo's picture when his shiny card changes. Shiny Cosmo keeps his own look.
-   const pug=document.querySelector('.mapCosmo');
-   if(pug)new MutationObserver(wearHarness).observe(pug,{attributes:true,attributeFilter:['src']});
+   // The game adds and swaps Cosmo pictures as it goes. Shiny Cosmo keeps his own look.
+   new MutationObserver(wearHarness).observe(document.body,{subtree:true,childList:true,attributes:true,attributeFilter:['src']});
  }
  if(harness)document.addEventListener('DOMContentLoaded',keepHarness);
 
@@ -156,16 +157,34 @@
    return seconds;
  }
 
- const goal=7;
+ const goal=3;
  let hint;
  function unlockHarness(){
    if(harness)return;
    harness=true;
    try{localStorage.setItem(harnessKey,'yes')}catch{}
+   revealHarness();
    keepHarness();
-   if(hint)hint.textContent='🌈 You unlocked Cosmo’s rainbow harness!';
+   if(hint){
+     hint.textContent='🌈 You unlocked Cosmo’s rainbow harness!';
+     hint.classList.add('won');
+   }
    throwConfetti(200,cannons);
    play('fanfare',[[60,2.5],[72,.7],[76,.7],[79,.7],[84,4]],.18);
+ }
+ // Zoom in on Cosmo and pop the new harness on, so the change can't be missed.
+ function revealHarness(){
+   const scene=document.createElement('div');
+   scene.className='harnessReveal';scene.setAttribute('role','status');
+   const stage=document.createElement('div'),before=new Image(),after=new Image(),words=document.createElement('b'),close=document.createElement('small');
+   before.src=plainArt;before.alt='';
+   after.src=rainbowArt;after.alt='Cosmo in his rainbow harness';after.className='newHarness';
+   words.textContent='🌈 Rainbow harness unlocked!';close.textContent='Tap to keep going';
+   stage.append(before,after);scene.append(stage,words,close);
+   document.body.append(scene);
+   const done=()=>scene.remove();
+   scene.addEventListener('click',done);
+   setTimeout(done,6500);
  }
  function partyHat(host,className){
    const hat=document.createElement('i');
@@ -199,7 +218,7 @@
        hit.classList.add('popped');puff(x,y,26);popNote();
        if(!harness){
          if(popped>=goal)unlockHarness();
-         else hint.textContent='Pop '+(goal-popped)+' more for a surprise 🎈';
+         else hint.textContent='🎈 '+(goal-popped)+' more to unlock Cosmo’s rainbow harness!';
        }
      }
      else puff(x,y,9);
@@ -239,7 +258,21 @@
 #bayWelcome.party h2 span{-webkit-text-fill-color:initial;color:initial}
 @keyframes partyWash{to{background-position:-150% 0,center}}
 @keyframes partySweep{to{background-position:-200% 0}}
-.partyHint{display:block;margin-top:6px;color:#7a5570;font:600 14px GameLabel,sans-serif}
+.partyHint{position:fixed;z-index:2;left:50%;top:max(10px,env(safe-area-inset-top));width:max-content;max-width:calc(100vw - 28px);box-sizing:border-box;margin:0;padding:9px 16px;border:2px solid #fff;border-radius:22px;background:#4b2d5c;box-shadow:0 4px 0 #2d1838,0 8px 18px #0005;color:#fff;font:600 16px/1.25 GameLabel,sans-serif;text-align:center;pointer-events:none;transform:translateX(-50%);animation:hintPop .6s cubic-bezier(.3,1.6,.5,1) .9s both,hintBob 2.4s ease-in-out 1.6s infinite}
+.harnessReveal{position:fixed;inset:0;z-index:10002;display:grid;place-content:center;justify-items:center;gap:10px;padding:20px;background:radial-gradient(circle,#fff8e6f2 0 30%,#4b2d5ce6 75%);text-align:center;animation:revealIn .35s ease-out both}
+.harnessReveal div{position:relative;width:min(74vw,52vh,360px);aspect-ratio:720/686;animation:revealZoom .9s cubic-bezier(.3,1.5,.5,1) both}
+.harnessReveal div:before{content:'';position:absolute;inset:-18%;z-index:-1;border-radius:50%;background:conic-gradient(#ff3b3b,#ff8a1f,#ffd91a,#3ed35f,#22b8f0,#5b6cff,#b44dff,#ff4fb0,#ff3b3b);filter:blur(14px);opacity:0;animation:revealGlow 6s linear 1.1s both}
+.harnessReveal img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.harnessReveal .newHarness{opacity:0;animation:harnessPop .7s cubic-bezier(.3,1.9,.5,1) 1.1s both}
+.harnessReveal b{color:#fff;font:italic 700 clamp(24px,7vw,36px)/1.1 CardTitle,Georgia,serif;text-shadow:0 2px 0 #2d1838,0 0 14px #2d1838;opacity:0;animation:harnessPop .6s cubic-bezier(.3,1.9,.5,1) 1.3s both}
+.harnessReveal small{color:#fff;font:600 14px GameLabel,sans-serif;text-shadow:0 1px 3px #000;opacity:0;animation:revealIn .5s 2.4s both}
+@keyframes revealIn{from{opacity:0}to{opacity:1}}
+@keyframes revealZoom{from{transform:scale(.15)}}
+@keyframes revealGlow{from{opacity:0;rotate:0deg}8%{opacity:.85}to{opacity:.85;rotate:360deg}}
+@keyframes harnessPop{from{opacity:0;transform:scale(1.5)}to{opacity:1;transform:none}}
+.partyHint.won{background:linear-gradient(90deg,#e0142c,#e86a00,#12933a,#0a7fc4,#a022d6)}
+@keyframes hintPop{from{opacity:0;transform:translateX(-50%) scale(.4)}}
+@keyframes hintBob{50%{translate:0 4px}}
 .partySky{position:fixed;inset:0;z-index:1;overflow:hidden;pointer-events:none}
 .partySky i{position:absolute;bottom:-100px;width:40px;height:50px;border-radius:50% 50% 47% 47%;background:radial-gradient(circle at 32% 27%,#fffc 0 9%,transparent 30%),var(--c);box-shadow:inset -4px -5px 8px #0002;opacity:.93;animation:balloonRise linear infinite}
 .partySky i:before{content:'';position:absolute;left:50%;top:98%;margin-left:-4px;border:4px solid transparent;border-top:0;border-bottom:6px solid var(--c)}
@@ -256,7 +289,7 @@
 .walking .partyHat.onMap{animation:trot .22s steps(2,end) infinite}
 #partyButton{min-height:32px;padding:3px 10px;border:1px solid #ffd91a;border-radius:16px;background:linear-gradient(90deg,#ff4fb0,#b44dff,#22b8f0);color:#fff;font:600 13px GameLabel,sans-serif;text-shadow:0 1px 1px #0006;white-space:nowrap}
 #partyButton:disabled{opacity:.85}
-@media (prefers-reduced-motion:reduce){#bayWelcome.party,#bayWelcome.party h2{animation:none}}`;
+@media (prefers-reduced-motion:reduce){#bayWelcome.party,#bayWelcome.party h2{animation:none}.harnessReveal *,.harnessReveal div:before{animation-duration:.01s;animation-delay:0s}}`;
    document.head.append(paint);
    welcome.classList.add('party');
    const popper=document.createElement('span');popper.textContent=' 🎉';title.append(popper);
@@ -272,10 +305,11 @@
    partyHat(document.getElementById('trailPika'),'onPika');
    partyButton();
    if(!calm){
-     hint=document.createElement('small');
+     // A popup over the welcome screen says how to earn the harness.
+     hint=document.createElement('p');
      hint.className='partyHint';hint.setAttribute('role','status');
-     hint.textContent=harness?'Psst… pop the balloons 🎈':'Psst… pop '+goal+' balloons for a surprise 🎈';
-     welcome.querySelector('.welcomeSignature').after(hint);
+     hint.textContent=harness?'🎈 Pop the balloons for a birthday tune!':'🎈 Pop '+goal+' balloons to unlock Cosmo’s rainbow harness!';
+     welcome.append(hint);
      balloons();
    }
    throwConfetti(170,rain);

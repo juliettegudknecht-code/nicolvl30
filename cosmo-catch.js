@@ -310,7 +310,7 @@ get('editDate').onclick=()=>{
 };
 get('dateNote').onclick=()=>{showNote()};
 
-get('saveTicket').onclick=()=>{
+get('saveTicket').onclick=async ()=>{
   const canvas=document.createElement('canvas');canvas.width=900;canvas.height=500;
   const ctx=canvas.getContext('2d');
   ctx.fillStyle='#243644';ctx.fillRect(0,0,900,500);
@@ -344,5 +344,16 @@ get('saveTicket').onclick=()=>{
     ctx.font='600 25px GameLabel,sans-serif';ctx.fillText('Our trip: '+trip,450,399,790);
   }
   ctx.font='600 27px GameLabel,sans-serif';ctx.fillText('Christmas     /     Nico Lv. 30',450,trip?447:433);
-  const link=document.createElement('a');link.download='Nico-and-Juliette-date-ticket.png';link.href=canvas.toDataURL();document.body.append(link);link.click();link.remove();
+  const name='Nico-and-Juliette-date-ticket.png',data=canvas.toDataURL('image/png');
+  // iPhone Safari and the Home Screen app can't download a picture, so offer the share sheet's Save Image first.
+  // The file is built without waiting so the tap still counts when the sheet opens.
+  try{
+    const bytes=Uint8Array.from(atob(data.split(',')[1]),letter=>letter.charCodeAt(0));
+    const file=new File([bytes],name,{type:'image/png'});
+    if(navigator.canShare?.({files:[file]})){
+      try{await navigator.share({files:[file]});return}
+      catch(error){if(error.name==='AbortError')return}
+    }
+  }catch{}
+  const link=document.createElement('a');link.download=name;link.href=data;document.body.append(link);link.click();link.remove();
 };
